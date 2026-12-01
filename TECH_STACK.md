@@ -30,7 +30,7 @@
 | Form & validasi | React Hook Form + Zod | 7.x / 3.x |
 | Database | Supabase Postgres + PostGIS | PG 15+ / PostGIS 3.4+ |
 | Auth | Supabase Auth | `@supabase/supabase-js` 2.x, `@supabase/ssr` 0.x |
-| Ingest data | Python 3.12 + DuckDB + `requests` | 3.12 / 1.x |
+| Ingest data | Python 3.12+ + DuckDB + `requests` | 3.12+ (diuji 3.14) / 2.x |
 | Analisis spasial | SQL di PostGIS (`ST_ClusterDBSCAN`, `ST_SnapToGrid`) | — |
 | Jam buka | `opening_hours` (npm) untuk parsing, fungsi SQL untuk evaluasi | 3.x |
 | Testing unit | Vitest + Testing Library | 2.x / 16.x |
@@ -121,8 +121,9 @@ Konsekuensi yang diterima: **rating berasal dari ulasan pengguna aplikasi**, buk
 | Kebutuhan | Alat |
 |---|---|
 | Node | 20 LTS atau 22 LTS |
-| Python | 3.12 (hanya untuk ingest) |
-| DuckDB CLI | 1.x (bisa via `python -m duckdb` atau binary) |
+| Python | 3.12+ (hanya untuk ingest & analisis; diuji 3.14) |
+| DuckDB CLI | 2.x (via `python -m` / paket `duckdb`) |
+| pytest | 8+ (unit test skrip Python) |
 | Supabase CLI | 1.x (`supabase start`, `supabase db push`) |
 | Docker Desktop | Untuk `supabase start` lokal (opsional) |
 | Editor | VS Code + ESLint + Prettier + Tailwind IntelliSense |
@@ -139,13 +140,17 @@ pnpm start              # jalankan hasil build
 pnpm lint               # ESLint
 pnpm typecheck          # tsc --noEmit
 pnpm test               # Vitest
+pnpm test:py            # pytest (unit test skrip Python)
 pnpm test:e2e           # Playwright
+
+# setup skrip Python (sekali)
+pip install -r scripts/requirements.txt
 
 supabase start          # DB lokal + studio
 supabase db push        # terapkan migrasi
 supabase db reset       # reset + seed
 
-pnpm data:overture      # ingest Overture -> staging -> places
+pnpm data:overture      # Overture -> filter -> upsert places (idempoten)
 pnpm data:osm           # ingest OSM Overpass (refresh area kecil)
 pnpm data:hours         # normalisasi jam buka (opening_hours -> jsonb)
 pnpm analyze            # hitung grid + DBSCAN + hotspot

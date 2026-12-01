@@ -901,57 +901,105 @@ notify pgrst, 'reload schema';
 ### 7.1 Overture Maps → `places`
 
 ```
-S3 Parquet (release themes/places)
+S3 Parquet (release theme=places/type=place)
         │  DuckDB httpfs + bbox + confidence >= 0.5
+        │  + status operasional + filter venue makanan
         ▼
-   staging_overture  (tabel sementara, kolom mentah)
-        │  normalisasi: nama, kategori (mapping), alamat, telepon, website
+   hasil query (streaming, tanpa tabel staging di DB)
+        │  normalisasi: nama, kategori (mapping §7.2), alamat, telepon, website
         ▼
-   places  (upsert on (source, source_id))
+   places  (upsert on (source, source_id) via PostgREST service_role)
 ```
 
-Contoh query DuckDB:
+Rilis dikunci: **`2026-11-18.0`**. Sejak rilis 2026, Overture menghapus kolom
+`categories` dan menggantinya dengan `taxonomy.primary` (fallback:
+`basic_category`), sehingga contoh query lama tidak lagi valid.
 
 ```sql
-INSTALL httpfs; LOAD httpfs;
+INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial;
 SET s3_region = 'us-west-2';
 
-COPY (
-  SELECT
-    id                                         AS source_id,
-    names.primary                              AS name,
-    categories.primary                         AS category_raw,
-    coalesce(addresses[1].freeform, '')        AS address,
-    ST_X(geometry)                             AS lng,
-    ST_Y(geometry)                             AS lat,
-    confidence,
-    phones[1]                                  AS phone,
-    websites[1]                                AS website
-  FROM read_parquet(
-    's3://overturemaps-us-west-2/release/2025-08-20.0/theme=places/type=place/*.parquet'
+SELECT
+  id                                         AS source_id,
+  substr(trim(names.primary), 1, 200)        AS name,
+  nullif(lower(coalesce(
+    nullif(taxonomy.primary, ''), nullif(basic_category, '')
+  )), '')                                    AS category_raw,
+  nullif(trim(coalesce(addresses[1].freeform, '')), '') AS address,
+  ST_X(geometry)                             AS lng,
+  ST_Y(geometry)                             AS lat,
+  confidence,
+  nullif(trim(coalesce(phones[1], '')), '')   AS phone,
+  nullif(trim(coalesce(websites[1], '')), '') AS website
+FROM read_parquet(
+  's3://overturemaps-us-west-2/release/2026-11-18.0/theme=places/type=place/*.parquet'
+)
+WHERE bbox.xmin > 110.30 AND bbox.xmax < 110.50
+  AND bbox.ymin > -7.90  AND bbox.ymax < -7.65
+  AND confidence >= 0.5
+  AND trim(names.primary) <> ''
+  AND coalesce(operating_status, 'open') NOT IN
+      ('closed', 'temporarily_closed', 'permanently_closed')
+  -- hanya venue makanan/minuman
+  AND (
+    list_contains(taxonomy.hierarchy, 'food_and_drink')
+    OR regexp_matches(
+      lower(coalesce(taxonomy.primary, basic_category, '')),
+      'restaurant|cafe|coffee|bakery|dessert|ice_cream|juice|tea_room|food'
+    )
   )
-  WHERE bbox.xmin > 110.30 AND bbox.xmax < 110.50
-    AND bbox.ymin > -7.90  AND bbox.ymax < -7.65
-    AND confidence >= 0.5
-    AND names.primary IS NOT NULL
-) TO 'overture_jogja.csv' (HEADER, DELIMITER ',');
+  -- bukan toko/distributor bahan makanan, katering, tur, atau venue alkohol
+  AND lower(coalesce(taxonomy.primary, basic_category, '')) NOT IN (
+    'health_food_store', 'food_beverage_distributor', 'food_and_beverage_store',
+    'food_tour', 'food_delivery_service', 'food_service', 'specialty_foods_store',
+    'bar', 'lounge', 'pub', 'beer_garden', 'beer_bar', 'winery', 'brewery',
+    'distillery', 'speakeasy', 'alcoholic_beverage_venue'
+  )
+ORDER BY id;
 ```
 
-> **Catatan:** DuckDB mengekstrak geometri Overture (WKB) dengan `ST_X`/`ST_Y` dari ekstensi `spatial`. Versi rilis Overture dikunci di `scripts/ingest_overture.py` agar reproduksibel. Jalankan `pip install duckdb requests` sebelum eksekusi.
+Implementasi: `python -m scripts.ingest_overture` (`pnpm data:overture`).
+
+- Filter bbox + confidence memakai statistik Parquet sehingga hanya row-group
+  relevan yang diunduh (≈ 16 detik untuk 11 GB dataset global).
+- Upsert memakai PostgREST (`POST /rest/v1/places?on_conflict=source,source_id`,
+  header `Prefer: resolution=merge-duplicates`) dengan `SUPABASE_SERVICE_ROLE_KEY`;
+  `updated_at` diisi skrip. Tidak perlu `DATABASE_URL`.
+- Idempoten: menjalankan ulang tidak menambah baris (`source_id` unik).
+
+Hasil snapshot `2026-11-18.0` (2 Des 2026):
+
+| Metrik | Nilai |
+|---|---|
+| POI ter-ingest (`source='overture'`) | 8.070 |
+| `category_slug='lainnya'` | 0,09% (target < 5%) |
+| Punya alamat | 93,7% |
+| Punya telepon | 79,5% |
+| Punya website | 24,1% |
+| Punya jam buka | 0% (menunggu OSM, §7.3) |
 
 ### 7.2 Pemetaan kategori (`category_raw` → `category_slug`)
 
-| Pola `category_raw` (case-insensitive) | slug |
-|---|---|
-| mengandung `coffee`, `cafe`, `tea_room` | `kafe` |
-| mengandung `fast_food`, `burger`, `pizza`, `fried_chicken` | `cepat_saji` |
-| mengandung `bakery`, `cake`, `dessert`, `ice_cream`, `donut` | `toko_kue` |
-| mengandung `food_court`, `food_hall` | `food_court` |
-| mengandung `warung`, `food_stall`, `street_food` | `warung` |
-| mengandung `restaurant`, `eatery`, `diner` | `restoran` |
-| selain itu | `lainnya` |
+Sumber `category_raw`: `taxonomy.primary` Overture (fallback `basic_category`),
+di-lowercase. Aturan dievaluasi berurutan; **pertama menang**:
 
-Urutan evaluasi penting: cek `cepat_saji` & `kafe` sebelum `restoran` (karena banyak kategori gabungan seperti `cafe_restaurant`).
+| Urutan | Pola `category_raw` (substring, case-insensitive) | slug |
+|---|---|---|
+| 1 | `coffee`, `cafe`, `tea_room`, `juice`, `smoothie`, `bubble_tea` | `kafe` |
+| 2 | `fast_food`, `burger`, `pizza`, `fried_chicken`, `sandwich` | `cepat_saji` |
+| 3 | `bakery`, `cake`, `dessert`, `ice_cream`, `donut`, `cupcake`, `gelato`, `frozen_yogurt`, `chocolat`, `candy` | `toko_kue` |
+| 4 | `food_court`, `food_hall` | `food_court` |
+| 5 | `warung`, `food_stall`, `street_food`, `food_truck` | `warung` |
+| 6 | `restaurant`, `eatery`, `diner`, `steakhouse`, `delicatessen`, `salad_bar`, `food_and_drink` | `restoran` |
+| 7 | selain itu / kosong | `lainnya` |
+
+Urutan evaluasi penting: `cepat_saji` dan `kafe` dicek sebelum `restoran`
+(karena banyak kategori gabungan seperti `cafe_restaurant` atau
+`fast_food_restaurant`); `toko_kue` juga dicek sebelum `restoran`.
+
+Implementasi: `scripts/lib/categories.py::map_category`, diuji di
+`tests/unit/test_categories.py` (`pnpm test:py`).
+
 
 ### 7.3 Normalisasi jam buka
 

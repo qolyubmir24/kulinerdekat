@@ -1,0 +1,7 @@
+# Dependency skrip Python (ingest & analisis) — bukan dependency runtime web.
+# Install: pip install -r scripts/requirements.txt
+duckdb>=2.0
+requests>=2.31
+
+# Dev/test skrip
+pytest>=8

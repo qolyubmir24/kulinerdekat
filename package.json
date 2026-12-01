@@ -12,7 +12,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:py": "python -m pytest -q",
+    "data:overture": "python -m scripts.ingest_overture"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",

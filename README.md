@@ -13,7 +13,7 @@ Dibangun sebagai proyek mata kuliah GPS semester 5.
 | Milestone | Status |
 |---|---|
 | M0 — Fondasi (Next.js, Postgres/PostGIS, tooling) | ✅ selesai |
-| M1 — Data (Overture + OSM) | ⬜ belum |
+| M1 — Data (Overture + OSM) | 🟨 berjalan — Overture ✅ 8.070 POI, OSM ⬜ |
 | M2 — LBS (peta & tempat terdekat) | ⬜ belum |
 | M3 — Geospatial (grid + DBSCAN) | ⬜ belum |
 | M4 — Akun (auth, favorit, ulasan) | ⬜ belum |
@@ -36,7 +36,7 @@ Detail & alasan pemilihan: [`TECH_STACK.md`](./TECH_STACK.md).
 - Node.js 20+ (disarankan 22/24)
 - pnpm 12 (`corepack enable` lalu `corepack prepare pnpm@12.15.0 --activate`)
 - Akun/proyek Supabase (PostGIS aktif) **atau** Supabase CLI + Docker untuk lokal
-- Python 3.12 + `duckdb` hanya untuk skrip ingesti data
+- Python 3.12+ + `duckdb` (hanya untuk skrip ingesti data; diuji di 3.14)
 
 ---
 
@@ -49,6 +49,7 @@ pnpm install
 # 2. Konfigurasi environment
 cp .env.example .env.local
 # isi NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, dll.
+pip install -r scripts/requirements.txt   # dependency skrip data (sekali)
 
 # 3. Terapkan skema database
 supabase link --project-ref <ref>   # atau `supabase start` untuk lokal
@@ -73,8 +74,11 @@ pnpm dev                             # http://localhost:3000
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm test` | Vitest (unit) |
+| `pnpm test:py` | pytest (unit skrip Python) |
+| `pnpm data:overture` | Ingest Overture → `places` (idempoten) |
+| `pnpm analyze` | Grid + DBSCAN → `analysis_runs` (M3) |
 
-Perintah data & analisis (`pnpm data:overture`, `pnpm data:osm`, `pnpm data:hours`, `pnpm analyze`) ditambahkan pada milestone M1/M3.
+Perintah data lain (`pnpm data:osm`, `pnpm data:hours`) ditambahkan pada milestone M1.
 
 ---
 

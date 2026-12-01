@@ -1,8 +1,8 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M1 — Data
-> **Progress:** 18 / 66 task selesai
-> **Diperbarui:** 1 Desember 2026
+> **Progress:** 21 / 66 task selesai
+> **Diperbarui:** 2 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
 ---
@@ -12,7 +12,7 @@
 1. Baca `AGENTS.md` → buka **§2 Next Up** → ambil item paling atas.
 2. Baca referensi yang tertulis di baris task (kolom **Ref**) sebelum menulis kode.
 3. Implementasi + test.
-4. Jalankan `pnpm lint && pnpm typecheck && pnpm test`.
+4. Jalankan `pnpm lint && pnpm typecheck && pnpm test && pnpm test:py`.
 5. Perbarui baris task: status, PR/commit, lalu pindahkan **Next Up**.
 6. Commit **kode + perubahan TODO.md dalam satu PR**, baru push.
 7. Perbarui baris `Progress` dan `Diperbarui` di header.
@@ -40,9 +40,9 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M1-01** — `scripts/ingest_overture.py` (DuckDB, bbox + `confidence ≥ 0.5`) — *Ref: DATABASE §7.1*
-2. [ ] **M1-02** — Mapping kategori Overture/OSM → 7 slug + unit test — *Ref: DATABASE §7.2*
-3. [ ] **M1-03** — Staging + upsert idempoten ke `places` (`source, source_id`) — *Ref: DATABASE §7.1*
+1. [ ] **M1-04** — `scripts/ingest_osm.py` (Overpass) + dedupe 30 m / similarity > 0.6 — *Ref: DATABASE §7.4*
+2. [ ] **M1-05** — `scripts/normalize_hours.ts` + `pnpm data:hours` — *Ref: DATABASE §7.3*
+3. [ ] **M1-06** — Verifikasi kualitas: `lainnya` < 5%, duplikat < 1%, POI di dalam bbox — *Ref: DATABASE §10*
 
 ---
 
@@ -79,9 +79,9 @@ Urutan 3 task teratas yang harus dikerjakan sekarang:
 
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
-| M1-01 | `scripts/ingest_overture.py` (DuckDB, bbox + `confidence ≥ 0.5`) | DATABASE §7.1 | — | [ ] | — |
-| M1-02 | Mapping kategori Overture/OSM → 7 slug + unit test | DATABASE §7.2 | — | [ ] | — |
-| M1-03 | Staging + upsert idempoten ke `places` (`source, source_id`) | DATABASE §7.1 | — | [ ] | — |
+| M1-01 | `scripts/ingest_overture.py` (DuckDB, bbox + `confidence ≥ 0.5`) | DATABASE §7.1 | qolyubi | [x] | — |
+| M1-02 | Mapping kategori Overture/OSM → 7 slug + unit test | DATABASE §7.2 | qolyubi | [x] | — |
+| M1-03 | Ekstraksi streaming + upsert idempoten ke `places` (`source, source_id`) | DATABASE §7.1 | qolyubi | [x] | — |
 | M1-04 | `scripts/ingest_osm.py` (Overpass) + dedupe 30 m / similarity > 0.6 | DATABASE §7.4 | — | [ ] | — |
 | M1-05 | `scripts/normalize_hours.ts` + `pnpm data:hours` | DATABASE §7.3 | — | [ ] | — |
 | M1-06 | Verifikasi kualitas: `lainnya` < 5%, duplikat < 1%, POI di dalam bbox | DATABASE §10 | — | [ ] | — |

@@ -58,6 +58,7 @@ pnpm start                        # jalankan hasil build
 pnpm lint                         # ESLint
 pnpm typecheck                    # tsc --noEmit
 pnpm test                         # Vitest (unit)
+pnpm test:py                      # pytest (unit skrip Python)
 pnpm test:e2e                     # Playwright
 pnpm format                       # Prettier
 
@@ -74,7 +75,7 @@ pnpm data:hours                   # normalisasi jam buka
 pnpm analyze                      # grid + DBSCAN -> analysis_runs
 ```
 
-**Sebelum menyatakan selesai, minimal jalankan:** `pnpm lint && pnpm typecheck && pnpm test`.
+**Sebelum menyatakan selesai, minimal jalankan:** `pnpm lint && pnpm typecheck && pnpm test && pnpm test:py`.
 
 ---
 
@@ -192,7 +193,7 @@ Detail lengkap: [ARCHITECTURE.md §4](./ARCHITECTURE.md#4-struktur-folder).
 ## 9. Definition of Done
 
 - [ ] Acceptance criteria di PRD terpenuhi.
-- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test` lulus.
+- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:py` lulus.
 - [ ] Tidak ada `console.log` sisa debugging.
 - [ ] Semua state UI (loading/empty/error) ditangani.
 - [ ] RLS & validasi input ada untuk data baru.
