@@ -816,6 +816,8 @@ alter table public.reviews          enable row level security;
 alter table public.analysis_runs    enable row level security;
 alter table public.grid_cells       enable row level security;
 alter table public.hotspot_clusters enable row level security;
+alter table public.geocode_cache    enable row level security;
+alter table public.rate_limit_hits  enable row level security;
 
 -- Baca publik
 create policy categories_read on public.categories
@@ -867,6 +869,30 @@ create policy reviews_delete_own on public.reviews
 ```
 
 > Tidak ada policy `insert/update/delete` untuk `places`, `grid_cells`, `hotspot_clusters`, `analysis_runs`, dan `categories`. Artinya hanya `service_role` (bypass RLS) yang bisa menulis — dipakai oleh skrip ingestion & analisis.
+>
+> `geocode_cache` dan `rate_limit_hits` hanya dapat diakses `service_role` (tanpa policy untuk `anon`/`authenticated`).
+
+### 6.1 Grants tabel
+
+RLS membatasi **baris**; `GRANT` menentukan **operasi** yang boleh dicoba sebuah role. Keduanya wajib ada — tanpa grant, PostgREST membalas `42501 permission denied for table`.
+
+```sql
+-- Baca publik (difilter policy)
+grant select on public.categories, public.places, public.profiles,
+  public.reviews, public.analysis_runs, public.grid_cells,
+  public.hotspot_clusters
+  to anon, authenticated;
+
+-- Tulis milik sendiri (dibatasi policy)
+grant insert, update, delete on public.reviews to authenticated;
+grant insert, delete on public.favorites to authenticated;
+grant update on public.profiles to authenticated;
+
+-- Server (ingest/analisis): bypass RLS tetap butuh grant tabel
+grant select, insert, update, delete on all tables in schema public to service_role;
+
+notify pgrst, 'reload schema';
+```
 
 ---
 

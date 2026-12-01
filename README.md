@@ -12,7 +12,7 @@ Dibangun sebagai proyek mata kuliah GPS semester 5.
 
 | Milestone | Status |
 |---|---|
-| M0 — Fondasi (Next.js, Postgres/PostGIS, tooling) | ✅ selesai (migrasi belum diterapkan ke DB) |
+| M0 — Fondasi (Next.js, Postgres/PostGIS, tooling) | ✅ selesai |
 | M1 — Data (Overture + OSM) | ⬜ belum |
 | M2 — LBS (peta & tempat terdekat) | ⬜ belum |
 | M3 — Geospatial (grid + DBSCAN) | ⬜ belum |
