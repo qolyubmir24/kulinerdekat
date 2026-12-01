@@ -52,19 +52,19 @@ Urutan 3 task teratas yang harus dikerjakan sekarang:
 |---|---|---|---|---|---|
 | M0-01 | Dokumen perencanaan (7 file + `.env.example`) | semua dok | qolyubi | [x] | [6d18ece](https://github.com/qolyubmir24/kulinerdekat/commit/6d18ece) |
 | M0-02 | Init Next.js 15 + TS + Tailwind 4 + pnpm | TECH_STACK §2, §6 | qolyubi | [x] | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
-| M0-03 | Supabase lokal/project + `postgis` + `pg_trgm` | DATABASE §3 | qolyubi | [x] | commit M0-db |
-| M0-04 | Migrasi `categories` + seed 7 kategori | DATABASE §4.1 | qolyubi | [x] | commit M0-db |
-| M0-05 | Migrasi `places` + index GiST & trigram | DATABASE §4.2 | qolyubi | [x] | commit M0-db |
-| M0-06 | Migrasi `profiles` + trigger `on_auth_user_created` | DATABASE §4.3 | qolyubi | [x] | commit M0-db |
-| M0-07 | Migrasi `favorites`, `reviews` + trigger `refresh_place_rating` | DATABASE §4.4–4.5 | qolyubi | [x] | commit M0-db |
-| M0-08 | Migrasi `analysis_runs`, `grid_cells`, `hotspot_clusters` | DATABASE §4.6–4.8 | qolyubi | [x] | commit M0-db |
-| M0-09 | Migrasi `geocode_cache`, `rate_limit_hits` | DATABASE §4.9–4.10 | qolyubi | [x] | commit M0-db |
-| M0-10 | Fungsi `is_open_now`, `nearby_places`, `stats_summary`, `latest_run_id` + grants | DATABASE §5, §5.7 | qolyubi | [x] | commit M0-db |
-| M0-11 | RLS + policy semua tabel | DATABASE §6 | qolyubi | [x] | commit M0-db |
+| M0-03 | Supabase lokal/project + `postgis` + `pg_trgm` | DATABASE §3 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
+| M0-04 | Migrasi `categories` + seed 7 kategori | DATABASE §4.1 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
+| M0-05 | Migrasi `places` + index GiST & trigram | DATABASE §4.2 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
+| M0-06 | Migrasi `profiles` + trigger `on_auth_user_created` | DATABASE §4.3 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
+| M0-07 | Migrasi `favorites`, `reviews` + trigger `refresh_place_rating` | DATABASE §4.4–4.5 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
+| M0-08 | Migrasi `analysis_runs`, `grid_cells`, `hotspot_clusters` | DATABASE §4.6–4.8 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
+| M0-09 | Migrasi `geocode_cache`, `rate_limit_hits` | DATABASE §4.9–4.10 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
+| M0-10 | Fungsi `is_open_now`, `nearby_places`, `stats_summary`, `latest_run_id` + grants | DATABASE §5, §5.7 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
+| M0-11 | RLS + policy semua tabel | DATABASE §6 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
 | M0-12 | `lib/config.ts` (BBOX, center peta, radius default) | ARCHITECTURE §4 | qolyubi | [x] | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
 | M0-13 | `lib/supabase/{client,server,admin}.ts` | TECH_STACK §3.4 | qolyubi | [x] | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
 | M0-14 | `lib/http/{ok,fail,errors,requestId}.ts` (envelope API) | API §1 | qolyubi | [x] | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
-| M0-15 | Generate `types/database.ts` | ARCHITECTURE §3 | qolyubi | [x] | commit M0-db |
+| M0-15 | Generate `types/database.ts` | ARCHITECTURE §3 | qolyubi | [x] | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
 | M0-16 | `.env.example` + validasi env (Zod) | AGENTS §7 | qolyubi | [x] | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
 | M0-17 | Layout dasar + `globals.css` token desain + font | DESIGN §2 | qolyubi | [x] | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
 | M0-18 | ESLint, Prettier, Vitest, CI lint/typecheck/test | AGENTS §3, §9 | qolyubi | [x] | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
@@ -185,4 +185,4 @@ Format:
 |---|---|---|
 | 2026-12-01 | 7 dokumen perencanaan + `.env.example` selesai | [6d18ece](https://github.com/qolyubmir24/kulinerdekat/commit/6d18ece) |
 | 2026-12-01 | M0: scaffold Next.js 15/Tailwind 4, Supabase client, envelope HTTP, 9 migrasi + seed, CI. Formatter jarak diperbaiki (2 test gagal → 4 hijau). `lint`/`typecheck`/`test`/`build` hijau. | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
-| 2026-12-02 | M0 tuntas: project Supabase cloud (Singapore) + 10 migrasi + seed; migrasi `m0_grants` menutup error `42501` (RLS tanpa GRANT); `types/database.ts` digenerate; smoke test `nearby_places`, `is_open_now`, filter kategori, dan penolakan RLS/`run_analysis` lulus. | commit M0-db |
+| 2026-12-02 | M0 tuntas: project Supabase cloud (Singapore) + 10 migrasi + seed; migrasi `m0_grants` menutup error `42501` (RLS tanpa GRANT); `types/database.ts` digenerate; smoke test `nearby_places`, `is_open_now`, filter kategori, dan penolakan RLS/`run_analysis` lulus. | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
