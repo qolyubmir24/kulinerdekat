@@ -1,0 +1,184 @@
+# TODO — KulinerDekat
+
+> **Milestone aktif:** M0 — Fondasi
+> **Progress:** 1 / 66 task selesai
+> **Diperbarui:** 1 Desember 2026
+> **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
+
+---
+
+## 1. Cara Pakai (wajib dibaca agent & kontributor)
+
+1. Baca `AGENTS.md` → buka **§2 Next Up** → ambil item paling atas.
+2. Baca referensi yang tertulis di baris task (kolom **Ref**) sebelum menulis kode.
+3. Implementasi + test.
+4. Jalankan `pnpm lint && pnpm typecheck && pnpm test`.
+5. Perbarui baris task: status, PR/commit, lalu pindahkan **Next Up**.
+6. Commit **kode + perubahan TODO.md dalam satu PR**, baru push.
+7. Perbarui baris `Progress` dan `Diperbarui` di header.
+
+### Arti status
+
+| Simbol | Arti |
+|---|---|
+| `[ ]` | Belum dikerjakan |
+| `[~]` | Sedang dikerjakan / sudah ada kode tapi belum lulus DoD |
+| `[x]` | Selesai — acceptance criteria PRD **dan** DoD [AGENTS.md §9](./AGENTS.md#9-definition-of-done) terpenuhi |
+
+> `[x]` tanpa link PR dianggap belum selesai. Jangan mencentang karena "kodenya sudah ditulis".
+
+### Aturan kolaborasi
+
+- Satu PR = satu update `TODO.md` (hindari konflik merge).
+- Ambil task dengan mengisi kolom **Owner** sebelum mulai, agar tidak dobel.
+- Jika menemukan task baru, tambahkan dengan ID lanjutan dan catat di **Log**.
+- Jika terhalang, pindahkan ke **Blocker** dengan satu kalimat penyebab.
+
+---
+
+## 2. Next Up
+
+Urutan 3 task teratas yang harus dikerjakan sekarang:
+
+1. [ ] **M0-02** — Init Next.js 15 + TypeScript + Tailwind 4 + pnpm — *Ref: TECH_STACK §2, §6*
+2. [ ] **M0-03** — Buat Supabase project lokal + aktifkan `postgis` & `pg_trgm` — *Ref: DATABASE §3*
+3. [ ] **M0-04** — Migrasi `categories` + seed 7 kategori — *Ref: DATABASE §4.1*
+
+---
+
+## 3. M0 — Fondasi
+
+| ID | Task | Ref | Owner | Status | PR |
+|---|---|---|---|---|---|
+| M0-01 | Dokumen perencanaan (7 file + `.env.example`) | semua dok | — | [x] | — |
+| M0-02 | Init Next.js 15 + TS + Tailwind 4 + pnpm | TECH_STACK §2, §6 | — | [ ] | — |
+| M0-03 | Supabase lokal/project + `postgis` + `pg_trgm` | DATABASE §3 | — | [ ] | — |
+| M0-04 | Migrasi `categories` + seed 7 kategori | DATABASE §4.1 | — | [ ] | — |
+| M0-05 | Migrasi `places` + index GiST & trigram | DATABASE §4.2 | — | [ ] | — |
+| M0-06 | Migrasi `profiles` + trigger `on_auth_user_created` | DATABASE §4.3 | — | [ ] | — |
+| M0-07 | Migrasi `favorites`, `reviews` + trigger `refresh_place_rating` | DATABASE §4.4–4.5 | — | [ ] | — |
+| M0-08 | Migrasi `analysis_runs`, `grid_cells`, `hotspot_clusters` | DATABASE §4.6–4.8 | — | [ ] | — |
+| M0-09 | Migrasi `geocode_cache`, `rate_limit_hits` | DATABASE §4.9–4.10 | — | [ ] | — |
+| M0-10 | Fungsi `is_open_now`, `nearby_places`, `stats_summary`, `latest_run_id` + grants | DATABASE §5, §5.7 | — | [ ] | — |
+| M0-11 | RLS + policy semua tabel | DATABASE §6 | — | [ ] | — |
+| M0-12 | `lib/config.ts` (BBOX, center peta, radius default) | ARCHITECTURE §4 | — | [ ] | — |
+| M0-13 | `lib/supabase/{client,server,admin}.ts` | TECH_STACK §3.4 | — | [ ] | — |
+| M0-14 | `lib/http/{ok,fail,errors,requestId}.ts` (envelope API) | API §1 | — | [ ] | — |
+| M0-15 | Generate `types/database.ts` | ARCHITECTURE §3 | — | [ ] | — |
+| M0-16 | `.env.example` + validasi env (Zod) | AGENTS §7 | — | [ ] | — |
+| M0-17 | Layout dasar + `globals.css` token desain + font | DESIGN §2 | — | [ ] | — |
+| M0-18 | ESLint, Prettier, Vitest, CI lint/typecheck/test | AGENTS §3, §9 | — | [ ] | — |
+
+**Kriteria selesai M0:** `pnpm dev` jalan, `supabase db push` sukses, `types/database.ts` tergenerate, CI hijau.
+
+---
+
+## 4. M1 — Data
+
+| ID | Task | Ref | Owner | Status | PR |
+|---|---|---|---|---|---|
+| M1-01 | `scripts/ingest_overture.py` (DuckDB, bbox + `confidence ≥ 0.5`) | DATABASE §7.1 | — | [ ] | — |
+| M1-02 | Mapping kategori Overture/OSM → 7 slug + unit test | DATABASE §7.2 | — | [ ] | — |
+| M1-03 | Staging + upsert idempoten ke `places` (`source, source_id`) | DATABASE §7.1 | — | [ ] | — |
+| M1-04 | `scripts/ingest_osm.py` (Overpass) + dedupe 30 m / similarity > 0.6 | DATABASE §7.4 | — | [ ] | — |
+| M1-05 | `scripts/normalize_hours.ts` + `pnpm data:hours` | DATABASE §7.3 | — | [ ] | — |
+| M1-06 | Verifikasi kualitas: `lainnya` < 5%, duplikat < 1%, POI di dalam bbox | DATABASE §10 | — | [ ] | — |
+| M1-07 | `supabase/seed.sql` (10 POI contoh untuk dev) | DATABASE §9 | — | [ ] | — |
+
+**Kriteria selesai M1:** ≥ 10.000 POI masuk, ≥ 95% kategori valid, ≥ 40% punya jam buka.
+
+---
+
+## 5. M2 — LBS
+
+| ID | Task | Ref | Owner | Status | PR |
+|---|---|---|---|---|---|
+| M2-01 | `MapShell` (Leaflet dynamic import, tile CARTO, attribution) | DESIGN §5 | — | [ ] | — |
+| M2-02 | `LocateButton` + geolocation + fallback tolak izin | PRD F1 | — | [ ] | — |
+| M2-03 | `PlaceMarkers` + sinkronisasi klik marker ↔ kartu | PRD F2 | — | [ ] | — |
+| M2-04 | `PlaceList` + `PlaceCard` + skeleton & empty state | PRD F2, DESIGN §4.1 | — | [ ] | — |
+| M2-05 | `GET /places/nearby` + skema Zod + envelope | API §3.1 | — | [ ] | — |
+| M2-06 | `GET /places` (search+bbox) & `GET /places/{id}` | API §3.2–3.3 | — | [ ] | — |
+| M2-07 | `RadiusSlider` + state di URL | PRD F2, DESIGN §4.3 | — | [ ] | — |
+| M2-08 | `CategoryChips` + toggle `open_only` + state di URL | PRD F3 | — | [ ] | — |
+| M2-09 | Halaman `/place/[id]` (jadwal, rating, mini-map, tombol rute) | PRD F5 | — | [ ] | — |
+| M2-10 | `GET /categories` + cache 1 jam | API §3.7 | — | [ ] | — |
+| M2-11 | Formatter jarak/angka Indonesia + unit test | AGENTS §11 | — | [ ] | — |
+
+**Kriteria selesai M2:** F1–F5 lulus acceptance criteria; nearby P95 < 400 ms.
+
+---
+
+## 6. M3 — Geospatial
+
+| ID | Task | Ref | Owner | Status | PR |
+|---|---|---|---|---|---|
+| M3-01 | `scripts/analyze.sql` + `run_analysis()` (grid, persentil, DBSCAN) | DATABASE §5.4 | — | [ ] | — |
+| M3-02 | `POST /analysis/run` + header `x-analysis-secret` | API §3.18 | — | [ ] | — |
+| M3-03 | `GET /grid` (GeoJSON + `thresholds`) | API §3.8 | — | [ ] | — |
+| M3-04 | `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` | API §3.9–3.11 | — | [ ] | — |
+| M3-05 | `scripts/label_clusters.ts` (reverse geocode nama kawasan) | ARCHITECTURE §5.1 | — | [ ] | — |
+| M3-06 | `GridLayer` choropleth `YlOrRd` + tooltip per sel | DESIGN §5 | — | [ ] | — |
+| M3-07 | `HotspotLayer` + `HotspotLegend` 5 kelas | DESIGN §4.6 | — | [ ] | — |
+| M3-08 | Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` | PRD F4, F9 | — | [ ] | — |
+| M3-09 | `LayerToggle` (marker / grid / hotspot) + urutan render | DESIGN §4.5 | — | [ ] | — |
+| M3-10 | GitHub Actions cron mingguan → `POST /analysis/run` | ARCHITECTURE §9 | — | [ ] | — |
+| M3-11 | Halaman `/tentang` (metode, sumber data, atribusi) | PRD §12 | — | [ ] | — |
+
+**Kriteria selesai M3:** analisis bisa dijalankan ulang & idempoten; hotspot/sepi tampil dengan legenda dan `computed_at`.
+
+---
+
+## 7. M4 — Akun
+
+| ID | Task | Ref | Owner | Status | PR |
+|---|---|---|---|---|---|
+| M4-01 | Supabase Auth (browser + server client) & refresh sesi | TECH_STACK §3.4 | — | [ ] | — |
+| M4-02 | Halaman `/masuk`, `/daftar`, `auth/callback` | PRD F6 | — | [ ] | — |
+| M4-03 | `UserMenu` + logout | PRD F6 | — | [ ] | — |
+| M4-04 | `GET|PATCH /profile` + halaman `/profil` | API §3.15–3.16 | — | [ ] | — |
+| M4-05 | API favorit + tombol hati (optimistic UI) | PRD F7 | — | [ ] | — |
+| M4-06 | Halaman `/favorit` (protected) | PRD F7 | — | [ ] | — |
+| M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | — | [ ] | — |
+| M4-08 | `ReviewList` + ringkasan rating + paginasi | API §3.4 | — | [ ] | — |
+| M4-09 | Login gate + redirect `next` | PRD F6 | — | [ ] | — |
+| M4-10 | Test integrasi trigger agregasi rating | DATABASE §4.5 | — | [ ] | — |
+
+**Kriteria selesai M4:** F6–F8 lulus; rating POI berubah otomatis setelah ulasan.
+
+---
+
+## 8. M5 — Polish & Rilis
+
+| ID | Task | Ref | Owner | Status | PR |
+|---|---|---|---|---|---|
+| M5-01 | Audit a11y (axe) + fallback daftar untuk peta | DESIGN §7 | — | [ ] | — |
+| M5-02 | Lighthouse perf & a11y ≥ 90, LCP < 2,5 s | PRD §8 | — | [ ] | — |
+| M5-03 | State offline, error boundary, toast | DESIGN §4.10 | — | [ ] | — |
+| M5-04 | Rate limit + header CSP | API §5, ARCHITECTURE §7 | — | [ ] | — |
+| M5-05 | E2E Playwright alur utama | AGENTS §11 | — | [ ] | — |
+| M5-06 | Deploy Vercel + env produksi + `/health` monitor | ARCHITECTURE §9 | — | [ ] | — |
+| M5-07 | README + skrip demo + atribusi data | PRD §12 | — | [ ] | — |
+| M5-08 | Uji reproduksibilitas: reset → ingest → analyze → hasil sama | PRD F10 | — | [ ] | — |
+| M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | — | [ ] | — |
+
+**Kriteria selesai M5:** demo siap, deploy publik, dokumentasi lengkap, semua DoD terpenuhi.
+
+---
+
+## 9. Blocker
+
+_Tidak ada blocker._
+
+<!--
+Format:
+- **[M3-01]** Menunggu keputusan parameter DBSCAN dari dosen pembimbing. (sejak 2026-12-03)
+-->
+
+---
+
+## 10. Log
+
+| Tanggal | Ringkasan | PR |
+|---|---|---|
+| 2026-12-01 | 7 dokumen perencanaan + `.env.example` selesai | — |
