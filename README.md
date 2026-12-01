@@ -1,0 +1,122 @@
+# KulinerDekat
+
+> Temukan yang dekat, pahami yang ramai.
+
+Aplikasi web yang menggabungkan **Location-Based Service** (tempat makan terdekat dari posisi pengguna) dengan **Geospatial Intelligence** (peta hotspot kuliner dan kawasan sepi) untuk wilayah Yogyakarta.
+
+Dibangun sebagai proyek mata kuliah GPS semester 5.
+
+---
+
+## Status
+
+| Milestone | Status |
+|---|---|
+| M0 — Fondasi (Next.js, Postgres/PostGIS, tooling) | ✅ selesai (migrasi belum diterapkan ke DB) |
+| M1 — Data (Overture + OSM) | ⬜ belum |
+| M2 — LBS (peta & tempat terdekat) | ⬜ belum |
+| M3 — Geospatial (grid + DBSCAN) | ⬜ belum |
+| M4 — Akun (auth, favorit, ulasan) | ⬜ belum |
+| M5 — Polish & rilis | ⬜ belum |
+
+Papan progres harian: [`TODO.md`](./TODO.md).
+
+---
+
+## Stack
+
+Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Leaflet · Supabase Postgres + PostGIS · DuckDB (ingesti) · Vitest.
+
+Detail & alasan pemilihan: [`TECH_STACK.md`](./TECH_STACK.md).
+
+---
+
+## Prasyarat
+
+- Node.js 20+ (disarankan 22/24)
+- pnpm 12 (`corepack enable` lalu `corepack prepare pnpm@12.15.0 --activate`)
+- Akun/proyek Supabase (PostGIS aktif) **atau** Supabase CLI + Docker untuk lokal
+- Python 3.12 + `duckdb` hanya untuk skrip ingesti data
+
+---
+
+## Setup
+
+```bash
+# 1. Install dependency
+pnpm install
+
+# 2. Konfigurasi environment
+cp .env.example .env.local
+# isi NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, dll.
+
+# 3. Terapkan skema database
+supabase link --project-ref <ref>   # atau `supabase start` untuk lokal
+supabase db push
+supabase db reset                    # opsional: terapkan seed 10 POI dev
+
+# 4. Jalankan
+pnpm dev                             # http://localhost:3000
+```
+
+> Env divalidasi dengan Zod di `lib/config.ts`. Jika ada kunci yang hilang, aplikasi gagal cepat dengan pesan jelas.
+
+---
+
+## Perintah
+
+| Perintah | Fungsi |
+|---|---|
+| `pnpm dev` | Dev server (Turbopack) |
+| `pnpm build` | Production build |
+| `pnpm start` | Jalankan hasil build |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm test` | Vitest (unit) |
+
+Perintah data & analisis (`pnpm data:overture`, `pnpm data:osm`, `pnpm data:hours`, `pnpm analyze`) ditambahkan pada milestone M1/M3.
+
+---
+
+## Struktur
+
+```
+app/          halaman (RSC) + route handler /api/v1/* (M2+)
+components/   UI: map/, places/, hotspot/, reviews/, auth/, ui/ (M2+)
+lib/          config, Supabase client, formatter, envelope HTTP
+supabase/     migrations/ + seed.sql
+scripts/      ingesti & analisis (M1/M3)
+tests/        unit (Vitest) & e2e (M2+)
+types/        tipe database
+```
+
+Arsitektur lengkap: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+
+---
+
+## Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [`PRD.md`](./PRD.md) | Fitur, acceptance criteria, milestone |
+| [`TECH_STACK.md`](./TECH_STACK.md) | Teknologi & justifikasi |
+| [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Diagram & alur data |
+| [`DATABASE.md`](./DATABASE.md) | Skema, RLS, fungsi spasial |
+| [`API.md`](./API.md) | Kontrak endpoint |
+| [`DESIGN.md`](./DESIGN.md) | Token, layout, komponen, a11y |
+| [`AGENTS.md`](./AGENTS.md) | Aturan kerja agent/kontributor |
+| [`TODO.md`](./TODO.md) | Backlog & status |
+
+---
+
+## Data & Atribusi
+
+Data POI berasal dari [Overture Maps](https://overturemaps.org/) (CDLA-Permissive 2.0) dan [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Peta dasar: © OpenStreetMap contributors © CARTO. Atribusi wajib ditampilkan di UI.
+
+Rating dan ulasan berasal dari pengguna aplikasi ini — bukan salinan dari layanan pihak ketiga.
+
+---
+
+## Lisensi
+
+Belum ditentukan (proyek akademik).

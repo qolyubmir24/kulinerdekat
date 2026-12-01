@@ -8,6 +8,7 @@ out/
 build/
 dist/
 next-env.d.ts
+*.tsbuildinfo
 
 # ── Environment (JANGAN commit kunci) ───────────────────────
 .env

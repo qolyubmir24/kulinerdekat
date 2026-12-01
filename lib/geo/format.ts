@@ -1,0 +1,24 @@
+// Format angka Indonesia — AGENTS.md §5.6, §11.
+// < 1000 m → "212 m"; ≥ 1000 m → "1,2 km" (koma desimal).
+export function formatDistanceMeters(meters: number): string {
+  if (Number.isNaN(meters)) return "—";
+  if (meters < 1000) return `${Math.round(meters)} m`;
+  const km = meters / 1000;
+  const s = km.toLocaleString("id-ID", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 1,
+  });
+  return `${s} km`;
+}
+
+/** Angka umum: 18432 → "18.432", 4.6 → "4,6". */
+export function formatNumber(n: number, maxFractionDigits = 1): string {
+  return n.toLocaleString("id-ID", {
+    maximumFractionDigits: maxFractionDigits,
+  });
+}
+
+/** Label radius untuk slider: 1000 → "1 km", 800 → "800 m". */
+export function formatRadiusLabel(meters: number): string {
+  return formatDistanceMeters(meters);
+}

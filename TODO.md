@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
-> **Milestone aktif:** M0 — Fondasi
-> **Progress:** 1 / 66 task selesai
+> **Milestone aktif:** M0 — Fondasi (kode siap; verifikasi DB tertunda) → M1
+> **Progress:** 8 / 66 task selesai · 10 dikerjakan
 > **Diperbarui:** 1 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -40,9 +40,9 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M0-02** — Init Next.js 15 + TypeScript + Tailwind 4 + pnpm — *Ref: TECH_STACK §2, §6*
-2. [ ] **M0-03** — Buat Supabase project lokal + aktifkan `postgis` & `pg_trgm` — *Ref: DATABASE §3*
-3. [ ] **M0-04** — Migrasi `categories` + seed 7 kategori — *Ref: DATABASE §4.1*
+1. [~] **M0-03** — Unblock database: buat proyek Supabase / pasang CLI + Docker, lalu `supabase db push` — *Ref: DATABASE §3*
+2. [ ] **M1-01** — `scripts/ingest_overture.py` (DuckDB, bbox + `confidence ≥ 0.5`) — *Ref: DATABASE §7.1*
+3. [ ] **M1-02** — Mapping kategori Overture/OSM → 7 slug + unit test — *Ref: DATABASE §7.2*
 
 ---
 
@@ -50,26 +50,28 @@ Urutan 3 task teratas yang harus dikerjakan sekarang:
 
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
-| M0-01 | Dokumen perencanaan (7 file + `.env.example`) | semua dok | — | [x] | — |
-| M0-02 | Init Next.js 15 + TS + Tailwind 4 + pnpm | TECH_STACK §2, §6 | — | [ ] | — |
-| M0-03 | Supabase lokal/project + `postgis` + `pg_trgm` | DATABASE §3 | — | [ ] | — |
-| M0-04 | Migrasi `categories` + seed 7 kategori | DATABASE §4.1 | — | [ ] | — |
-| M0-05 | Migrasi `places` + index GiST & trigram | DATABASE §4.2 | — | [ ] | — |
-| M0-06 | Migrasi `profiles` + trigger `on_auth_user_created` | DATABASE §4.3 | — | [ ] | — |
-| M0-07 | Migrasi `favorites`, `reviews` + trigger `refresh_place_rating` | DATABASE §4.4–4.5 | — | [ ] | — |
-| M0-08 | Migrasi `analysis_runs`, `grid_cells`, `hotspot_clusters` | DATABASE §4.6–4.8 | — | [ ] | — |
-| M0-09 | Migrasi `geocode_cache`, `rate_limit_hits` | DATABASE §4.9–4.10 | — | [ ] | — |
-| M0-10 | Fungsi `is_open_now`, `nearby_places`, `stats_summary`, `latest_run_id` + grants | DATABASE §5, §5.7 | — | [ ] | — |
-| M0-11 | RLS + policy semua tabel | DATABASE §6 | — | [ ] | — |
-| M0-12 | `lib/config.ts` (BBOX, center peta, radius default) | ARCHITECTURE §4 | — | [ ] | — |
-| M0-13 | `lib/supabase/{client,server,admin}.ts` | TECH_STACK §3.4 | — | [ ] | — |
-| M0-14 | `lib/http/{ok,fail,errors,requestId}.ts` (envelope API) | API §1 | — | [ ] | — |
-| M0-15 | Generate `types/database.ts` | ARCHITECTURE §3 | — | [ ] | — |
-| M0-16 | `.env.example` + validasi env (Zod) | AGENTS §7 | — | [ ] | — |
-| M0-17 | Layout dasar + `globals.css` token desain + font | DESIGN §2 | — | [ ] | — |
-| M0-18 | ESLint, Prettier, Vitest, CI lint/typecheck/test | AGENTS §3, §9 | — | [ ] | — |
+| M0-01 | Dokumen perencanaan (7 file + `.env.example`) | semua dok | qolyubi | [x] | [6d18ece](https://github.com/qolyubmir24/kulinerdekat/commit/6d18ece) |
+| M0-02 | Init Next.js 15 + TS + Tailwind 4 + pnpm | TECH_STACK §2, §6 | qolyubi | [x] | commit M0 |
+| M0-03 | Supabase lokal/project + `postgis` + `pg_trgm` | DATABASE §3 | qolyubi | [~] | commit M0 |
+| M0-04 | Migrasi `categories` + seed 7 kategori | DATABASE §4.1 | qolyubi | [~] | commit M0 |
+| M0-05 | Migrasi `places` + index GiST & trigram | DATABASE §4.2 | qolyubi | [~] | commit M0 |
+| M0-06 | Migrasi `profiles` + trigger `on_auth_user_created` | DATABASE §4.3 | qolyubi | [~] | commit M0 |
+| M0-07 | Migrasi `favorites`, `reviews` + trigger `refresh_place_rating` | DATABASE §4.4–4.5 | qolyubi | [~] | commit M0 |
+| M0-08 | Migrasi `analysis_runs`, `grid_cells`, `hotspot_clusters` | DATABASE §4.6–4.8 | qolyubi | [~] | commit M0 |
+| M0-09 | Migrasi `geocode_cache`, `rate_limit_hits` | DATABASE §4.9–4.10 | qolyubi | [~] | commit M0 |
+| M0-10 | Fungsi `is_open_now`, `nearby_places`, `stats_summary`, `latest_run_id` + grants | DATABASE §5, §5.7 | qolyubi | [~] | commit M0 |
+| M0-11 | RLS + policy semua tabel | DATABASE §6 | qolyubi | [~] | commit M0 |
+| M0-12 | `lib/config.ts` (BBOX, center peta, radius default) | ARCHITECTURE §4 | qolyubi | [x] | commit M0 |
+| M0-13 | `lib/supabase/{client,server,admin}.ts` | TECH_STACK §3.4 | qolyubi | [x] | commit M0 |
+| M0-14 | `lib/http/{ok,fail,errors,requestId}.ts` (envelope API) | API §1 | qolyubi | [x] | commit M0 |
+| M0-15 | Generate `types/database.ts` | ARCHITECTURE §3 | qolyubi | [~] | commit M0 |
+| M0-16 | `.env.example` + validasi env (Zod) | AGENTS §7 | qolyubi | [x] | commit M0 |
+| M0-17 | Layout dasar + `globals.css` token desain + font | DESIGN §2 | qolyubi | [x] | commit M0 |
+| M0-18 | ESLint, Prettier, Vitest, CI lint/typecheck/test | AGENTS §3, §9 | qolyubi | [x] | commit M0 |
 
 **Kriteria selesai M0:** `pnpm dev` jalan, `supabase db push` sukses, `types/database.ts` tergenerate, CI hijau.
+
+> **Sisa M0:** buat proyek Supabase (atau pasang CLI + Docker), terapkan 9 migrasi, lalu regenerate `types/database.ts` — lihat Blocker §9.
 
 ---
 
@@ -168,7 +170,7 @@ Urutan 3 task teratas yang harus dikerjakan sekarang:
 
 ## 9. Blocker
 
-_Tidak ada blocker._
+- **[M0-03]** Belum ada proyek Supabase maupun CLI/Docker di mesin ini; 9 migrasi sudah ditulis tetapi belum diterapkan ke database. (sejak 2026-12-01)
 
 <!--
 Format:
@@ -181,4 +183,5 @@ Format:
 
 | Tanggal | Ringkasan | PR |
 |---|---|---|
-| 2026-12-01 | 7 dokumen perencanaan + `.env.example` selesai | — |
+| 2026-12-01 | 7 dokumen perencanaan + `.env.example` selesai | [6d18ece](https://github.com/qolyubmir24/kulinerdekat/commit/6d18ece) |
+| 2026-12-01 | M0: scaffold Next.js 15/Tailwind 4, Supabase client, envelope HTTP, 9 migrasi + seed, CI. Formatter jarak diperbaiki (2 test gagal → 4 hijau). `lint`/`typecheck`/`test`/`build` hijau. | commit M0 |
