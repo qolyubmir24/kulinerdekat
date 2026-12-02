@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M3 — Geospatial (M1 menunggu keputusan target data; M2 fungsional selesai)
-> **Progress:** 36 / 66 task selesai
+> **Progress:** 37 / 66 task selesai
 > **Diperbarui:** 2 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -40,9 +40,9 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [~] **M3-01** — `scripts/analyze.sql` + `run_analysis()` (grid, persentil, DBSCAN) — *Ref: DATABASE §5.4*
-2. [ ] **M3-02** — `POST /analysis/run` + header `x-analysis-secret` — *Ref: API §3.18*
-3. [ ] **M3-03** — `GET /grid` (GeoJSON + `thresholds`) — *Ref: API §3.8*
+1. [ ] **M3-02** — `POST /analysis/run` + header `x-analysis-secret` — *Ref: API §3.18*
+2. [ ] **M3-03** — `GET /grid` (GeoJSON + `thresholds`) — *Ref: API §3.8*
+3. [ ] **M3-04** — `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` — *Ref: API §3.9–3.11*
 
 ---
 
@@ -125,7 +125,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
-| M3-01 | `scripts/analyze.sql` + `run_analysis()` (grid, persentil, DBSCAN) | DATABASE §5.4 | Codex | [~] | — |
+| M3-01 | `scripts/analyze.sql` + `run_analysis()` (grid, persentil, DBSCAN) | DATABASE §5.4 | Codex | [x] | [#1](https://github.com/qolyubmir24/kulinerdekat/pull/1) |
 | M3-02 | `POST /analysis/run` + header `x-analysis-secret` | API §3.18 | — | [ ] | — |
 | M3-03 | `GET /grid` (GeoJSON + `thresholds`) | API §3.8 | — | [ ] | — |
 | M3-04 | `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` | API §3.9–3.11 | — | [ ] | — |
@@ -201,3 +201,4 @@ Format:
 | 2026-12-02 | M2-01..05 + M2-11: peta Leaflet dinamis (CARTO), geolokasi + fallback, pin per kategori, daftar kartu dengan skeleton/empty/error, sinkronisasi marker ↔ kartu, `GET /places/nearby` + `nearby_places_count`, formatter teruji, smoke E2E desktop & 360 px. | [50b9279](https://github.com/qolyubmir24/kulinerdekat/commit/50b9279) |
 | 2026-12-02 | M2-07/08/10: filter radius (debounce 300 ms) + kategori + `open_only` dengan state URL shareable, `GET /categories` (cache 1 jam), warna kategori DB diselaraskan dengan token DESIGN, 4 E2E lulus. | [489085d](https://github.com/qolyubmir24/kulinerdekat/commit/489085d) |
 | 2026-12-02 | M2-06/09: RPC `search_places` (q + bbox, total window, sort relevance/rating/name) + `GET /places`, `GET /places/{id}` (jarak Haversine, `is_open_now`), halaman `/place/[id]` (jadwal mingguan, kontak, mini-map dinamis, tombol Rute, gerbang favorit), 404 global, unit + 3 E2E baru. | [d14eb36](https://github.com/qolyubmir24/kulinerdekat/commit/d14eb36) |
+| 2026-12-02 | M3-01: migrasi dan `pnpm analyze` terverifikasi di Supabase. Dari 9.640 POI, analisis menghasilkan 264 sel hotspot, 1.217 sel sepi, dan 71 klaster DBSCAN (25 memenuhi ambang ≥ 20 POI). Dua run sukses menghasilkan data identik. Uji run gagal dan pembatasan izin RPC lulus. | [#1](https://github.com/qolyubmir24/kulinerdekat/pull/1) |
