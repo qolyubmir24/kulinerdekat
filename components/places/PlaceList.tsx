@@ -17,6 +17,8 @@ export interface PlaceListProps {
   isFetching: boolean;
   error: NearbyApiError | null;
   selectedId: string | null;
+  /** Hanya diisi saat lokasi pengguna diketahui (untuk jarak di detail). */
+  origin: { lat: number; lng: number } | null;
   onSelect: (id: string) => void;
   onRetry: () => void;
   onExpandRadius: () => void;
@@ -31,6 +33,7 @@ export function PlaceList({
   isFetching,
   error,
   selectedId,
+  origin,
   onSelect,
   onRetry,
   onExpandRadius,
@@ -117,6 +120,11 @@ export function PlaceList({
               key={place.id}
               place={place}
               selected={place.id === selectedId}
+              detailHref={
+                origin
+                  ? `/place/${place.id}?lat=${origin.lat}&lng=${origin.lng}`
+                  : `/place/${place.id}`
+              }
               onSelect={onSelect}
             />
           ))}

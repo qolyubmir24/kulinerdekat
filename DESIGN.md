@@ -206,6 +206,37 @@ Transisi 220 ms `cubic-bezier(.32,.72,0,1)`. Peta tetap bisa digeser saat sheet 
 └──────────────────────────────────────────────────────────────┘
 ```
 
+### 3.4 Halaman Detail Tempat
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ Header: ← Kembali ke peta                    KulinerDekat     │
+├──────────────────────────────────────────────────────────────┤
+│ ● Kafe                                                       │
+│ Kopi Klotok                                 [Rute] [Simpan]  │
+│ Jl. Kaliurang KM 5, Sleman                                   │
+│ [Buka sekarang] ★ 4,6 (18 ulasan) · 1,2 km dari lokasi kamu   │
+├───────────────────────────────┬──────────────────────────────┤
+│ Jadwal buka (Senin–Minggu)    │ Lokasi (mini-map)            │
+│ Senin      08.00–22.00        │        ● pin kategori        │
+│ …                             │ Buka di Google Maps          │
+│ Kontak (telepon/website)      │                              │
+│ Ulasan pengguna               │                              │
+│ Sumber data                   │                              │
+└───────────────────────────────┴──────────────────────────────┘
+```
+
+| Aturan | Detail |
+|---|---|
+| Lebar konten | Maks. `64rem`, padding 16 px; dua kolom ≥ 1024 px, satu kolom di mobile |
+| Jam buka | Satu baris per hari; format `08.00–22.00` (titik), hari tanpa jadwal → "Tutup" |
+| Status buka | Badge hanya tampil bila `is_open_now` bukan `null`; `null` ≠ tutup |
+| Jarak | Hanya tampil bila `?lat=&lng=` tersedia; format sama dengan PlaceCard |
+| Aksi utama | `Rute` = tautan eksternal Google Maps (`target="_blank"`, `rel="noopener noreferrer"`) |
+| Favorit | Belum login → `/masuk?next=/place/{id}`; label aksesibel "Simpan … ke favorit" |
+| Mini-map | Leaflet dimuat dinamis (`ssr:false`), tanpa zoom control & scroll wheel, attribution tetap tampil |
+| 404 | Id tidak valid/tidak aktif → halaman "Tempat tidak ditemukan" + tautan kembali ke peta |
+
 ---
 
 ## 4. Komponen
@@ -230,7 +261,7 @@ Transisi 220 ms `cubic-bezier(.32,.72,0,1)`. Peta tetap bisa digeser saat sheet 
 | Badge buka | `Buka` (hijau) / `Tutup` (merah) / tidak tampil bila `null` |
 | Foto | Opsional; placeholder gradien amber bila `null` |
 | State | default, hover (shadow-md), selected (ring 2 px amber) |
-| Aksi | klik → detail; ikon hati → favorit (login gate) |
+| Aksi | Klik badan kartu → sorot marker; panah kanan → halaman detail |
 
 ### 4.2 CategoryChips
 

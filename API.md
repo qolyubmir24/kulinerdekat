@@ -208,11 +208,22 @@ GET /api/v1/places?q=nasi&bbox=110.34,-7.82,110.40,-7.78&sort=rating&limit=3
       "price_level": 2
     }
   ],
-  "meta": { "total": 3, "limit": 3, "offset": 0, "has_more": false }
+  "meta": {
+    "request_id": "…",
+    "took_ms": 42,
+    "total": 3,
+    "limit": 3,
+    "offset": 0,
+    "has_more": false
+  }
 }
 ```
 
-> `q` kosong **dan** `bbox` kosong → `400 VALIDATION_ERROR` (mencegah full-table scan).
+> Minimal salah satu dari `q` atau `bbox` wajib diisi; keduanya kosong → `400 VALIDATION_ERROR` (mencegah full-table scan). `q` dan `bbox` boleh digabung.
+>
+> - `sort=relevance`: `similarity(name, q)` bila `q` ada, lalu rating tertinggi; tanpa `q` sama dengan `rating`.
+> - `%`, `_`, dan `\` pada `q` diperlakukan literal, bukan wildcard.
+> - `meta` selalu memuat `request_id`, `took_ms`, `total`, `limit`, `offset`, `has_more`.
 
 ---
 
@@ -245,8 +256,10 @@ GET /api/v1/places?q=nasi&bbox=110.34,-7.82,110.40,-7.78&sort=rating&limit=3
 }
 ```
 
-- `distance_m` diisi bila request menyertakan `?lat=&lng=`.
+- `distance_m` diisi bila request menyertakan `?lat=&lng=` (harus berpasangan; jika tidak → `400 VALIDATION_ERROR`).
 - `is_favorite` diisi bila pengguna login (selain itu `false`).
+- `hours` dan `is_open_now` bernilai `null` bila data jam buka tidak ada — **bukan** berarti tutup.
+- `{id}` bukan UUID valid, atau tempat tidak aktif/tidak ada → `404 NOT_FOUND`.
 
 ---
 

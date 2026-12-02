@@ -23,6 +23,8 @@ export interface MapShellProps {
   zoom: number;
   focus?: LatLng | null;
   onMapClick?: (point: LatLng) => void;
+  zoomControl?: boolean;
+  scrollWheelZoom?: boolean;
   children?: ReactNode;
 }
 
@@ -57,6 +59,8 @@ export default function MapShell({
   zoom,
   focus,
   onMapClick,
+  zoomControl = true,
+  scrollWheelZoom = true,
   children,
 }: MapShellProps) {
   return (
@@ -66,11 +70,11 @@ export default function MapShell({
       minZoom={MAP_ZOOM_MIN}
       maxZoom={MAP_ZOOM_MAX}
       zoomControl={false}
-      scrollWheelZoom
+      scrollWheelZoom={scrollWheelZoom}
       className="h-full w-full"
     >
       <TileLayer url={MAP_TILE_URL} attribution={MAP_ATTRIBUTION} />
-      <ZoomControl position="topleft" />
+      {zoomControl && <ZoomControl position="topleft" />}
       <MapEffects
         center={center}
         zoom={zoom}

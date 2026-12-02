@@ -1,0 +1,76 @@
+import { expect, test } from "@playwright/test";
+
+// Smoke test M2-09: halaman detail tempat + gerbang favorit (PRD F5).
+const YOGYAKARTA = { latitude: -7.7956, longitude: 110.3695 };
+
+test.use({ geolocation: YOGYAKARTA, permissions: ["geolocation"] });
+
+test("membuka detail tempat dari kartu daftar", async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  await page.goto("/");
+  await expect(page.getByText(/\d+ tempat dalam/)).toBeVisible({
+    timeout: 30_000,
+  });
+
+  const firstCard = page.getByRole("listitem").first();
+  const name = (await firstCard.locator("button span.truncate").first().textContent())
+    ?.trim();
+  expect(name).toBeTruthy();
+
+  await firstCard.getByRole("link", { name: /^Lihat detail/ }).click();
+
+  await expect(page).toHaveURL(/\/place\/[0-9a-f-]{36}/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(name!);
+  await expect(page.getByRole("heading", { name: "Jadwal buka" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lokasi" })).toBeVisible();
+
+  const routeLink = page.getByRole("link", { name: "Rute" });
+  await expect(routeLink).toHaveAttribute("href", /google\.com\/maps\/dir/);
+
+  // Mini-map Leaflet dimuat dinamis (bukan SSR).
+  await expect(page.locator(".leaflet-container")).toBeVisible({
+    timeout: 30_000,
+  });
+
+  await expect(
+    page.getByRole("link", { name: "Kembali ke peta" })
+  ).toHaveAttribute("href", "/");
+
+  expect(pageErrors).toEqual([]);
+});
+
+test("favorit tanpa login diarahkan ke /masuk dengan next", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText(/\d+ tempat dalam/)).toBeVisible({
+    timeout: 30_000,
+  });
+
+  await page
+    .getByRole("listitem")
+    .first()
+    .getByRole("link", { name: /^Lihat detail/ })
+    .click();
+
+  const favorite = page.getByRole("link", { name: /Simpan .* ke favorit/ });
+  const href = await favorite.getAttribute("href");
+  expect(href).toMatch(/^\/masuk\?next=%2Fplace%2F/);
+
+  await favorite.click();
+  await expect(page).toHaveURL(/\/masuk\?next=/);
+  await expect(page.getByRole("heading", { name: "Masuk" })).toBeVisible();
+});
+
+test("id tidak valid menampilkan 404 dengan tautan kembali", async ({
+  page,
+}) => {
+  const response = await page.goto("/place/bukan-uuid");
+  expect(response?.status()).toBe(404);
+  await expect(
+    page.getByRole("heading", { name: "Tempat tidak ditemukan" })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Kembali ke peta" })
+  ).toHaveAttribute("href", "/");
+});

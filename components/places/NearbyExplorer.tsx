@@ -238,6 +238,11 @@ export function NearbyExplorer() {
           isFetching={isFetching}
           error={error}
           selectedId={selectedId}
+          origin={
+            userLocation
+              ? { lat: userLocation.lat, lng: userLocation.lng }
+              : null
+          }
           onSelect={handleSelect}
           onRetry={() => void refetch()}
           onExpandRadius={handleExpandRadius}

@@ -910,6 +910,34 @@ export type Database = {
         Args: { p_cell_size?: number; p_eps_m?: number; p_minpoints?: number };
         Returns: string;
       };
+      search_places: {
+        Args: {
+          p_categories?: string[];
+          p_limit?: number;
+          p_max_lat?: number;
+          p_max_lng?: number;
+          p_min_lat?: number;
+          p_min_lng?: number;
+          p_offset?: number;
+          p_q?: string;
+          p_sort?: string;
+        };
+        Returns: {
+          address: string;
+          category_label: string;
+          category_slug: string;
+          hours_raw: string;
+          id: string;
+          is_open_now: boolean;
+          lat: number;
+          lng: number;
+          name: string;
+          price_level: number;
+          rating_avg: number;
+          rating_count: number;
+          total_count: number;
+        }[];
+      };
       show_limit: { Args: Record<PropertyKey, never>; Returns: number };
       show_trgm: { Args: { "": string }; Returns: string[] };
       st_3dclosestpoint: {
