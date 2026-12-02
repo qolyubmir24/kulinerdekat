@@ -351,12 +351,13 @@ flowchart LR
     GH["GitHub main"] -->|push| CI["GitHub Actions<br/>lint · typecheck · test · build"]
     CI -->|deploy| VC["Vercel<br/>(Next.js)"]
     CI -->|supabase db push| SB["Supabase project"]
-    CRON["Actions schedule<br/>mingguan"] -->|POST /analysis/run| VC
-    CRON -->|ingest| SB
+    CRON["Actions schedule<br/>mingguan"] -->|POST /api/v1/analysis/run| VC
 ```
 
 - **Preview** per PR (Vercel), memakai Supabase branch bila tersedia.
-- **Analisis** dijadwalkan mingguan (atau manual sebelum demo).
+- **Analisis hotspot** dijadwalkan setiap Senin pukul 03.17 WIB (`17 20 * * 0` UTC) lewat `.github/workflows/weekly-analysis.yml`. Jalankan manual dari **Actions → Analisis hotspot mingguan → Run workflow** pada branch `main` setelah deploy.
+- Pada deployment produksi (M5-06), isi variable Actions `ANALYSIS_BASE_URL` dengan origin HTTPS produksi dan secret Actions `ANALYSIS_SECRET` dengan nilai yang sama seperti environment produksi. Jadwal melewati job selama URL belum disetel. Eksekusi manual tanpa konfigurasi gagal dengan pesan konfigurasi.
+- Workflow mengirim satu `POST /api/v1/analysis/run` dengan `{}` agar memakai parameter metodologi default. Respons harus mengonfirmasi run sukses. Jika timeout atau koneksi terputus, periksa log aplikasi dan `analysis_runs` sebelum menjalankan ulang karena server mungkin sudah menerima request.
 - **Rollback:** Vercel *instant rollback*; migrasi DB bersifat *forward-only* (tulis migrasi koreksi).
 - **Health check** `/api/v1/health` dipantau uptime monitor gratis.
 

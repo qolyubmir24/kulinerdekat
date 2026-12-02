@@ -1,0 +1,33 @@
+name: Analisis hotspot mingguan
+
+on:
+  schedule:
+    - cron: "17 20 * * 0" # Minggu 20.17 UTC = Senin 03.17 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-hotspot-analysis
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    if: >-
+      (github.event_name == 'schedule' && vars.ANALYSIS_BASE_URL != '') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Jalankan analisis produksi
+        env:
+          ANALYSIS_BASE_URL: ${{ vars.ANALYSIS_BASE_URL }}
+          ANALYSIS_SECRET: ${{ secrets.ANALYSIS_SECRET }}
+        run: node .github/scripts/run-weekly-analysis.mjs
