@@ -40,9 +40,11 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M3-04** — `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` — *Ref: API §3.9–3.11*
-2. [ ] **M3-05** — `scripts/label_clusters.ts` (reverse geocode nama kawasan) — *Ref: ARCHITECTURE §5.1*
-3. [ ] **M3-06** — `GridLayer` choropleth `YlOrRd` + tooltip per sel — *Ref: DESIGN §5*
+1. [ ] **M3-04** — `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` — *Ref: API §3.9–3.11* (qolyubmir24)
+2. [ ] **M3-05** — `scripts/label_clusters.ts` (reverse geocode nama kawasan) — *Ref: ARCHITECTURE §5.1* (shaffanjani)
+3. [ ] **M3-06** — `GridLayer` choropleth `YlOrRd` + tooltip per sel — *Ref: DESIGN §5* (auliacahaya)
+
+Ketiga tugas awal bisa berjalan paralel. M3-05 memakai klaster dari M3-01, dan M3-06 memakai API grid dari M3-03. Untuk integrasi, M3-07 dan M3-08 memakai API dari M3-04, sedangkan M4-08 memakai API ulasan dari M4-07.
 
 ---
 
@@ -128,14 +130,14 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M3-01 | `scripts/analyze.sql` + `run_analysis()` (grid, persentil, DBSCAN) | DATABASE §5.4 | Codex | [x] | [#1](https://github.com/qolyubmir24/kulinerdekat/pull/1) |
 | M3-02 | `POST /analysis/run` + header `x-analysis-secret` | API §3.18 | Codex | [x] | [#2](https://github.com/qolyubmir24/kulinerdekat/pull/2) |
 | M3-03 | `GET /grid` (GeoJSON + `thresholds`) | API §3.8 | Codex | [x] | [#3](https://github.com/qolyubmir24/kulinerdekat/pull/3) |
-| M3-04 | `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` | API §3.9–3.11 | — | [ ] | — |
-| M3-05 | `scripts/label_clusters.ts` (reverse geocode nama kawasan) | ARCHITECTURE §5.1 | — | [ ] | — |
-| M3-06 | `GridLayer` choropleth `YlOrRd` + tooltip per sel | DESIGN §5 | — | [ ] | — |
-| M3-07 | `HotspotLayer` + `HotspotLegend` 5 kelas | DESIGN §4.6 | — | [ ] | — |
-| M3-08 | Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` | PRD F4, F9 | — | [ ] | — |
-| M3-09 | `LayerToggle` (marker / grid / hotspot) + urutan render | DESIGN §4.5 | — | [ ] | — |
-| M3-10 | GitHub Actions cron mingguan → `POST /analysis/run` | ARCHITECTURE §9 | — | [ ] | — |
-| M3-11 | Halaman `/tentang` (metode, sumber data, atribusi) | PRD §12 | — | [ ] | — |
+| M3-04 | `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` | API §3.9–3.11 | qolyubmir24 | [ ] | — |
+| M3-05 | `scripts/label_clusters.ts` (reverse geocode nama kawasan) | ARCHITECTURE §5.1 | shaffanjani | [ ] | — |
+| M3-06 | `GridLayer` choropleth `YlOrRd` + tooltip per sel | DESIGN §5 | auliacahaya | [ ] | — |
+| M3-07 | `HotspotLayer` + `HotspotLegend` 5 kelas | DESIGN §4.6 | auliacahaya | [ ] | — |
+| M3-08 | Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` | PRD F4, F9 | auliacahaya | [ ] | — |
+| M3-09 | `LayerToggle` (marker / grid / hotspot) + urutan render | DESIGN §4.5 | auliacahaya | [ ] | — |
+| M3-10 | GitHub Actions cron mingguan → `POST /analysis/run` | ARCHITECTURE §9 | qolyubmir24 | [ ] | — |
+| M3-11 | Halaman `/tentang` (metode, sumber data, atribusi) | PRD §12 | qolyubmir24 | [ ] | — |
 
 **Kriteria selesai M3:** analisis bisa dijalankan ulang & idempoten; hotspot/sepi tampil dengan legenda dan `computed_at`.
 
@@ -145,16 +147,16 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
-| M4-01 | Supabase Auth (browser + server client) & refresh sesi | TECH_STACK §3.4 | — | [ ] | — |
-| M4-02 | Halaman `/masuk`, `/daftar`, `auth/callback` | PRD F6 | — | [ ] | — |
-| M4-03 | `UserMenu` + logout | PRD F6 | — | [ ] | — |
-| M4-04 | `GET|PATCH /profile` + halaman `/profil` | API §3.15–3.16 | — | [ ] | — |
-| M4-05 | API favorit + tombol hati (optimistic UI) | PRD F7 | — | [ ] | — |
-| M4-06 | Halaman `/favorit` (protected) | PRD F7 | — | [ ] | — |
-| M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | — | [ ] | — |
-| M4-08 | `ReviewList` + ringkasan rating + paginasi | API §3.4 | — | [ ] | — |
-| M4-09 | Login gate + redirect `next` | PRD F6 | — | [ ] | — |
-| M4-10 | Test integrasi trigger agregasi rating | DATABASE §4.5 | — | [ ] | — |
+| M4-01 | Supabase Auth (browser + server client) & refresh sesi | TECH_STACK §3.4 | shaffanjani | [ ] | — |
+| M4-02 | Halaman `/masuk`, `/daftar`, `auth/callback` | PRD F6 | shaffanjani | [ ] | — |
+| M4-03 | `UserMenu` + logout | PRD F6 | shaffanjani | [ ] | — |
+| M4-04 | `GET|PATCH /profile` + halaman `/profil` | API §3.15–3.16 | shaffanjani | [ ] | — |
+| M4-05 | API favorit + tombol hati (optimistic UI) | PRD F7 | shaffanjani | [ ] | — |
+| M4-06 | Halaman `/favorit` (protected) | PRD F7 | shaffanjani | [ ] | — |
+| M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | shaffanjani | [ ] | — |
+| M4-08 | `ReviewList` + ringkasan rating + paginasi | API §3.4 | auliacahaya | [ ] | — |
+| M4-09 | Login gate + redirect `next` | PRD F6 | shaffanjani | [ ] | — |
+| M4-10 | Test integrasi trigger agregasi rating | DATABASE §4.5 | qolyubmir24 | [ ] | — |
 
 **Kriteria selesai M4:** F6–F8 lulus; rating POI berubah otomatis setelah ulasan.
 
@@ -164,15 +166,15 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
-| M5-01 | Audit a11y (axe) + fallback daftar untuk peta | DESIGN §7 | — | [ ] | — |
-| M5-02 | Lighthouse perf & a11y ≥ 90, LCP < 2,5 s | PRD §8 | — | [ ] | — |
-| M5-03 | State offline, error boundary, toast | DESIGN §4.10 | — | [ ] | — |
-| M5-04 | Rate limit + header CSP | API §5, ARCHITECTURE §7 | — | [ ] | — |
-| M5-05 | E2E Playwright alur utama | AGENTS §11 | — | [ ] | — |
-| M5-06 | Deploy Vercel + env produksi + `/health` monitor | ARCHITECTURE §9 | — | [ ] | — |
-| M5-07 | README + skrip demo + atribusi data | PRD §12 | — | [ ] | — |
-| M5-08 | Uji reproduksibilitas: reset → ingest → analyze → hasil sama | PRD F10 | — | [ ] | — |
-| M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | — | [ ] | — |
+| M5-01 | Audit a11y (axe) + fallback daftar untuk peta | DESIGN §7 | auliacahaya | [ ] | — |
+| M5-02 | Lighthouse perf & a11y ≥ 90, LCP < 2,5 s | PRD §8 | auliacahaya | [ ] | — |
+| M5-03 | State offline, error boundary, toast | DESIGN §4.10 | auliacahaya | [ ] | — |
+| M5-04 | Rate limit + header CSP | API §5, ARCHITECTURE §7 | qolyubmir24 | [ ] | — |
+| M5-05 | E2E Playwright alur utama | AGENTS §11 | qolyubmir24 | [ ] | — |
+| M5-06 | Deploy Vercel + env produksi + `/health` monitor | ARCHITECTURE §9 | qolyubmir24 | [ ] | — |
+| M5-07 | README + skrip demo + atribusi data | PRD §12 | auliacahaya | [ ] | — |
+| M5-08 | Uji reproduksibilitas: reset → ingest → analyze → hasil sama | PRD F10 | qolyubmir24 | [ ] | — |
+| M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | qolyubmir24 | [ ] | — |
 
 **Kriteria selesai M5:** demo siap, deploy publik, dokumentasi lengkap, semua DoD terpenuhi.
 
