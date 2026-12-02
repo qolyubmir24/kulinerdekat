@@ -50,6 +50,16 @@ const envSchema = z.object({
   NOMINATIM_USER_AGENT: z.string().min(1),
 });
 
+const analysisEnvSchema = envSchema.pick({
+  NEXT_PUBLIC_SUPABASE_URL: true,
+  SUPABASE_SERVICE_ROLE_KEY: true,
+  ANALYSIS_SECRET: true,
+});
+
+export function getAnalysisEnv() {
+  return analysisEnvSchema.parse(process.env);
+}
+
 /**
  * Baca env tervalidasi (server only). Gagal startup cepat bila kunci hilang —
  * lebih baik error jelas di boot daripada 500 misterius di runtime.

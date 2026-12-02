@@ -197,6 +197,7 @@ sequenceDiagram
     participant F as run_analysis()
 
     CI->>API: POST + x-analysis-secret
+    API->>DB: claim_analysis_run_slot() (3 request per jam)
     API->>DB: select run_analysis(500,300,8)
     DB->>F: eksekusi
     F->>F: grid + count + kategori dominan
@@ -205,7 +206,8 @@ sequenceDiagram
     F->>DB: insert grid_cells, hotspot_clusters
     F->>DB: update analysis_runs = success
     DB-->>API: run_id
-    API-->>CI: 202 {run_id}
+    API->>DB: baca status run dari analysis_runs
+    API-->>CI: 200 {run_id, status: success} atau 500 dengan metadata run
 ```
 
 **Konsistensi:** UI hanya membaca run dengan `status = 'success'` terbaru. Run yang gagal tidak menimpa data lama.

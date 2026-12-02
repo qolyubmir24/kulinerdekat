@@ -632,6 +632,10 @@ export type Database = {
           sort_order: number;
         }[];
       };
+      claim_analysis_run_slot: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       disablelongtransactions: {
         Args: Record<PropertyKey, never>;
         Returns: string;

@@ -568,16 +568,24 @@ Menjalankan `run_analysis()` di database. Dipakai oleh GitHub Actions (cron) ata
 { "cell_size_m": 500, "eps_m": 300, "minpoints": 8 }
 ```
 
-**Respons `202`**
+Body kosong atau `{}` memakai parameter di atas. Semua nilai harus bilangan bulat. Route menerima `cell_size_m` 250–2.147.483.647, `eps_m` 1–1.000, dan `minpoints` 1–2.147.483.647. Batas ukuran sel dan epsilon membatasi beban batch HTTP. Parameter metodologi default tetap 500/300/8.
+
+**Respons `200` setelah analisis sukses**
 
 ```json
 {
-  "data": { "run_id": "9c2f…", "status": "running" },
-  "meta": { "started_at": "2026-12-01T03:20:00Z" }
+  "data": { "run_id": "9c2f…", "status": "success" },
+  "meta": {
+    "request_id": "req_01HZX…",
+    "started_at": "2026-12-01T03:20:00Z",
+    "finished_at": "2026-12-01T03:20:02Z"
+  }
 }
 ```
 
-> Route memanggil RPC dengan `service_role`. Jika fungsi gagal, `run_id` tetap dikembalikan tetapi `status` di `analysis_runs` menjadi `failed` (lihat respons `GET /health`). Karena eksekusi sinkron dibatasi 60 detik, run besar sebaiknya dijalankan lewat job/CLI (`pnpm analyze`) dan route hanya memicu run kecil.
+Route memanggil RPC dengan `service_role` dan membaca status run setelah RPC selesai. Jika run tercatat `failed`, respons `500 INTERNAL_ERROR` menyertakan `meta.run_id`, `meta.started_at`, dan `meta.finished_at`. Jika eksekusi terputus sebelum UUID tersedia, respons `500` tetap menyertakan `meta.request_id`. Detail error database tersimpan di `analysis_runs`.
+
+JSON atau parameter yang tidak valid menghasilkan `400`. Secret yang hilang atau salah menghasilkan `403`. Setelah tiga request valid diterima dalam satu jam, route mengembalikan `429` dengan `Retry-After` dalam detik. Untuk run yang lebih berat gunakan CLI `pnpm analyze`. Operator yang perlu mengubah parameter di luar batas HTTP dapat memanggil `run_analysis()` langsung dari Postgres.
 
 ### 3.19 `GET /health`
 
@@ -638,7 +646,7 @@ export const reviewBodySchema = z.object({
 | `POST /places/{id}/reviews` | 10/menit | user |
 | `POST|DELETE /favorites` | 30/menit | user |
 | `/geocode/reverse` | 20/menit | IP |
-| `/analysis/run` | 3/jam | secret |
+| `/analysis/run` | 3/jam | kuota endpoint untuk semua klien dengan secret valid |
 
 Implementasi: *sliding window* berbasis Postgres (`rate_limit_hits`) atau `@upstash/ratelimit` bila tersedia. Respons `429` menyertakan header `Retry-After`.
 

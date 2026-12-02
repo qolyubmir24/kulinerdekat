@@ -415,6 +415,8 @@ create index rate_limit_hits_bucket_idx on public.rate_limit_hits (bucket, hit_a
 
 Bersihkan berkala: `delete from public.rate_limit_hits where hit_at < now() - interval '1 hour';`
 
+`claim_analysis_run_slot()` memakai bucket `analysis:run` untuk kuota `POST /analysis/run`. RPC ini khusus `service_role` dan membatasi tiga request dalam jendela berjalan satu jam. Advisory lock transaksi menjaga pemeriksaan dan pencatatan kuota tetap atomik ketika request datang bersamaan. Fungsi membersihkan hit kedaluwarsa untuk bucket ini. Nilai kembali `0` berarti slot diterima, sedangkan nilai positif adalah detik sampai slot berikutnya tersedia. Pencatatan kuota dilakukan dalam transaksi tersendiri agar percobaan tetap dihitung jika analisis gagal.
+
 ---
 
 ## 5. Fungsi & RPC
