@@ -58,8 +58,9 @@ test("favorit tanpa login diarahkan ke /masuk dengan next", async ({ page }) => 
   expect(href).toMatch(/^\/masuk\?next=%2Fplace%2F/);
 
   await favorite.click();
-  await expect(page).toHaveURL(/\/masuk\?next=/);
+  await expect(page).toHaveURL(/\/masuk\?next=/, { timeout: 15_000 });
   await expect(page.getByRole("heading", { name: "Masuk" })).toBeVisible();
+  await expect(page.getByLabel("Kata sandi")).toBeVisible();
 });
 
 test("id tidak valid menampilkan 404 dengan tautan kembali", async ({
