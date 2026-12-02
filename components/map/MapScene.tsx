@@ -1,12 +1,15 @@
 "use client";
 
-// Satu-satunya modul yang boleh mengimpor react-leaflet/leaflet secara
-// statis. Dimuat lewat MapView (ssr:false) — AGENTS.md §5.3.
-import { Flame, Layers } from "lucide-react";
+// Dimuat lewat MapView (ssr:false) — AGENTS.md §5.3.
 import { useState } from "react";
 
 import { GridLayer } from "@/components/map/GridLayer";
 import { HotspotLayer } from "@/components/map/HotspotLayer";
+import {
+  LayerToggle,
+  type MapLayerVisibility,
+} from "@/components/map/LayerToggle";
+import { ViewportPlaceMarkers } from "@/components/map/ViewportPlaceMarkers";
 import type { NearbyPlace } from "@/lib/api/nearby";
 import type { Hotspot } from "@/lib/api/hotspots";
 
@@ -41,8 +44,11 @@ export default function MapScene({
   onMapClick,
   hotspot,
 }: MapSceneProps) {
-  const [showGrid, setShowGrid] = useState(Boolean(hotspot));
-  const [showHotspots, setShowHotspots] = useState(Boolean(hotspot));
+  const [visible, setVisible] = useState<MapLayerVisibility>({
+    markers: !hotspot,
+    grid: Boolean(hotspot),
+    hotspots: Boolean(hotspot),
+  });
 
   return (
     <div className="relative h-full w-full">
@@ -53,54 +59,28 @@ export default function MapScene({
         onMapClick={onMapClick}
         preferCanvas
       >
-        {showGrid && <GridLayer />}
-        {showHotspots && (
-          <HotspotLayer
-            gridVisible={showGrid}
-            onSelect={hotspot?.onSelect}
-            selectedId={hotspot?.selectedId}
-          />
-        )}
-        {places && onSelect && (
+        <GridLayer visible={visible.grid} />
+        <HotspotLayer
+          visible={visible.hotspots}
+          onSelect={hotspot?.onSelect}
+          selectedId={hotspot?.selectedId}
+        />
+        {visible.markers && places && onSelect && (
           <PlaceMarkers
             places={places}
             selectedId={selectedId ?? null}
             onSelect={onSelect}
           />
         )}
+        {visible.markers && hotspot && <ViewportPlaceMarkers />}
         {userLocation && <UserLocationMarker location={userLocation} />}
       </MapShell>
-      <div
-        className="absolute right-3 top-3 z-[1000] flex flex-col items-end gap-2"
-        role="group"
-        aria-label="Layer peta"
-      >
-        {[
-          {
-            label: "Kepadatan",
-            icon: Layers,
-            shown: showGrid,
-            setShown: setShowGrid,
-          },
-          {
-            label: "Hotspot",
-            icon: Flame,
-            shown: showHotspots,
-            setShown: setShowHotspots,
-          },
-        ].map(({ label, icon: Icon, shown, setShown }) => (
-          <button
-            key={label}
-            type="button"
-            aria-pressed={shown}
-            onClick={() => setShown((active) => !active)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-bg px-3 text-xs font-semibold text-text shadow-md hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500 aria-pressed:border-accent-600 aria-pressed:text-accent-600"
-          >
-            <Icon aria-hidden="true" size={16} />
-            {label}
-          </button>
-        ))}
-      </div>
+      <LayerToggle
+        visible={visible}
+        onToggle={(layer) =>
+          setVisible((current) => ({ ...current, [layer]: !current[layer] }))
+        }
+      />
     </div>
   );
 }

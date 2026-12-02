@@ -1,85 +1,31 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { divIcon, svg } from "leaflet";
+import { svg, type SVG } from "leaflet";
 import { useMemo, useState } from "react";
-import {
-  GeoJSON,
-  Marker,
-  Pane,
-  Tooltip,
-  useMap,
-  useMapEvents,
-} from "react-leaflet";
+import { GeoJSON, Pane, useMap, useMapEvents } from "react-leaflet";
 
+import { HotspotLabel } from "@/components/map/HotspotLabel";
 import { MapLayerFeedback } from "@/components/map/MapLayerFeedback";
 import {
   hotspotsOptions,
   type Hotspot,
   type Hotspots,
 } from "@/lib/api/hotspots";
-import { formatNumber } from "@/lib/geo/format";
 
 type SelectHotspot = (cluster: Hotspot, runId: string) => void;
 const outlinePane = "hotspot-outlines";
-
-function hotspotText(cluster: { label: string; poi_count: number }) {
-  return `${cluster.label} · ${formatNumber(cluster.poi_count, 0)} tempat makan`;
-}
-
-function HotspotLabel({
-  cluster,
-  onSelect,
-}: {
-  cluster: Hotspot;
-  onSelect?: () => void;
-}) {
-  const selectable = Boolean(onSelect);
-  const icon = useMemo(() => {
-    const content = document.createElement("span");
-    content.textContent = cluster.label;
-    content.className =
-      "inline-block whitespace-nowrap rounded-sm border border-density-accent/30 bg-bg px-1.5 py-0.5 text-xs font-semibold text-density-accent shadow-sm";
-    const target = document.createElement("span");
-    target.className = selectable
-      ? "inline-flex min-h-11 min-w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
-      : "inline-block -translate-x-1/2 -translate-y-1/2";
-    target.append(content);
-    return divIcon({
-      html: target,
-      className: "kd-hotspot-label",
-      iconSize: [0, 0],
-    });
-  }, [cluster.label, selectable]);
-
-  return (
-    <Marker
-      position={[cluster.centroid.lat, cluster.centroid.lng]}
-      icon={icon}
-      title={cluster.label}
-      autoPanOnFocus={false}
-      eventHandlers={{
-        click: (event) => {
-          if (onSelect) onSelect();
-          else event.target.openTooltip();
-        },
-      }}
-    >
-      <Tooltip direction="top" offset={[0, -10]}>
-        {hotspotText(cluster)}
-      </Tooltip>
-    </Marker>
-  );
-}
 
 function HotspotOutlines({
   hotspots,
   onSelect,
   selectedId,
+  renderer,
 }: {
   hotspots: Hotspots;
   onSelect?: SelectHotspot;
   selectedId?: number;
+  renderer?: SVG;
 }) {
   const map = useMap();
   const [viewport, setViewport] = useState(() => ({
@@ -94,12 +40,6 @@ function HotspotOutlines({
   const outlineColor = getComputedStyle(map.getContainer())
     .getPropertyValue("--color-density-accent")
     .trim();
-  const selectable = Boolean(onSelect);
-  // SVG hit-testing on the stroke leaves the Canvas grid underneath clickable.
-  const renderer = useMemo(
-    () => (selectable ? svg({ pane: outlinePane }) : undefined),
-    [selectable],
-  );
   const outlines = useMemo(
     () => ({
       type: "FeatureCollection" as const,
@@ -117,11 +57,11 @@ function HotspotOutlines({
   );
 
   return (
-    <Pane name={outlinePane} style={{ zIndex: 450, pointerEvents: "none" }}>
+    <>
       <GeoJSON
         key={hotspots.meta.run_id}
         data={outlines}
-        interactive={selectable}
+        interactive={Boolean(onSelect)}
         bubblingMouseEvents={false}
         style={(feature) => ({
           renderer,
@@ -159,49 +99,57 @@ function HotspotOutlines({
               }
             />
           ))}
-    </Pane>
+    </>
   );
 }
 
 export function HotspotLayer({
-  gridVisible,
+  visible,
   onSelect,
   selectedId,
 }: {
-  gridVisible: boolean;
+  visible: boolean;
   onSelect?: SelectHotspot;
   selectedId?: number;
 }) {
-  const query = useQuery(hotspotsOptions);
-  if (query.fetchStatus === "paused" && !query.data)
-    return (
-      <MapLayerFeedback lower={gridVisible} message="Kamu sedang offline." />
-    );
-  if (query.isPending)
-    return (
-      <MapLayerFeedback lower={gridVisible} message="Memuat klaster hotspot…" />
-    );
-  if (query.isError && !query.data) {
-    return (
-      <MapLayerFeedback
-        lower={gridVisible}
-        message={query.error.message}
-        onRetry={() => void query.refetch()}
-      />
-    );
+  const selectable = Boolean(onSelect);
+  // SVG hit-testing on the stroke leaves the Canvas grid underneath clickable.
+  const renderer = useMemo(
+    () => (selectable ? svg({ pane: outlinePane }) : undefined),
+    [selectable],
+  );
+  const query = useQuery({ ...hotspotsOptions, enabled: visible });
+  let message: string | undefined;
+  let retry: (() => void) | undefined;
+  if (visible) {
+    if (query.fetchStatus === "paused" && !query.data)
+      message = "Kamu sedang offline.";
+    else if (query.isPending) message = "Memuat klaster hotspot…";
+    else if (query.isError && !query.data) {
+      message = query.error.message;
+      retry = () => void query.refetch();
+    } else if (!query.data?.data.length) message = "Belum ada klaster hotspot.";
   }
-  if (!query.data?.data.length)
-    return (
-      <MapLayerFeedback
-        lower={gridVisible}
-        message="Belum ada klaster hotspot."
-      />
-    );
+
   return (
-    <HotspotOutlines
-      hotspots={query.data}
-      onSelect={onSelect}
-      selectedId={selectedId}
-    />
+    <>
+      <Pane name={outlinePane} style={{ zIndex: 450, pointerEvents: "none" }}>
+        {visible && !message && query.data && (
+          <HotspotOutlines
+            hotspots={query.data}
+            onSelect={onSelect}
+            selectedId={selectedId}
+            renderer={renderer}
+          />
+        )}
+      </Pane>
+      {message && (
+        <MapLayerFeedback
+          position="hotspots"
+          message={message}
+          onRetry={retry}
+        />
+      )}
+    </>
   );
 }

@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M3-09** — `LayerToggle` (marker / grid / hotspot) + urutan render — *Ref: DESIGN §4.5* (auliacahaya)
+1. [~] **M3-09** — `LayerToggle` (marker / grid / hotspot) + urutan render — *Ref: DESIGN §4.5* (qolyubmir24)
 2. [ ] **M3-10** — GitHub Actions cron mingguan → `POST /analysis/run` — *Ref: ARCHITECTURE §9* (qolyubmir24)
 3. [ ] **M3-11** — Halaman `/tentang` (metode, sumber data, atribusi) — *Ref: PRD §12* (qolyubmir24)
 
@@ -135,7 +135,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M3-06 | `GridLayer` choropleth `YlOrRd` + tooltip per sel | DESIGN §5 | qolyubmir24 | [x] | [#7](https://github.com/qolyubmir24/kulinerdekat/pull/7) |
 | M3-07 | `HotspotLayer` + `HotspotLegend` 5 kelas | DESIGN §4.6 | qolyubmir24 | [x] | [#8](https://github.com/qolyubmir24/kulinerdekat/pull/8) |
 | M3-08 | Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` | PRD F4, F9 | qolyubmir24 | [x] | [#9](https://github.com/qolyubmir24/kulinerdekat/pull/9) |
-| M3-09 | `LayerToggle` (marker / grid / hotspot) + urutan render | DESIGN §4.5 | auliacahaya | [ ] | — |
+| M3-09 | `LayerToggle` (marker / grid / hotspot) + urutan render | DESIGN §4.5 | qolyubmir24 | [~] | — |
 | M3-10 | GitHub Actions cron mingguan → `POST /analysis/run` | ARCHITECTURE §9 | qolyubmir24 | [ ] | — |
 | M3-11 | Halaman `/tentang` (metode, sumber data, atribusi) | PRD §12 | qolyubmir24 | [ ] | — |
 

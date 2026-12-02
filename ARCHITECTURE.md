@@ -122,7 +122,7 @@ kulinerdekat/
 │     ├─ analysis/run/route.ts
 │     └─ health/route.ts
 ├─ components/
-│  ├─ map/{MapShell,PlaceMarkers,GridLayer,HotspotLayer,Legend,LocateButton}.tsx
+│  ├─ map/{MapShell,LayerToggle,PlaceMarkers,ViewportPlaceMarkers,GridLayer,HotspotLayer,HotspotLegend,LocateButton}.tsx
 │  ├─ places/{PlaceCard,PlaceList,PlaceDetail,CategoryChips,RadiusSlider}.tsx
 │  ├─ hotspot/{HotspotDashboard,ClusterPanel,ClusterNearby,StatsStrip}.tsx
 │  ├─ reviews/{ReviewList,ReviewForm,StarRating}.tsx
@@ -281,6 +281,8 @@ sequenceDiagram
 `GridLayer` membaca bbox viewport setelah peta berhenti bergerak. TanStack Query menyimpan hasil per bbox. Jika respons lebih dari satu halaman, klien menggabungkan halaman hanya selama `run_id` sama. Grid menggunakan ambang seluruh run untuk mewarnai sel di Canvas.
 
 `HotspotLayer` membaca klaster dari `/hotspots` dan menggambar cincin poligon pada pane di atas grid. Label klaster ditambatkan ke centroid. `HotspotLegend` memakai ukuran sel, persentil, dan `computed_at` dari respons grid yang sedang ditampilkan.
+
+`LayerToggle` mengubah visibilitas tiga layer secara independen. Pane grid (350) dan klaster (450) tetap ada selama peta terbuka agar renderer bisa dipakai kembali saat layer dinyalakan. Pin POI memakai pane marker Leaflet (600), diikuti penanda lokasi pengguna (625). Di `/hotspot`, `ViewportPlaceMarkers` mengambil maksimal 20 POI dari `/places/nearby` dalam radius 1 km setelah pusat peta berubah.
 
 Pada `/hotspot`, `StatsStrip` membaca `/stats/summary`. Memilih klaster membuka `ClusterPanel` dan memuat `/hotspots/{clusterId}`. Detail hanya digabungkan jika `run_id` sama karena ID klaster dapat dipakai ulang pada run baru. `ClusterNearby` memakai `/places/nearby` dengan centroid klaster dan radius standar 1 km.
 

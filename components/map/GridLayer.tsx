@@ -94,7 +94,7 @@ function GridPolygons({
   );
 }
 
-export function GridLayer() {
+export function GridLayer({ visible }: { visible: boolean }) {
   const map = useMap();
   const [viewport, setViewport] = useState(() => ({
     bbox: viewportBbox(map),
@@ -113,33 +113,32 @@ export function GridLayer() {
   const query = useQuery({
     queryKey: ["density-grid", bbox],
     queryFn: ({ signal }) => fetchGrid(bbox ?? "", signal),
-    enabled: bbox !== null,
+    enabled: visible && bbox !== null,
     staleTime: 5 * 60 * 1000,
   });
 
-  if (bbox === null)
-    return <MapLayerFeedback message="Area ini di luar wilayah analisis." />;
-  if (query.fetchStatus === "paused" && !query.data)
-    return <MapLayerFeedback message="Kamu sedang offline." />;
-  if (query.isPending)
-    return <MapLayerFeedback message="Memuat grid kepadatan…" />;
-  if (query.isError && !query.data) {
-    return (
-      <MapLayerFeedback
-        message={query.error.message}
-        onRetry={() => void query.refetch()}
-      />
-    );
+  let message: string | undefined;
+  let retry: (() => void) | undefined;
+  if (visible) {
+    if (bbox === null) message = "Area ini di luar wilayah analisis.";
+    else if (query.fetchStatus === "paused" && !query.data)
+      message = "Kamu sedang offline.";
+    else if (query.isPending) message = "Memuat grid kepadatan…";
+    else if (query.isError && !query.data) {
+      message = query.error.message;
+      retry = () => void query.refetch();
+    } else if (!query.data?.data.features.length)
+      message = "Tidak ada sel grid di area ini.";
   }
-  if (!query.data?.data.features.length)
-    return <MapLayerFeedback message="Tidak ada sel grid di area ini." />;
+  const grid = visible && !message ? query.data : undefined;
 
   return (
     <>
       <Pane name={gridPane} style={{ zIndex: 350 }}>
-        <GridPolygons grid={query.data} bbox={bbox} zoom={zoom} />
+        {grid && bbox && <GridPolygons grid={grid} bbox={bbox} zoom={zoom} />}
       </Pane>
-      <HotspotLegend meta={query.data.meta} />
+      {grid && <HotspotLegend meta={grid.meta} />}
+      {message && <MapLayerFeedback message={message} onRetry={retry} />}
     </>
   );
 }

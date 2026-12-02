@@ -32,13 +32,27 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/api/v1/grid?*", (route) =>
     route.fulfill({
       json: {
-        data: { type: "FeatureCollection", features: [] },
+        data: {
+          type: "FeatureCollection",
+          features: [
+            {
+              type: "Feature",
+              id: "sel-uji",
+              geometry: { type: "Polygon", coordinates: [ring] },
+              properties: {
+                poi_count: 15,
+                dominant_category: "restoran",
+                class: "hotspot",
+              },
+            },
+          ],
+        },
         meta: {
           ...meta,
           cell_size_m: 500,
           thresholds: { p10: 0, p25: 0, p75: 3, p90: 10 },
-          total: 0,
-          returned: 0,
+          total: 1,
+          returned: 1,
         },
       },
     }),
@@ -93,7 +107,15 @@ for (const width of [360, 1280]) {
     await page.route("**/api/v1/places/nearby?*", (route) =>
       route.fulfill({
         json: {
-          data: [{ id: placeId, name: "Gudeg Uji", distance_m: 120 }],
+          data: [
+            {
+              id: placeId,
+              name: "Gudeg Uji",
+              distance_m: 120,
+              ...centroid,
+              category,
+            },
+          ],
         },
       }),
     );
@@ -108,6 +130,9 @@ for (const width of [360, 1280]) {
     await expect(
       page.getByRole("link", { name: "Hotspot", exact: true }),
     ).toHaveAttribute("aria-current", "page");
+
+    const legend = page.getByText("Kepadatan per sel 500 m", { exact: true });
+    await legend.click();
 
     const label = page.locator(".kd-hotspot-label", { hasText: cluster.label });
     if (width === 1280) {
@@ -162,6 +187,57 @@ for (const width of [360, 1280]) {
     await panel.getByRole("button", { name: "Tutup rincian klaster" }).click();
     await expect(panel).toHaveCount(0);
     await expect(page.getByLabel("Pilih klaster")).toBeFocused();
+
+    const layers = page.getByRole("group", { name: "Layer peta" });
+    const markers = layers.getByRole("button", { name: "Marker" });
+    const grid = layers.getByRole("button", { name: "Kepadatan" });
+    const hotspots = layers.getByRole("button", { name: "Hotspot" });
+    const pin = page.getByRole("button", { name: "Gudeg Uji — Restoran" });
+    await expect(markers).toHaveAttribute("aria-pressed", "false");
+    await markers.press("Space");
+    await expect(pin).toBeVisible();
+    for (const button of [markers, grid, hotspots]) {
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      expect((await button.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    }
+    // Pin dan label klaster berada pada koordinat yang sama.
+    const pinBox = await pin.boundingBox();
+    if (!pinBox) throw new Error("Marker belum terlihat.");
+    const pinIsOnTop = await pin.evaluate(
+      (node, { x, y, width, height }) =>
+        node.contains(document.elementFromPoint(x + width / 2, y + height / 2)),
+      pinBox,
+    );
+    expect(pinIsOnTop).toBe(true);
+
+    await grid.click();
+    await expect(legend).toHaveCount(0);
+    await expect(pin).toBeVisible();
+    await grid.click();
+    await expect(legend).toBeVisible();
+    await legend.click();
+
+    await hotspots.click();
+    await expect(label).toHaveCount(0);
+    await expect(pin).toBeVisible();
+    await hotspots.click();
+    await expect(label.getByText(cluster.label)).toBeVisible();
+
+    await markers.click();
+    await expect(pin).toHaveCount(0);
+    await expect(grid).toHaveAttribute("aria-pressed", "true");
+    await expect(hotspots).toHaveAttribute("aria-pressed", "true");
+
+    if (width === 1280) {
+      const map = page.locator(".leaflet-container");
+      const box = await map.boundingBox();
+      if (!box) throw new Error("Peta belum terlihat.");
+      await page.mouse.click(
+        box.x + box.width / 2 + 70,
+        box.y + box.height / 2 + 40,
+      );
+      await expect(page.getByRole("tooltip")).toContainText("15 tempat makan");
+    }
   });
 }
 

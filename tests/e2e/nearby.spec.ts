@@ -32,6 +32,9 @@ test("menampilkan peta, daftar terdekat, dan marker yang tersinkron", async ({
   // Lokasi perangkat menjadi pusat pencarian. Halo digambar di Canvas Leaflet.
   await page.getByRole("button", { name: "Gunakan lokasi saya" }).click();
   await expect(page).toHaveURL(/lat=-7\.79420&lng=110\.36950/);
+  await page.getByRole("button", { name: "Marker", exact: true }).click();
+  await expect(page.locator(".leaflet-marker-pane .kd-marker")).toHaveCount(0);
+  await expect(page.locator(".leaflet-user-location-pane canvas")).toBeVisible();
 
   expect(pageErrors).toEqual([]);
 });

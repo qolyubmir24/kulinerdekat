@@ -290,13 +290,15 @@ Transisi 220 ms `cubic-bezier(.32,.72,0,1)`. Peta tetap bisa digeser saat sheet 
 Segmented control vertikal di kanan atas peta:
 
 ```
-[ Markers ]
+[ Marker ]
 [ Kepadatan ]
 [ Hotspot ]
 ```
 
-- Bisa aktif bersamaan; urutan render: grid → klaster → marker.
-- Ikon + label; tooltip saat desktop.
+- Ketiganya bisa aktif bersamaan. Urutan dari bawah ke atas: grid, batas dan label klaster, pin tempat makan, lalu penanda lokasi pengguna.
+- Ikon dan label dengan tooltip desktop. Status tiap tombol diumumkan lewat `aria-pressed`.
+- Terdekat membuka peta dengan Marker aktif. Hotspot membuka peta dengan Kepadatan dan Hotspot aktif. Jika Marker diaktifkan di halaman Hotspot, peta menampilkan hingga 20 tempat dalam radius 1 km dari pusat peta. Klik pin untuk membuka detail tempat.
+- Tombol Marker mengatur pin tempat makan. Penanda lokasi pengguna tetap terlihat selama lokasi tersedia.
 
 ### 4.6 HotspotLegend
 

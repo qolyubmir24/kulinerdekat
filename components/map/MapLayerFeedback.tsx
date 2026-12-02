@@ -2,21 +2,23 @@
 
 import { DomEvent } from "leaflet";
 
+const positions = { grid: "top-3", hotspots: "top-24", markers: "top-44" };
+
 export function MapLayerFeedback({
   message,
   onRetry,
-  lower = false,
+  position = "grid",
 }: {
   message: string;
   onRetry?: () => void;
-  lower?: boolean;
+  position?: keyof typeof positions;
 }) {
   return (
     <div
       ref={(node) => {
         if (node) DomEvent.disableClickPropagation(node);
       }}
-      className={`absolute left-14 z-[800] max-w-[calc(100%-11rem)] rounded-md border border-border bg-bg px-3 py-2 text-xs text-text shadow-sm ${lower ? "top-24" : "top-3"}`}
+      className={`absolute left-14 z-[800] max-w-[calc(100%-11rem)] rounded-md border border-border bg-bg px-3 py-2 text-xs text-text shadow-sm ${positions[position]}`}
     >
       <p role="status">{message}</p>
       {onRetry && (
