@@ -56,6 +56,15 @@ const analysisEnvSchema = envSchema.pick({
   ANALYSIS_SECRET: true,
 });
 
+const publicSupabaseEnvSchema = envSchema.pick({
+  NEXT_PUBLIC_SUPABASE_URL: true,
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: true,
+});
+
+export function getSupabasePublicEnv() {
+  return publicSupabaseEnvSchema.parse(process.env);
+}
+
 export function getAnalysisEnv() {
   return analysisEnvSchema.parse(process.env);
 }

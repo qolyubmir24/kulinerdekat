@@ -51,12 +51,12 @@ const searchTextParam = z.preprocess(
 );
 
 /** `minLng,minLat,maxLng,maxLat` → objek tervalidasi (API.md §3.2). */
-const bboxParam = z.preprocess(
+export const bboxParam = z.preprocess(
   emptyToUndefined,
   z
     .string()
     .transform((value, ctx) => {
-      const parts = value.split(",").map((part) => Number(part.trim()));
+      const parts = value.split(",").map((part) => part.trim() ? Number(part) : NaN);
       if (parts.length !== 4 || parts.some((part) => !Number.isFinite(part))) {
         ctx.addIssue({
           code: "custom",

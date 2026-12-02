@@ -658,6 +658,12 @@ as $$
 $$;
 ```
 
+### 5.5b `grid_geojson(...)` — sel untuk peta
+
+RPC baca untuk `GET /grid` (API §3.8). Gunakan `latest_run_id()` dan `ST_Intersects` pada `grid_cells.geom` untuk filter bbox. Hasil diurutkan menurut `cell_key`, lalu dipaginasi. Satu nilai JSON memuat `FeatureCollection` beserta metadata run, jumlah yang cocok, dan jumlah sel dalam halaman. Geometri dikirim dalam WGS84 dengan cincin luar berlawanan arah jarum jam.
+
+Ambang berasal dari `analysis_runs.params.thresholds`. Untuk run lama yang belum menyimpannya, persentil dihitung ulang dari seluruh sel pada run tersebut. RPC mengembalikan `null` jika belum ada run sukses. Fungsi memakai hak pemanggil dan tersedia untuk `anon` serta `authenticated`.
+
 ### 5.6 `stats_summary()`
 
 ```sql

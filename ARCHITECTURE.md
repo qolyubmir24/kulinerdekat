@@ -268,7 +268,7 @@ sequenceDiagram
 
     U->>M: toggle "Kepadatan"
     M->>A: GET /grid?bbox=...
-    A->>DB: grid_cells where run_id = latest
+    A->>DB: grid_geojson(bbox, class, limit, offset)
     DB-->>A: GeoJSON features
     A-->>M: FeatureCollection + thresholds
     M->>M: warna per class (YlOrRd) + tooltip

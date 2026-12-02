@@ -777,6 +777,18 @@ export type Database = {
       };
       geomfromewkt: { Args: { "": string }; Returns: unknown };
       gettransactionid: { Args: Record<PropertyKey, never>; Returns: unknown };
+      grid_geojson: {
+        Args: {
+          p_class?: string;
+          p_limit?: number;
+          p_max_lat: number;
+          p_max_lng: number;
+          p_min_lat: number;
+          p_min_lng: number;
+          p_offset?: number;
+        };
+        Returns: Json;
+      };
       is_open_now: {
         Args: { p_at?: string; p_hours: Json; p_tz?: string };
         Returns: boolean;

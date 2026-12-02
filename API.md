@@ -50,7 +50,7 @@
 
 ### 1.3 Paginasi
 
-Gunakan `limit` + `offset` (dataset kecil, maks 2.400 sel).
+Gunakan `limit` dan `offset` sesuai batas per endpoint.
 
 ```json
 "meta": {
@@ -347,13 +347,14 @@ Satu ulasan per user per POI. Jika sudah ada → **update** (idempoten).
 
 ### 3.8 `GET /grid`
 
-Sel grid dari **run terakhir** yang sukses (tabel `grid_cells`, difilter `run_id = latest_run_id()`).
+Sel grid dari **run terakhir** yang sukses, dibaca melalui `grid_geojson()`.
 
 | Param | Default | Keterangan |
 |---|---|---|
-| `bbox` | bbox studi | Batasi area (wajib bila peta di-zoom) |
+| `bbox` | bbox studi | `minLng,minLat,maxLng,maxLat`. Mengambil sel yang beririsan dengan area. |
 | `class` | — | `hotspot` \| `normal` \| `quiet` |
 | `limit` | 1000 | maks 2500 |
+| `offset` | 0 | Jumlah sel yang dilewati dalam urutan `cell_key`. |
 
 **Respons** — geometri dikirim sebagai GeoJSON `Polygon`:
 
@@ -364,7 +365,7 @@ Sel grid dari **run terakhir** yang sukses (tabel `grid_cells`, difilter `run_id
     "features": [
       {
         "type": "Feature",
-        "id": "110340000_920460000",
+        "id": "430000_9137500",
         "properties": {
           "poi_count": 31,
           "density_per_km2": 124,
@@ -377,6 +378,7 @@ Sel grid dari **run terakhir** yang sukses (tabel `grid_cells`, difilter `run_id
     ]
   },
   "meta": {
+    "request_id": "req_01HZX…",
     "run_id": "9c2f…",
     "computed_at": "2026-11-30T17:00:00Z",
     "cell_size_m": 500,
@@ -386,6 +388,12 @@ Sel grid dari **run terakhir** yang sukses (tabel `grid_cells`, difilter `run_id
   }
 }
 ```
+
+`total` menghitung semua sel yang cocok dengan filter sebelum paginasi. `returned` adalah panjang `features` pada halaman ini. Untuk mengambil halaman berikutnya, tambahkan `returned` ke `offset` hingga mencapai `total`. Jika `run_id` berubah antarhalaman, mulai ulang dari offset 0. Bbox yang valid tanpa sel menghasilkan `200` dengan `features: []`.
+
+Ambang persentil berlaku untuk seluruh run, sehingga legenda tetap konsisten ketika bbox, kelas, atau halaman berubah.
+
+Respons sukses dapat disimpan CDN selama satu jam. Request yang menyertakan `x-request-id` melewati cache bersama agar ID tersebut tetap muncul dalam respons.
 
 > **Dua tingkat informasi:** `properties.class` adalah kelas kategorikal (`hotspot` / `normal` / `quiet`) untuk styling garis & filter, sedangkan warna 5 tingkat pada legenda dihitung dari `poi_count` memakai ambang persentil di `meta.thresholds`. Ini memungkinkan peta menampilkan gradasi halus tanpa menyimpan 5 kelas di database.
 
