@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M3 — Geospatial (M1 menunggu keputusan target data; M2 fungsional selesai)
-> **Progress:** 45 / 66 task selesai
+> **Progress:** 46 / 66 task selesai
 > **Diperbarui:** 2 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -40,9 +40,9 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [~] **M3-10** — GitHub Actions cron mingguan → `POST /analysis/run` — *Ref: ARCHITECTURE §9* (qolyubmir24)
-2. [ ] **M3-11** — Halaman `/tentang` (metode, sumber data, atribusi) — *Ref: PRD §12* (qolyubmir24)
-3. [ ] **M4-01** — Supabase Auth (browser + server client) & refresh sesi — *Ref: TECH_STACK §3.4* (shaffanjani)
+1. [ ] **M3-11** — Halaman `/tentang` (metode, sumber data, atribusi) — *Ref: PRD §12* (qolyubmir24)
+2. [ ] **M4-01** — Supabase Auth (browser + server client) & refresh sesi — *Ref: TECH_STACK §3.4* (shaffanjani)
+3. [ ] **M4-02** — Halaman `/masuk`, `/daftar`, `auth/callback` — *Ref: PRD F6* (shaffanjani)
 
 M4-08 memakai API ulasan dari M4-07.
 
@@ -136,7 +136,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M3-07 | `HotspotLayer` + `HotspotLegend` 5 kelas | DESIGN §4.6 | qolyubmir24 | [x] | [#8](https://github.com/qolyubmir24/kulinerdekat/pull/8) |
 | M3-08 | Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` | PRD F4, F9 | qolyubmir24 | [x] | [#9](https://github.com/qolyubmir24/kulinerdekat/pull/9) |
 | M3-09 | `LayerToggle` (marker / grid / hotspot) + urutan render | DESIGN §4.5 | qolyubmir24 | [x] | [#10](https://github.com/qolyubmir24/kulinerdekat/pull/10) |
-| M3-10 | GitHub Actions cron mingguan → `POST /analysis/run` | ARCHITECTURE §9 | qolyubmir24 | [~] | — |
+| M3-10 | GitHub Actions cron mingguan → `POST /analysis/run` | ARCHITECTURE §9 | qolyubmir24 | [x] | [#11](https://github.com/qolyubmir24/kulinerdekat/pull/11) |
 | M3-11 | Halaman `/tentang` (metode, sumber data, atribusi) | PRD §12 | qolyubmir24 | [ ] | — |
 
 **Kriteria selesai M3:** analisis bisa dijalankan ulang & idempoten; hotspot/sepi tampil dengan legenda dan `computed_at`.
@@ -171,7 +171,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M5-03 | State offline, error boundary, toast | DESIGN §4.10 | auliacahaya | [ ] | — |
 | M5-04 | Rate limit + header CSP | API §5, ARCHITECTURE §7 | qolyubmir24 | [ ] | — |
 | M5-05 | E2E Playwright alur utama | AGENTS §11 | qolyubmir24 | [ ] | — |
-| M5-06 | Deploy Vercel + env produksi + `/health` monitor | ARCHITECTURE §9 | qolyubmir24 | [ ] | — |
+| M5-06 | Deploy Vercel + env produksi + `/health` monitor + konfigurasi dan uji manual workflow analisis produksi | ARCHITECTURE §9 | qolyubmir24 | [ ] | — |
 | M5-07 | README + skrip demo + atribusi data | PRD §12 | auliacahaya | [ ] | — |
 | M5-08 | Uji reproduksibilitas: reset → ingest → analyze → hasil sama | PRD F10 | qolyubmir24 | [ ] | — |
 | M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | qolyubmir24 | [ ] | — |
@@ -212,3 +212,4 @@ Format:
 | 2026-12-02 | M3-07: peta menampilkan batas dan nama klaster DBSCAN serta legenda lima kelas dari ambang run analisis. Tooltip klaster dan grid lulus uji pada 360 px dan 1280 px. | [#8](https://github.com/qolyubmir24/kulinerdekat/pull/8) |
 | 2026-12-02 | M3-08: halaman hotspot menampilkan statistik, rincian klaster, dan pencarian tempat dari centroid. Uji Playwright pada 360 px dan 1280 px serta preview Chrome dengan data Supabase lulus. | [#9](https://github.com/qolyubmir24/kulinerdekat/pull/9) |
 | 2026-12-02 | M3-09: kontrol Marker, Kepadatan, dan Hotspot bisa dipakai bersamaan. Uji urutan layer dan interaksi pada 360 px, 1280 px, serta Chrome dengan data Supabase lulus. | [#10](https://github.com/qolyubmir24/kulinerdekat/pull/10) |
+| 2026-12-02 | M3-10: workflow analisis Senin pukul 03.17 WIB dan pemicu manual dari `main` lulus actionlint dan uji respons tiruan. Konfigurasi dan uji produksi mengikuti M5-06. | [#11](https://github.com/qolyubmir24/kulinerdekat/pull/11) |
