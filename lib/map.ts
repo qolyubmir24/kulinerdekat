@@ -8,4 +8,4 @@ export const MAP_TILE_URL =
 
 export const MAP_ATTRIBUTION =
   process.env.NEXT_PUBLIC_MAP_ATTRIBUTION ||
-  "© OpenStreetMap contributors © CARTO";
+  '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, © <a href="https://carto.com/attribution/">CARTO</a>';

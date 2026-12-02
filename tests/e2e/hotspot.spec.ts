@@ -257,4 +257,9 @@ test("menampilkan status kosong ketika analisis belum tersedia", async ({
   await expect(
     page.getByText("Analisis hotspot belum dijalankan."),
   ).toBeVisible();
+  await page.getByRole("link", { name: "Baca metode analisis" }).click();
+  await expect(page).toHaveURL(/\/tentang$/);
+  await expect(
+    page.getByRole("heading", { name: "Metode analisis" }),
+  ).toBeVisible();
 });

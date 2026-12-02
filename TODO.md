@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M3-11** — Halaman `/tentang` (metode, sumber data, atribusi) — *Ref: PRD §12* (qolyubmir24)
+1. [~] **M3-11** — Halaman `/tentang` (metode, sumber data, atribusi) — *Ref: PRD §12* (qolyubmir24)
 2. [ ] **M4-01** — Supabase Auth (browser + server client) & refresh sesi — *Ref: TECH_STACK §3.4* (shaffanjani)
 3. [ ] **M4-02** — Halaman `/masuk`, `/daftar`, `auth/callback` — *Ref: PRD F6* (shaffanjani)
 
@@ -137,7 +137,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M3-08 | Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` | PRD F4, F9 | qolyubmir24 | [x] | [#9](https://github.com/qolyubmir24/kulinerdekat/pull/9) |
 | M3-09 | `LayerToggle` (marker / grid / hotspot) + urutan render | DESIGN §4.5 | qolyubmir24 | [x] | [#10](https://github.com/qolyubmir24/kulinerdekat/pull/10) |
 | M3-10 | GitHub Actions cron mingguan → `POST /analysis/run` | ARCHITECTURE §9 | qolyubmir24 | [x] | [#11](https://github.com/qolyubmir24/kulinerdekat/pull/11) |
-| M3-11 | Halaman `/tentang` (metode, sumber data, atribusi) | PRD §12 | qolyubmir24 | [ ] | — |
+| M3-11 | Halaman `/tentang` (metode, sumber data, atribusi) | PRD §12 | qolyubmir24 | [~] | — |
 
 **Kriteria selesai M3:** analisis bisa dijalankan ulang & idempoten; hotspot/sepi tampil dengan legenda dan `computed_at`.
 

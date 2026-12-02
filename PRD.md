@@ -83,7 +83,7 @@ Data POI (Point of Interest) terbuka seperti **Overture Maps Places** dan **Open
 | **POI** | Satu titik tempat makan dengan koordinat, nama, dan kategori |
 | **Radius terdekat** | Jarak pencarian dari posisi pengguna; default **1.000 m**, rentang 250 m – 5.000 m |
 | **Grid cell** | Sel persegi **500 m × 500 m** pada CRS EPSG:32749 (UTM 49S) |
-| **Hotspot** | Sel grid dengan jumlah POI ≥ **persentil 90** dari sebaran sel, **atau** klaster DBSCAN dengan ≥ **20 POI** |
+| **Hotspot** | Sel grid dengan jumlah POI ≥ **persentil 90** dari sebaran sel dan minimal **3 POI**, **atau** klaster DBSCAN dengan ≥ **20 POI** |
 | **Kawasan sepi** | Sel grid dengan jumlah POI ≤ **persentil 25** dari sebaran sel |
 | **Klaster** | Hasil `ST_ClusterDBSCAN` dengan `eps = 300 m`, `minpoints = 8` |
 | **Status buka** | Hasil evaluasi jadwal `hours` (jsonb) terhadap waktu sekarang di zona `Asia/Jakarta` |
@@ -286,9 +286,9 @@ Buka aplikasi
 
 ---
 
-## 12. Pertanyaan Terbuka
+## 12. Halaman Tentang dan Pertanyaan Terbuka
 
-1. Apakah perlu halaman **"Tentang metode"** yang menjelaskan grid/DBSCAN untuk keperluan penilaian? *(usulan: ya, halaman statis `/tentang`)*
-2. Apakah data POI perlu ditampilkan dengan atribusi sumber (Overture/OSM) di footer? *(usulan: ya, wajib untuk kepatuhan lisensi ODbL)*
-3. Apakah demo akan dijalankan offline? Jika ya, perlu seed SQL mandiri tanpa Supabase.
-4. Apakah diperlukan ekspor CSV hasil analisis hotspot untuk lampiran laporan?
+Halaman statis `/tentang` menjelaskan wilayah studi, grid, DBSCAN, keterbatasan data, serta sumber data dan atribusinya. Kredit penyedia tile aktif juga tampil langsung di peta.
+
+1. Apakah demo akan dijalankan offline? Jika ya, perlu seed SQL mandiri tanpa Supabase.
+2. Apakah diperlukan ekspor CSV hasil analisis hotspot untuk lampiran laporan?
