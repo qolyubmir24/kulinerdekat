@@ -79,9 +79,9 @@ Urutan 3 task teratas yang harus dikerjakan sekarang:
 
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
-| M1-01 | `scripts/ingest_overture.py` (DuckDB, bbox + `confidence ≥ 0.5`) | DATABASE §7.1 | qolyubi | [x] | — |
-| M1-02 | Mapping kategori Overture/OSM → 7 slug + unit test | DATABASE §7.2 | qolyubi | [x] | — |
-| M1-03 | Ekstraksi streaming + upsert idempoten ke `places` (`source, source_id`) | DATABASE §7.1 | qolyubi | [x] | — |
+| M1-01 | `scripts/ingest_overture.py` (DuckDB, bbox + `confidence ≥ 0.5`) | DATABASE §7.1 | qolyubi | [x] | [a2738e6](https://github.com/qolyubmir24/kulinerdekat/commit/a2738e6) |
+| M1-02 | Mapping kategori Overture/OSM → 7 slug + unit test | DATABASE §7.2 | qolyubi | [x] | [a2738e6](https://github.com/qolyubmir24/kulinerdekat/commit/a2738e6) |
+| M1-03 | Ekstraksi streaming + upsert idempoten ke `places` (`source, source_id`) | DATABASE §7.1 | qolyubi | [x] | [a2738e6](https://github.com/qolyubmir24/kulinerdekat/commit/a2738e6) |
 | M1-04 | `scripts/ingest_osm.py` (Overpass) + dedupe 30 m / similarity > 0.6 | DATABASE §7.4 | — | [ ] | — |
 | M1-05 | `scripts/normalize_hours.ts` + `pnpm data:hours` | DATABASE §7.3 | — | [ ] | — |
 | M1-06 | Verifikasi kualitas: `lainnya` < 5%, duplikat < 1%, POI di dalam bbox | DATABASE §10 | — | [ ] | — |
