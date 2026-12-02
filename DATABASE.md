@@ -373,7 +373,7 @@ create table public.hotspot_clusters (
   centroid          geography(Point, 4326) not null,
   poi_count         integer not null,
   area_km2          numeric(10,3) not null,
-  density_per_km2   numeric(10,2) not null,
+  density_per_km2   numeric not null,
   dominant_category text references public.categories(slug),
   created_at        timestamptz not null default now(),
   primary key (run_id, cluster_id)
@@ -624,205 +624,22 @@ $$;
 
 ### 5.4 `run_analysis(...)` — grid + DBSCAN
 
-Menghitung ulang seluruh analisis dan menyimpannya sebagai satu *run*. Idempoten: setiap pemanggilan membuat `analysis_runs` baru.
-
 ```sql
-create or replace function public.run_analysis(
-  p_cell_size integer default 500,
-  p_eps_m     integer default 300,
-  p_minpoints integer default 8
-)
-returns uuid
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  v_run  uuid;
-  v_bbox geometry;         -- EPSG:32749 (meter)
-  v_p90  numeric;
-  v_p25  numeric;
-begin
-  insert into public.analysis_runs (method, params, status)
-  values (
-    'grid+dbscan',
-    jsonb_build_object(
-      'cell_size_m', p_cell_size,
-      'eps_m', p_eps_m,
-      'minpoints', p_minpoints,
-      'bbox', '110.30,-7.90,110.50,-7.65',
-      'srid_analysis', 32749
-    ),
-    'running'
-  )
-  returning id into v_run;
-
-  v_bbox := st_transform(
-              st_makeenvelope(110.30, -7.90, 110.50, -7.65, 4326),
-              32749
-            );
-
-  ------------------------------------------------------------------
-  -- 1) Grid sel + jumlah POI
-  ------------------------------------------------------------------
-  insert into public.grid_cells
-    (run_id, cell_key, geom, centroid, poi_count, density_per_km2)
-  select v_run,
-         format('%s_%s', st_xmin(c.geom)::bigint, st_ymin(c.geom)::bigint),
-         st_transform(c.geom, 4326),
-         st_transform(st_centroid(c.geom), 4326)::geography,
-         coalesce(s.cnt, 0),
-         round(coalesce(s.cnt, 0) / ((p_cell_size::numeric ^ 2) / 1000000.0), 2)
-  from (
-    select st_setsrid(
-             st_makeenvelope(x, y, x + p_cell_size, y + p_cell_size, 32749),
-             32749
-           ) as geom
-    from generate_series(st_xmin(v_bbox)::int, st_xmax(v_bbox)::int, p_cell_size) as x,
-         generate_series(st_ymin(v_bbox)::int, st_ymax(v_bbox)::int, p_cell_size) as y
-  ) c
-  left join lateral (
-    select count(*)::int as cnt
-    from public.places p
-    where p.is_active
-      and st_transform(p.geom::geometry, 32749) && c.geom
-      and st_intersects(st_transform(p.geom::geometry, 32749), c.geom)
-  ) s on true;
-
-  ------------------------------------------------------------------
-  -- 2) Kategori dominan per sel
-  ------------------------------------------------------------------
-  update public.grid_cells g
-  set dominant_category = d.slug
-  from (
-    select gc.run_id, gc.cell_key,
-           (
-             select p.category_slug
-             from public.places p
-             where p.is_active
-               and st_intersects(
-                     st_transform(p.geom::geometry, 32749),
-                     st_transform(gc.geom, 32749)
-                   )
-             group by p.category_slug
-             order by count(*) desc, p.category_slug
-             limit 1
-           ) as slug
-    from public.grid_cells gc
-    where gc.run_id = v_run
-      and gc.poi_count > 0
-  ) d
-  where g.run_id = d.run_id
-    and g.cell_key = d.cell_key
-    and d.slug is not null;
-
-  ------------------------------------------------------------------
-  -- 3) Ambang persentil (P90 hotspot, P25 sepi)
-  ------------------------------------------------------------------
-  select percentile_cont(0.90) within group (order by poi_count),
-         percentile_cont(0.25) within group (order by poi_count)
-    into v_p90, v_p25
-  from public.grid_cells
-  where run_id = v_run;
-
-  ------------------------------------------------------------------
-  -- 4) Klasifikasi sel
-  ------------------------------------------------------------------
-  update public.grid_cells
-  set class = case
-                when poi_count >= greatest(coalesce(v_p90, 0), 3) then 'hotspot'
-                when poi_count <= coalesce(v_p25, 0)             then 'quiet'
-                else 'normal'
-              end
-  where run_id = v_run;
-
-  ------------------------------------------------------------------
-  -- 5) DBSCAN pada titik POI, lalu simpan klaster (convex hull)
-  ------------------------------------------------------------------
-  with pts as (
-    select p.id,
-           st_transform(p.geom::geometry, 32749) as g
-    from public.places p
-    where p.is_active
-      and st_transform(p.geom::geometry, 32749) && v_bbox
-  ),
-  clustered as (
-    select id,
-           st_clusterdbscan(g, eps => p_eps_m, minpoints => p_minpoints) as cid
-    from pts
-  )
-  insert into public.hotspot_clusters
-    (run_id, cluster_id, geom, centroid, poi_count,
-     area_km2, density_per_km2)
-  select v_run,
-         c.cid,
-         st_multi(st_transform(st_convexhull(st_collect(pt.g)), 4326)),
-         st_transform(st_centroid(st_collect(pt.g)), 4326)::geography,
-         count(*)::int,
-         round(st_area(st_convexhull(st_collect(pt.g))) / 1000000.0, 3),
-         round(
-           count(*) / nullif(st_area(st_convexhull(st_collect(pt.g))) / 1000000.0, 0),
-           2
-         )
-  from clustered c
-  join pts pt on pt.id = c.id
-  where c.cid is not null
-  group by c.cid;
-
-  ------------------------------------------------------------------
-  -- 5b) Kategori dominan tiap klaster
-  ------------------------------------------------------------------
-  update public.hotspot_clusters h
-  set dominant_category = (
-    select p.category_slug
-    from public.places p
-    where p.is_active
-      and st_intersects(h.geom, p.geom::geometry)
-    group by p.category_slug
-    order by count(*) desc, p.category_slug
-    limit 1
-  )
-  where h.run_id = v_run;
-
-  ------------------------------------------------------------------
-  -- 6) Tautkan sel grid ke klaster
-  ------------------------------------------------------------------
-  update public.grid_cells g
-  set cluster_id = h.cluster_id
-  from public.hotspot_clusters h
-  where g.run_id = v_run
-    and h.run_id = v_run
-    and st_intersects(g.centroid::geometry, h.geom);
-
-  ------------------------------------------------------------------
-  -- 7) Tutup run
-  ------------------------------------------------------------------
-  update public.analysis_runs r
-  set status = 'success',
-      finished_at = now(),
-      total_places = (select count(*) from public.places where is_active),
-      hotspot_cells = (select count(*) from public.grid_cells
-                       where run_id = v_run and class = 'hotspot'),
-      quiet_cells   = (select count(*) from public.grid_cells
-                       where run_id = v_run and class = 'quiet'),
-      clusters      = (select count(*) from public.hotspot_clusters
-                       where run_id = v_run)
-  where r.id = v_run;
-
-  return v_run;
-
-exception when others then
-  -- Jangan `raise`: statement yang gagal akan me-rollback update status ini,
-  -- sehingga run "hilang" tanpa jejak. Cukup tandai gagal lalu kembalikan run_id.
-  update public.analysis_runs
-  set status = 'failed', error = sqlerrm, finished_at = now()
-  where id = v_run;
-  return v_run;
-end;
-$$;
+select public.run_analysis(p_cell_size => 500, p_eps_m => 300, p_minpoints => 8);
 ```
 
-> **Perilaku kegagalan:** seluruh insert parsial di dalam fungsi di-*rollback* ke awal blok (transaksi implicit), tetapi baris `analysis_runs` dengan `status = 'failed'` tetap tersimpan. Pemanggil memeriksa status lewat `GET /health` atau tabel `analysis_runs`.
+RPC menerima tiga bilangan bulat positif dan mengembalikan UUID run. Setiap pemanggilan membuat run tersendiri. Perhitungan memakai satu snapshot POI aktif dalam bbox studi `110.30,-7.90,110.50,-7.65`.
+
+1. Proyeksikan titik ke EPSG:32749. Bentuk grid persegi yang mengikuti kelipatan ukuran sel pada sumbu UTM dan mencakup extent bbox terproyeksi. Setiap POI masuk satu sel dengan interval setengah terbuka. Sel tepi tetap berukuran penuh.
+2. Hitung jumlah, kepadatan per km², dan kategori dominan per sel. Simpan P10, P25, P75, dan P90 dari seluruh sel, termasuk sel kosong, di `analysis_runs.params.thresholds`. Klasifikasikan sel sebagai `hotspot` jika jumlah POI ≥ P90 dan ≥ 3, `quiet` jika jumlah POI ≤ P25, atau `normal` untuk lainnya.
+3. Jalankan DBSCAN dengan urutan `(source, source_id)` agar hasil dapat diulang. Simpan semua klaster dan hitung kategori dominan dari anggota DBSCAN. Klaster dengan ≥ 20 POI memenuhi ambang hotspot. Gunakan convex hull sebagai poligon. Jika hull berupa titik atau garis, gunakan buffer 1 m. Untuk seri pada kategori dominan, pilih slug terkecil.
+4. Isi `grid_cells.cluster_id` jika pusat sel jatuh dalam poligon klaster. Jika ada beberapa kandidat, pilih klaster dengan jumlah POI terbesar, lalu ID terkecil. Simpan poligon dan pusat sel atau klaster dalam EPSG:4326.
+
+Hasil grid dan klaster di-*rollback* bersama jika analisis gagal. Baris `analysis_runs` tetap tersimpan dengan `status = 'failed'` dan pesan error. Run sukses sebelumnya tetap tersedia.
+
+Jalankan `pip install -r scripts/requirements.txt`, lalu `pnpm analyze` dengan `DATABASE_URL` yang punya izin menjalankan RPC dan membaca status run. Skrip mencetak UUID dan ringkasan atau keluar dengan kode 1 jika gagal. Implementasi RPC ada di [migrasi M3-01](./supabase/migrations/20261202000006_m3_run_analysis.sql).
+
+Uji integrasi [run-analysis.sql](./tests/integration/run-analysis.sql) memeriksa reproduksibilitas, status gagal, dan hak eksekusi dalam transaksi yang dibatalkan pada akhir pengujian.
 
 ### 5.5 `latest_run_id()`
 

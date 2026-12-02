@@ -140,6 +140,7 @@ kulinerdekat/
 │  ├─ ingest_osm.py
 │  ├─ normalize_hours.ts
 │  ├─ label_clusters.ts
+│  ├─ analyze.py                     # CLI pnpm analyze via DATABASE_URL
 │  └─ analyze.sql
 ├─ supabase/
 │  ├─ migrations/*.sql
@@ -208,6 +209,8 @@ sequenceDiagram
 ```
 
 **Konsistensi:** UI hanya membaca run dengan `status = 'success'` terbaru. Run yang gagal tidak menimpa data lama.
+
+`pnpm analyze` menjalankan `scripts/analyze.sql` langsung di Postgres via `DATABASE_URL` dan membaca status dari `analysis_runs`.
 
 ### 5.3 Pencarian Terdekat (realtime)
 

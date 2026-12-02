@@ -32,7 +32,7 @@
 | Database | Supabase Postgres + PostGIS | PG 15+ / PostGIS 3.4+ |
 | Auth | Supabase Auth | `@supabase/supabase-js` 2.x, `@supabase/ssr` 0.x |
 | Ingest data | Python 3.12+ + DuckDB + `requests` | 3.12+ (diuji 3.14) / 2.x |
-| Analisis spasial | SQL di PostGIS (`ST_ClusterDBSCAN`, `ST_SnapToGrid`) | — |
+| Analisis spasial | SQL di PostGIS (`ST_ClusterDBSCAN`) + Psycopg untuk CLI Python | Psycopg 3.3+ |
 | Jam buka | `opening_hours` (npm) untuk parsing, fungsi SQL untuk evaluasi | 3.x |
 | Testing unit | Vitest | 5.x |
 | Testing E2E | Playwright | 1.x |
@@ -76,6 +76,7 @@
 
 - PostGIS menyediakan `geography(Point,4326)` dengan `ST_DWithin` (meter) dan KNN `<->` — inti fitur "terdekat".
 - `ST_ClusterDBSCAN` sudah built-in → tidak perlu implementasi DBSCAN sendiri.
+- Psycopg memberi `pnpm analyze` koneksi Postgres langsung via `DATABASE_URL` untuk batch di luar batas waktu HTTP.
 - Supabase memberikan Auth, RLS, dan dashboard SQL gratis dalam satu layanan.
 
 **Ditolak:** Firebase/Firestore (query geo terbatas, tidak ada SQL spasial), MySQL (tanpa PostGIS), SQLite+SpatiaLite (sulit deploy multi-user).

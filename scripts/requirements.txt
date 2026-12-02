@@ -2,6 +2,7 @@
 # Install: pip install -r scripts/requirements.txt
 duckdb>=2.0
 requests>=2.31
+psycopg[binary]>=3.3,<4
 
 # Dev/test skrip
 pytest>=8

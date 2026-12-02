@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "data:overture": "python -m scripts.ingest_overture",
     "data:osm": "python -m scripts.ingest_osm",
-    "data:hours": "tsx scripts/normalize_hours.ts"
+    "data:hours": "tsx scripts/normalize_hours.ts",
+    "analyze": "python -m scripts.analyze"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",

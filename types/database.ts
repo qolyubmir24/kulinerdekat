@@ -624,12 +624,12 @@ export type Database = {
       categories_with_counts: {
         Args: Record<PropertyKey, never>;
         Returns: {
-          slug: string;
-          label: string;
-          icon: string;
           color: string;
-          sort_order: number;
+          icon: string;
+          label: string;
           place_count: number;
+          slug: string;
+          sort_order: number;
         }[];
       };
       disablelongtransactions: {
@@ -782,16 +782,6 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: boolean;
       };
-      nearby_places_count: {
-        Args: {
-          p_categories?: string[];
-          p_lat: number;
-          p_lng: number;
-          p_open_only?: boolean;
-          p_radius_m?: number;
-        };
-        Returns: number;
-      };
       nearby_places: {
         Args: {
           p_categories?: string[];
@@ -817,6 +807,16 @@ export type Database = {
           rating_avg: number;
           rating_count: number;
         }[];
+      };
+      nearby_places_count: {
+        Args: {
+          p_categories?: string[];
+          p_lat: number;
+          p_lng: number;
+          p_open_only?: boolean;
+          p_radius_m?: number;
+        };
+        Returns: number;
       };
       populate_geometry_columns:
         | { Args: { tbl_oid: unknown; use_typmod?: boolean }; Returns: number }
@@ -1578,6 +1578,7 @@ export type Database = {
         }[];
       };
       unlockrows: { Args: { "": string }; Returns: number };
+      update_places_hours: { Args: { p_rows: Json }; Returns: number };
       updategeometrysrid: {
         Args: {
           catalogn_name: string;
@@ -1588,6 +1589,7 @@ export type Database = {
         };
         Returns: string;
       };
+      upsert_osm_places: { Args: { p_rows: Json }; Returns: Json };
     };
     Enums: {
       [_ in never]: never;
