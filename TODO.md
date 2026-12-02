@@ -82,9 +82,9 @@ Urutan 3 task teratas yang harus dikerjakan sekarang:
 | M1-01 | `scripts/ingest_overture.py` (DuckDB, bbox + `confidence ≥ 0.5`) | DATABASE §7.1 | qolyubi | [x] | [a2738e6](https://github.com/qolyubmir24/kulinerdekat/commit/a2738e6) |
 | M1-02 | Mapping kategori Overture/OSM → 7 slug + unit test | DATABASE §7.2 | qolyubi | [x] | [a2738e6](https://github.com/qolyubmir24/kulinerdekat/commit/a2738e6) |
 | M1-03 | Ekstraksi streaming + upsert idempoten ke `places` (`source, source_id`) | DATABASE §7.1 | qolyubi | [x] | [a2738e6](https://github.com/qolyubmir24/kulinerdekat/commit/a2738e6) |
-| M1-04 | `scripts/ingest_osm.py` (Overpass) + dedupe 30 m / similarity > 0.6 | DATABASE §7.4 | qolyubi | [x] | — |
-| M1-05 | `scripts/normalize_hours.ts` + `pnpm data:hours` | DATABASE §7.3 | qolyubi | [x] | — |
-| M1-06 | Verifikasi kualitas: `lainnya` < 5%, duplikat < 1%, POI di dalam bbox | DATABASE §10 | qolyubi | [x] | — |
+| M1-04 | `scripts/ingest_osm.py` (Overpass) + dedupe 30 m / similarity > 0.6 | DATABASE §7.4 | qolyubi | [x] | [c032d3e](https://github.com/qolyubmir24/kulinerdekat/commit/c032d3e) |
+| M1-05 | `scripts/normalize_hours.ts` + `pnpm data:hours` | DATABASE §7.3 | qolyubi | [x] | [c032d3e](https://github.com/qolyubmir24/kulinerdekat/commit/c032d3e) |
+| M1-06 | Verifikasi kualitas: `lainnya` < 5%, duplikat < 1%, POI di dalam bbox | DATABASE §10 | qolyubi | [x] | [c032d3e](https://github.com/qolyubmir24/kulinerdekat/commit/c032d3e) |
 | M1-07 | `supabase/seed.sql` (10 POI contoh untuk dev) | DATABASE §9 | qolyubi | [x] | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
 
 **Kriteria selesai M1:** ≥ 10.000 POI masuk, ≥ 95% kategori valid, ≥ 40% punya jam buka.
@@ -193,4 +193,4 @@ Format:
 | 2026-12-01 | M0: scaffold Next.js 15/Tailwind 4, Supabase client, envelope HTTP, 9 migrasi + seed, CI. Formatter jarak diperbaiki (2 test gagal → 4 hijau). `lint`/`typecheck`/`test`/`build` hijau. | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
 | 2026-12-02 | M0 tuntas: project Supabase cloud (Singapore) + 10 migrasi + seed; migrasi `m0_grants` menutup error `42501` (RLS tanpa GRANT); `types/database.ts` digenerate; smoke test `nearby_places`, `is_open_now`, filter kategori, dan penolakan RLS/`run_analysis` lulus. | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
 | 2026-12-02 | M1-01..03: ingest Overture rilis 2026-11-18.0 via DuckDB (bbox + confidence + filter venue) → 8.070 POI, `lainnya` 0,09%, upsert idempoten; mapping kategori + pytest; CI job `scripts`. | [a2738e6](https://github.com/qolyubmir24/kulinerdekat/commit/a2738e6) |
-| 2026-12-02 | M1-04..06: OSM Overpass 1.877 elemen → 1.560 POI baru (317 duplikat dilewati RPC `upsert_osm_places`, 30 m + pg_trgm > 0,6); normalisasi jam 307 baris; verifikasi: 0 POI di luar bbox, duplikat sisa 0%. | — |
+| 2026-12-02 | M1-04..06: OSM Overpass 1.877 elemen → 1.560 POI baru (317 duplikat dilewati RPC `upsert_osm_places`, 30 m + pg_trgm > 0,6); normalisasi jam 307 baris; verifikasi: 0 POI di luar bbox, duplikat sisa 0%. | [c032d3e](https://github.com/qolyubmir24/kulinerdekat/commit/c032d3e) |
