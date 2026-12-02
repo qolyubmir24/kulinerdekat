@@ -19,6 +19,7 @@
     "data:overture": "python -m scripts.ingest_overture",
     "data:osm": "python -m scripts.ingest_osm",
     "data:hours": "tsx scripts/normalize_hours.ts",
+    "data:cluster-labels": "tsx scripts/label_clusters.ts",
     "analyze": "python -m scripts.analyze"
   },
   "dependencies": {

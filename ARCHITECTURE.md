@@ -214,6 +214,8 @@ sequenceDiagram
 
 `pnpm analyze` menjalankan `scripts/analyze.sql` langsung di Postgres via `DATABASE_URL` dan membaca status dari `analysis_runs`.
 
+`pnpm data:cluster-labels --dry-run` memeriksa kandidat label pada run sukses terbaru tanpa memanggil penyedia atau menulis data. `pnpm data:cluster-labels --apply` menjalankan lookup manual pada centroid klaster dengan ≥ 20 POI. Skrip memakai satu proses berurutan, cache `geocode_cache`, dan maksimal 25 lookup baru per eksekusi. Publikasikan atribusi © OpenStreetMap contributors untuk label yang diambil dari Nominatim. Lihat [kebijakan penggunaan Nominatim](https://operations.osmfoundation.org/policies/nominatim/) sebelum mengaktifkan lookup publik. Jangan jadwalkan batch ini ke endpoint publik.
+
 ### 5.3 Pencarian Terdekat (realtime)
 
 ```mermaid

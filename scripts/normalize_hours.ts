@@ -7,8 +7,7 @@
  *   pnpm data:hours --dry-run
  */
 
-import fs from "node:fs";
-
+import { loadEnv } from "@/scripts/lib/env";
 import { type NormalizedHours, normalizeHours } from "./lib/hours";
 
 type PlaceRow = {
@@ -21,21 +20,6 @@ type UpdateRow = { id: string; hours: NormalizedHours };
 
 const PAGE_SIZE = 1000;
 const BATCH_SIZE = 500;
-
-function loadEnv(): void {
-  for (const file of [".env.local", ".env"]) {
-    if (!fs.existsSync(file)) continue;
-    for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith("#")) continue;
-      const match = /^([A-Z0-9_]+)\s*=\s*(.*)$/.exec(trimmed);
-      if (!match) continue;
-      const value = match[2].trim().replace(/^["']|["']$/g, "");
-      if (!(match[1] in process.env)) process.env[match[1]] = value;
-    }
-    return;
-  }
-}
 
 function optionValue(name: string): string | undefined {
   const prefix = `--${name}=`;

@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M3-05** — `scripts/label_clusters.ts` (reverse geocode nama kawasan) — *Ref: ARCHITECTURE §5.1* (shaffanjani)
+1. [~] **M3-05** — `scripts/label_clusters.ts` (reverse geocode nama kawasan) — *Ref: ARCHITECTURE §5.2* (qolyubmir24)
 2. [ ] **M3-06** — `GridLayer` choropleth `YlOrRd` + tooltip per sel — *Ref: DESIGN §5* (auliacahaya)
 3. [ ] **M3-07** — `HotspotLayer` + `HotspotLegend` 5 kelas — *Ref: DESIGN §4.6* (auliacahaya)
 
@@ -131,7 +131,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M3-02 | `POST /analysis/run` + header `x-analysis-secret` | API §3.18 | Codex | [x] | [#2](https://github.com/qolyubmir24/kulinerdekat/pull/2) |
 | M3-03 | `GET /grid` (GeoJSON + `thresholds`) | API §3.8 | Codex | [x] | [#3](https://github.com/qolyubmir24/kulinerdekat/pull/3) |
 | M3-04 | `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` | API §3.9–3.11 | qolyubmir24 | [x] | [#5](https://github.com/qolyubmir24/kulinerdekat/pull/5) |
-| M3-05 | `scripts/label_clusters.ts` (reverse geocode nama kawasan) | ARCHITECTURE §5.1 | shaffanjani | [ ] | — |
+| M3-05 | `scripts/label_clusters.ts` (reverse geocode nama kawasan) | ARCHITECTURE §5.2 | qolyubmir24 | [~] | — |
 | M3-06 | `GridLayer` choropleth `YlOrRd` + tooltip per sel | DESIGN §5 | auliacahaya | [ ] | — |
 | M3-07 | `HotspotLayer` + `HotspotLegend` 5 kelas | DESIGN §4.6 | auliacahaya | [ ] | — |
 | M3-08 | Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` | PRD F4, F9 | auliacahaya | [ ] | — |

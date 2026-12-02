@@ -430,7 +430,7 @@ Klaster dari run sukses terakhir, dibaca lewat `hotspots_list()`.
 }
 ```
 
-> `label` diisi hasil *reverse geocode* klaster (kelurahan/kecamatan) saat ingest, fallback `"Klaster #3"`.
+> `label` diisi hasil *reverse geocode* centroid klaster (kelurahan/kecamatan) setelah analisis lewat `pnpm data:cluster-labels --apply`. Selama nama kawasan belum tersedia, API mengembalikan `"Klaster #3"`. Tampilkan atribusi © OpenStreetMap contributors bersama nama yang diambil dari Nominatim.
 
 `total` dihitung setelah filter dan sebelum `limit`. Jika nilai pengurutan sama, ID klaster terkecil muncul lebih dahulu. Bbox yang valid tanpa klaster menghasilkan `200` dengan `data: []`.
 

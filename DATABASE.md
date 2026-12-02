@@ -399,6 +399,8 @@ create table public.geocode_cache (
 create index geocode_cache_expires_idx on public.geocode_cache (expires_at);
 ```
 
+Skrip label klaster memakai kunci `cluster-label:v1:<endpoint>:<lat,lng>` agar hasil dari penyedia yang berbeda tidak tercampur. Hasil lookup manual, termasuk respons tanpa alamat, disimpan selama 90 hari. TTL default 24 jam tetap berlaku untuk pemakai cache lain.
+
 ### 4.10 `rate_limit_hits` (opsional)
 
 Dipakai bila rate limit disimpan di Postgres (alternatif Upstash).

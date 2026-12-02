@@ -156,6 +156,7 @@ supabase db reset       # reset + seed
 pnpm data:overture      # Overture -> filter -> upsert places (idempoten)
 pnpm data:osm           # ingest OSM Overpass (refresh area kecil)
 pnpm data:hours         # normalisasi jam buka (opening_hours -> jsonb)
+pnpm data:cluster-labels --dry-run # cek kandidat nama kawasan
 pnpm analyze            # hitung grid + DBSCAN + hotspot
 ```
 
@@ -173,6 +174,7 @@ pnpm analyze            # hitung grid + DBSCAN + hotspot
 | `NEXT_PUBLIC_MAP_TILE_URL` | client | `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png` |
 | `NEXT_PUBLIC_MAP_ATTRIBUTION` | client | `© OpenStreetMap contributors © CARTO` |
 | `NOMINATIM_USER_AGENT` | server only | `KulinerDekat/1.0 (email@kampus.ac.id)` |
+| `NOMINATIM_BASE_URL` | skrip label klaster | URL dasar penyedia Nominatim, default `https://nominatim.openstreetmap.org/` |
 
 > Aturan: variabel tanpa prefix `NEXT_PUBLIC_` **tidak boleh** diimpor di komponen client.
 
