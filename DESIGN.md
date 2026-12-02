@@ -359,6 +359,10 @@ Kartu yang muncul saat klaster diklik: nama kawasan (dari reverse geocode), `poi
 | Interaksi | klik sel → tooltip; klik klaster → ClusterPanel |
 | Performa | `preferCanvas: true` untuk layer grid; marker di-*cluster* bila > 300 |
 
+Aktifkan grid dari tombol **Kepadatan** pada peta terdekat. Grid digambar di pane Canvas di bawah marker. Tooltip muncul saat hover atau tap dan menampilkan jumlah POI, kategori dominan, dan status sel. Tap pada sel aktif membuka tooltip. Untuk memilih pusat pencarian pada area grid, matikan layer **Kepadatan** terlebih dahulu.
+
+Jika persentil sama, batas bawah (`≤ P10`, lalu `≤ P25`) berlaku lebih dulu. Sel setelah dua batas itu diberi warna hotspot saat `≥ P90`, warna normal saat `≤ P75`, dan warna padat untuk sisanya. Status pada tooltip tetap memakai `properties.class` dari API.
+
 > Attribution wajib tampil: `© OpenStreetMap contributors © CARTO`. Tidak boleh ditutupi bottom sheet.
 
 ---

@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M3-06** — `GridLayer` choropleth `YlOrRd` + tooltip per sel — *Ref: DESIGN §5* (auliacahaya)
+1. [~] **M3-06** — `GridLayer` choropleth `YlOrRd` + tooltip per sel — *Ref: DESIGN §5* (qolyubmir24)
 2. [ ] **M3-07** — `HotspotLayer` + `HotspotLegend` 5 kelas — *Ref: DESIGN §4.6* (auliacahaya)
 3. [ ] **M3-08** — Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` — *Ref: PRD F4, F9* (auliacahaya)
 
@@ -132,7 +132,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M3-03 | `GET /grid` (GeoJSON + `thresholds`) | API §3.8 | Codex | [x] | [#3](https://github.com/qolyubmir24/kulinerdekat/pull/3) |
 | M3-04 | `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` | API §3.9–3.11 | qolyubmir24 | [x] | [#5](https://github.com/qolyubmir24/kulinerdekat/pull/5) |
 | M3-05 | `scripts/label_clusters.ts` (reverse geocode nama kawasan) | ARCHITECTURE §5.2 | qolyubmir24 | [x] | [#6](https://github.com/qolyubmir24/kulinerdekat/pull/6) |
-| M3-06 | `GridLayer` choropleth `YlOrRd` + tooltip per sel | DESIGN §5 | auliacahaya | [ ] | — |
+| M3-06 | `GridLayer` choropleth `YlOrRd` + tooltip per sel | DESIGN §5 | qolyubmir24 | [~] | — |
 | M3-07 | `HotspotLayer` + `HotspotLegend` 5 kelas | DESIGN §4.6 | auliacahaya | [ ] | — |
 | M3-08 | Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` | PRD F4, F9 | auliacahaya | [ ] | — |
 | M3-09 | `LayerToggle` (marker / grid / hotspot) + urutan render | DESIGN §4.5 | auliacahaya | [ ] | — |

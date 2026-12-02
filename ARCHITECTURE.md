@@ -269,7 +269,7 @@ sequenceDiagram
     participant DB as Postgres
 
     U->>M: toggle "Kepadatan"
-    M->>A: GET /grid?bbox=...
+    M->>A: GET /grid?bbox=...&limit=...&offset=...
     A->>DB: grid_geojson(...) / hotspots_list(...)
     DB-->>A: GeoJSON features
     A-->>M: FeatureCollection + thresholds
@@ -277,6 +277,8 @@ sequenceDiagram
 ```
 
 **Cache HTTP:** `s-maxage=3600, stale-while-revalidate=86400` karena data hanya berubah saat run baru.
+
+`GridLayer` membaca bbox viewport setelah peta berhenti bergerak. TanStack Query menyimpan hasil per bbox. Jika respons lebih dari satu halaman, klien menggabungkan halaman hanya selama `run_id` sama. Grid menggunakan ambang seluruh run untuk mewarnai sel di Canvas.
 
 Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan strip statistik memakai `stats_summary`. Rincian tempat dalam panel mengikuti data POI aktif, dengan cache 10 menit seperti statistik.
 

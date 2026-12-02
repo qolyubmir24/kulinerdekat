@@ -2,6 +2,10 @@
 
 // Satu-satunya modul yang boleh mengimpor react-leaflet/leaflet secara
 // statis. Dimuat lewat MapView (ssr:false) — AGENTS.md §5.3.
+import { Layers } from "lucide-react";
+import { useState } from "react";
+
+import { GridLayer } from "@/components/map/GridLayer";
 import type { NearbyPlace } from "@/lib/api/nearby";
 
 import MapShell from "./MapShell";
@@ -30,14 +34,34 @@ export default function MapScene({
   onSelect,
   onMapClick,
 }: MapSceneProps) {
+  const [showGrid, setShowGrid] = useState(false);
+
   return (
-    <MapShell center={center} zoom={zoom} focus={focus} onMapClick={onMapClick}>
-      <PlaceMarkers
-        places={places}
-        selectedId={selectedId}
-        onSelect={onSelect}
-      />
-      {userLocation && <UserLocationMarker location={userLocation} />}
-    </MapShell>
+    <div className="relative h-full w-full">
+      <MapShell
+        center={center}
+        zoom={zoom}
+        focus={focus}
+        onMapClick={onMapClick}
+        preferCanvas
+      >
+        {showGrid && <GridLayer />}
+        <PlaceMarkers
+          places={places}
+          selectedId={selectedId}
+          onSelect={onSelect}
+        />
+        {userLocation && <UserLocationMarker location={userLocation} />}
+      </MapShell>
+      <button
+        type="button"
+        aria-pressed={showGrid}
+        onClick={() => setShowGrid((shown) => !shown)}
+        className="absolute right-3 top-3 z-[1000] inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-bg px-3 text-xs font-semibold text-text shadow-md hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500 aria-pressed:border-accent-600 aria-pressed:text-accent-600"
+      >
+        <Layers aria-hidden="true" size={16} />
+        Kepadatan
+      </button>
+    </div>
   );
 }

@@ -33,14 +33,6 @@
   --color-danger: #dc2626;
   --color-info: #0284c7;
 
-  /* Skala kepadatan hotspot — Diverging YlOrRd (DESIGN §2.1) */
-  --color-density-1: #e0f2fe; /* ≤ P10 */
-  --color-density-2: #bae6fd; /* ≤ P25 */
-  --color-density-3: #fef3c7; /* P25–P75 */
-  --color-density-4: #fd8d3c; /* P75–P90 */
-  --color-density-5: #e31a1c; /* ≥ P90 */
-  --color-density-accent: #800026; /* garis klaster */
-
   /* Warna pin peta per kategori — DESIGN §2.1 */
   --color-cat-restoran: #f59e0b;
   --color-cat-kafe: #14b8a6;
@@ -59,6 +51,16 @@
   --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
   --shadow-md: 0 4px 12px rgb(15 23 42 / 0.1);
   --shadow-lg: 0 12px 32px rgb(15 23 42 / 0.18);
+}
+
+/* Canvas membaca token ini lewat getComputedStyle. */
+@theme static {
+  --color-density-1: #e0f2fe;
+  --color-density-2: #bae6fd;
+  --color-density-3: #fef3c7;
+  --color-density-4: #fd8d3c;
+  --color-density-5: #e31a1c;
+  --color-density-accent: #800026;
 }
 
 body {

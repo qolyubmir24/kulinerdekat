@@ -25,6 +25,7 @@ export interface MapShellProps {
   onMapClick?: (point: LatLng) => void;
   zoomControl?: boolean;
   scrollWheelZoom?: boolean;
+  preferCanvas?: boolean;
   children?: ReactNode;
 }
 
@@ -61,6 +62,7 @@ export default function MapShell({
   onMapClick,
   zoomControl = true,
   scrollWheelZoom = true,
+  preferCanvas = false,
   children,
 }: MapShellProps) {
   return (
@@ -71,6 +73,7 @@ export default function MapShell({
       maxZoom={MAP_ZOOM_MAX}
       zoomControl={false}
       scrollWheelZoom={scrollWheelZoom}
+      preferCanvas={preferCanvas}
       className="h-full w-full"
     >
       <TileLayer url={MAP_TILE_URL} attribution={MAP_ATTRIBUTION} />
