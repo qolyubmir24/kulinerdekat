@@ -1,24 +1,36 @@
 import { cookies } from "next/headers";
 
 import { hasSupabaseSession } from "@/lib/supabase/auth-cookies";
+import { getSupabasePublicClient } from "@/lib/supabase/public";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
-export async function getAccountName(): Promise<string | null> {
-  const cookieStore = await cookies();
-  if (!hasSupabaseSession(cookieStore.getAll())) return null;
+export async function getVerifiedAccount(authorization: string | null = null) {
+  const token =
+    authorization === null
+      ? undefined
+      : /^Bearer (\S+)$/i.exec(authorization)?.[1];
+  if (authorization !== null && !token) return null;
+  if (!token && !hasSupabaseSession((await cookies()).getAll())) return null;
 
-  const supabase = await getSupabaseServerClient();
-  const { data, error } = await supabase.auth.getClaims();
+  const supabase = token
+    ? getSupabasePublicClient(token)
+    : await getSupabaseServerClient();
+  const { data, error } = await supabase.auth.getClaims(token);
+  if (error?.status && error.status >= 500) throw error;
   if (error || !data?.claims.sub) return null;
+  return { supabase, id: data.claims.sub, email: data.claims.email };
+}
 
-  const { data: profile } = await supabase
+export async function getAccountName(): Promise<string | null> {
+  const account = await getVerifiedAccount().catch(() => null);
+  if (!account) return null;
+
+  const { data: profile } = await account.supabase
     .from("profiles")
     .select("display_name")
-    .eq("id", data.claims.sub)
+    .eq("id", account.id)
     .maybeSingle();
   return (
-    profile?.display_name.trim() ||
-    data.claims.email?.split("@")[0] ||
-    "Akun saya"
+    profile?.display_name.trim() || account.email?.split("@")[0] || "Akun saya"
   );
 }

@@ -29,6 +29,13 @@ export async function UserMenu({ current }: { current: string }) {
       </summary>
       <div className="absolute right-0 top-full z-[1100] w-56 rounded-lg border border-border bg-bg p-2 shadow-md">
         <p className="break-words px-2 py-2 text-sm font-semibold">{name}</p>
+        <Link
+          href="/profil"
+          aria-current={current === "/profil" ? "page" : undefined}
+          className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500 aria-[current=page]:text-primary-700"
+        >
+          Profil saya
+        </Link>
         <SignOutForm />
       </div>
     </details>

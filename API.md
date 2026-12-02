@@ -521,6 +521,8 @@ Idempoten: jika sudah ada → `200` dengan data yang sama.
 
 ### 3.15 `GET /profile` 🔒
 
+Mengembalikan profil dan jumlah ulasan serta favorit milik akun terverifikasi. Respons profil memakai `Cache-Control: private, no-store`. Sesi hilang atau token tidak valid menghasilkan `401 UNAUTHORIZED`. Akun terverifikasi tanpa baris profil menghasilkan `404 NOT_FOUND`.
+
 ```json
 {
   "data": {
@@ -544,6 +546,8 @@ Idempoten: jika sudah ada → `200` dengan data yang sama.
 ```
 
 > Menulis ke tabel `profiles` lewat RLS (`auth.uid() = id`); lihat [DATABASE.md §6](./DATABASE.md#6-rls-row-level-security).
+
+ID berasal dari sesi atau access token terverifikasi. Field tambahan dalam body menghasilkan `400 VALIDATION_ERROR`.
 
 ---
 

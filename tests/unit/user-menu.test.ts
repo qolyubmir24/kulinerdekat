@@ -3,12 +3,14 @@ import { redirect } from "next/navigation";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { signOut } from "@/app/auth/sign-out";
-import { getAccountName } from "@/lib/auth/account";
+import { getAccountName, getVerifiedAccount } from "@/lib/auth/account";
+import { getSupabasePublicClient } from "@/lib/supabase/public";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({ getSupabaseServerClient: vi.fn() }));
+vi.mock("@/lib/supabase/public", () => ({ getSupabasePublicClient: vi.fn() }));
 
 const session = { name: "sb-kuliner-test-auth-token.0", value: "dummy" };
 const getAll = vi.fn();
@@ -38,6 +40,21 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("nama menu akun", () => {
+  it("memverifikasi Bearer eksplisit tanpa membaca cookie", async () => {
+    vi.mocked(getSupabasePublicClient).mockReturnValue({
+      auth: { getClaims },
+    } as unknown as ReturnType<typeof getSupabasePublicClient>);
+    getClaims.mockResolvedValue({
+      data: { claims: { sub: "akun-uji" } },
+      error: null,
+    });
+    expect(await getVerifiedAccount("Bearer token-uji")).toMatchObject({
+      id: "akun-uji",
+    });
+    expect(getSupabasePublicClient).toHaveBeenCalledWith("token-uji");
+    expect(getClaims).toHaveBeenCalledWith("token-uji");
+    expect(cookies).not.toHaveBeenCalled();
+  });
   it("menampilkan tamu tanpa permintaan ke Supabase", async () => {
     getAll.mockReturnValue([]);
     expect(await getAccountName()).toBeNull();

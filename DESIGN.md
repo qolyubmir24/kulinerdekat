@@ -350,6 +350,10 @@ StatsStrip menampilkan jumlah tempat makan, sel hotspot, sel sepi, jumlah klaste
 
 Header menampilkan tombol **Masuk** bagi tamu. Pengguna dengan sesi aktif melihat ikon akun, dengan nama tampilan di layar lebar. Buka ikon untuk membaca nama dan memilih **Keluar**. Tombol keluar dinonaktifkan saat diproses, dan kegagalan ditampilkan di dalam panel. Keluar menutup sesi pada browser saat ini dan membuka kembali peta dalam mode tamu.
 
+### 4.12 Profil
+
+Tautan **Profil saya** di menu akun membuka `/profil`. Halaman menampilkan jumlah ulasan dan favorit serta satu kolom nama tampilan. Saat menyimpan, kontrol dinonaktifkan dan pesan hasil tampil di bawah kolom. Setelah berhasil, nama di header mengikuti nama yang tersimpan.
+
 ---
 
 ## 5. Peta
