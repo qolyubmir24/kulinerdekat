@@ -1,8 +1,8 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M4 — Akun (implementasi M3 selesai; M1 menunggu keputusan target data)
-> **Progress:** 50 / 66 task selesai
-> **Diperbarui:** 2 Desember 2026
+> **Progress:** 51 / 66 task selesai
+> **Diperbarui:** 3 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
 ---
@@ -40,9 +40,9 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [~] **M4-04** — `GET|PATCH /profile` + halaman `/profil` — *Ref: API §3.15–3.16* (qolyubmir24)
-2. [ ] **M4-05** — API favorit + tombol hati (optimistic UI) — *Ref: PRD F7* (shaffanjani)
-3. [ ] **M4-06** — Halaman `/favorit` (protected) — *Ref: PRD F7* (shaffanjani)
+1. [ ] **M4-05** — API favorit + tombol hati (optimistic UI) — *Ref: PRD F7* (shaffanjani)
+2. [ ] **M4-06** — Halaman `/favorit` (protected) — *Ref: PRD F7* (shaffanjani)
+3. [ ] **M4-07** — API ulasan + `ReviewForm` + `StarRating` — *Ref: PRD F8* (shaffanjani)
 
 M4-08 memakai API ulasan dari M4-07.
 
@@ -150,7 +150,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M4-01 | Supabase Auth (browser + server client) & refresh sesi | TECH_STACK §3.4 | qolyubmir24 | [x] | [#13](https://github.com/qolyubmir24/kulinerdekat/pull/13) |
 | M4-02 | Halaman `/masuk`, `/daftar`, `auth/callback` | PRD F6 | qolyubmir24 | [x] | [#14](https://github.com/qolyubmir24/kulinerdekat/pull/14) |
 | M4-03 | `UserMenu` + logout | PRD F6 | qolyubmir24 | [x] | [#15](https://github.com/qolyubmir24/kulinerdekat/pull/15) |
-| M4-04 | `GET|PATCH /profile` + halaman `/profil` | API §3.15–3.16 | qolyubmir24 | [~] | — |
+| M4-04 | `GET|PATCH /profile` + halaman `/profil` | API §3.15–3.16 | qolyubmir24 | [x] | [#16](https://github.com/qolyubmir24/kulinerdekat/pull/16) |
 | M4-05 | API favorit + tombol hati (optimistic UI) | PRD F7 | shaffanjani | [ ] | — |
 | M4-06 | Halaman `/favorit` (protected) | PRD F7 | shaffanjani | [ ] | — |
 | M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | shaffanjani | [ ] | — |
@@ -217,3 +217,4 @@ Format:
 | 2026-12-02 | M4-01: client Supabase bertipe Database dan middleware refresh sesi. Uji dengan respons Auth tiruan memverifikasi rotasi cookie, penghapusan sesi tidak valid, dan cache privat. | [#13](https://github.com/qolyubmir24/kulinerdekat/pull/13) |
 | 2026-12-02 | M4-02: form masuk, daftar, dan tautan email memakai callback PKCE atau token hash. Alur Auth diuji dengan respons tiruan. Konfigurasi pengiriman email hosted tercatat di README. | [#14](https://github.com/qolyubmir24/kulinerdekat/pull/14) |
 | 2026-12-02 | M4-03: menu akun menampilkan nama profil terverifikasi dan mengakhiri sesi lokal melalui tombol Keluar. Unit test memeriksa mode tamu, profil, logout, dan kegagalan. | [#15](https://github.com/qolyubmir24/kulinerdekat/pull/15) |
+| 2026-12-03 | M4-04: API dan halaman profil menampilkan jumlah ulasan dan favorit. Penyimpanan nama, pembaruan header, dan reload lulus uji pada 360 px dan 1280 px dengan backend tiruan. | [#16](https://github.com/qolyubmir24/kulinerdekat/pull/16) |
