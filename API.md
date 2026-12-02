@@ -403,14 +403,14 @@ Respons sukses dapat disimpan CDN selama satu jam. Request yang menyertakan `x-r
 
 ### 3.9 `GET /hotspots`
 
-Klaster hotspot dari run terakhir (tabel `hotspot_clusters`).
+Klaster dari run sukses terakhir, dibaca lewat `hotspots_list()`.
 
 | Param | Default | Keterangan |
 |---|---|---|
-| `bbox` | — | filter area |
-| `min_places` | 20 | hanya klaster ≥ N POI |
-| `sort` | `density` | `density` \| `places` \| `area` |
-| `limit` | 50 | |
+| `bbox` | — | `minLng,minLat,maxLng,maxLat`, mengambil poligon yang beririsan |
+| `min_places` | 20 | bilangan bulat positif, hanya klaster ≥ N POI |
+| `sort` | `density` | `density` \| `places` \| `area`, terbesar lebih dahulu |
+| `limit` | 50 | 1–250 |
 
 ```json
 {
@@ -426,13 +426,17 @@ Klaster hotspot dari run terakhir (tabel `hotspot_clusters`).
       "geom": { "type": "MultiPolygon", "coordinates": [[[[110.36,-7.79], "…"]]] }
     }
   ],
-  "meta": { "run_id": "9c2f…", "total": 14, "thresholds": { "eps_m": 300, "minpoints": 8 } }
+  "meta": { "request_id": "req_01HZX…", "run_id": "9c2f…", "computed_at": "2026-11-30T17:00:00Z", "total": 14, "thresholds": { "eps_m": 300, "minpoints": 8 } }
 }
 ```
 
 > `label` diisi hasil *reverse geocode* klaster (kelurahan/kecamatan) saat ingest, fallback `"Klaster #3"`.
 
+`total` dihitung setelah filter dan sebelum `limit`. Jika nilai pengurutan sama, ID klaster terkecil muncul lebih dahulu. Bbox yang valid tanpa klaster menghasilkan `200` dengan `data: []`.
+
 ### 3.10 `GET /hotspots/{clusterId}`
+
+Detail dari run sukses terakhir lewat `hotspot_detail()`. ID klaster adalah bilangan bulat nonnegatif, termasuk `0`. ID yang salah format atau tidak ada menghasilkan `404 NOT_FOUND`.
 
 ```json
 {
@@ -452,9 +456,11 @@ Klaster hotspot dari run terakhir (tabel `hotspot_clusters`).
       { "id": "…", "name": "Gudeg Yu Djum", "rating": { "avg": 4.7, "count": 31 } }
     ]
   },
-  "meta": { "run_id": "9c2f…" }
+  "meta": { "request_id": "req_01HZX…", "run_id": "9c2f…", "computed_at": "2026-11-30T17:00:00Z" }
 }
 ```
+
+`poi_count` dan `dominant_category` berasal dari snapshot klaster DBSCAN. `category_breakdown` dan maksimal lima `top_places` memakai POI aktif yang berada di dalam atau pada tepi poligon klaster, sehingga jumlahnya dapat berbeda dari `poi_count`. Daftar tempat diurutkan menurut rating, jumlah ulasan, nama, lalu ID.
 
 ---
 
@@ -475,6 +481,8 @@ Klaster hotspot dari run terakhir (tabel `hotspot_clusters`).
 ```
 
 Sumber: `rpc('stats_summary')` — lihat [DATABASE.md §5.6](./DATABASE.md#56-stats_summary).
+
+`total_places`, `hotspot_cells`, dan `quiet_cells` berasal dari run sukses terakhir. `clusters` menghitung klaster hotspot dengan ≥ 20 POI. `area_km2` mengukur luas gabungan poligon klaster tersebut, dengan area tumpang tindih dihitung sekali. Ketiga endpoint pada §3.9–3.11 mengembalikan `503 DATA_UNAVAILABLE` jika belum ada run sukses.
 
 ---
 

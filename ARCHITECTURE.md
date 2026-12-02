@@ -268,13 +268,15 @@ sequenceDiagram
 
     U->>M: toggle "Kepadatan"
     M->>A: GET /grid?bbox=...
-    A->>DB: grid_geojson(bbox, class, limit, offset)
+    A->>DB: grid_geojson(...) / hotspots_list(...)
     DB-->>A: GeoJSON features
     A-->>M: FeatureCollection + thresholds
     M->>M: warna per class (YlOrRd) + tooltip
 ```
 
 **Cache HTTP:** `s-maxage=3600, stale-while-revalidate=86400` karena data hanya berubah saat run baru.
+
+Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan strip statistik memakai `stats_summary`. Rincian tempat dalam panel mengikuti data POI aktif, dengan cache 10 menit seperti statistik.
 
 ---
 

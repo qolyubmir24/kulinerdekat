@@ -789,6 +789,19 @@ export type Database = {
         };
         Returns: Json;
       };
+      hotspot_detail: { Args: { p_cluster_id: number }; Returns: Json };
+      hotspots_list: {
+        Args: {
+          p_limit?: number;
+          p_max_lat?: number;
+          p_max_lng?: number;
+          p_min_lat?: number;
+          p_min_lng?: number;
+          p_min_places?: number;
+          p_sort?: string;
+        };
+        Returns: Json;
+      };
       is_open_now: {
         Args: { p_at?: string; p_hours: Json; p_tz?: string };
         Returns: boolean;

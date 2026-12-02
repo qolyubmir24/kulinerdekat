@@ -666,31 +666,13 @@ Ambang berasal dari `analysis_runs.params.thresholds`. Untuk run lama yang belum
 
 ### 5.6 `stats_summary()`
 
-```sql
-create or replace function public.stats_summary()
-returns table (
-  total_places  integer,
-  hotspot_cells integer,
-  quiet_cells   integer,
-  clusters      integer,
-  area_km2      numeric,
-  computed_at   timestamptz
-)
-language sql stable
-as $$
-  with run as (select public.latest_run_id() as id)
-  select (select count(*) from public.places where is_active)::int,
-         (select count(*) from public.grid_cells g, run
-           where g.run_id = run.id and g.class = 'hotspot')::int,
-         (select count(*) from public.grid_cells g, run
-           where g.run_id = run.id and g.class = 'quiet')::int,
-         (select count(*) from public.hotspot_clusters h, run
-           where h.run_id = run.id)::int,
-         (select round(sum(area_km2), 2) from public.hotspot_clusters h, run
-           where h.run_id = run.id),
-         (select finished_at from public.analysis_runs a, run where a.id = run.id);
-$$;
-```
+RPC `GET /stats/summary` membaca total POI dan jumlah sel hotspot/sepi dari `analysis_runs`. Untuk run lama dengan total kosong, hitung kembali dari `grid_cells` pada run yang sama. `clusters` menghitung klaster dengan minimal 20 POI. `area_km2` adalah luas gabungan poligon hotspot pada EPSG:32749, dibulatkan dua desimal. RPC mengembalikan nol baris jika belum ada run sukses.
+
+### 5.6a `hotspots_list(...)` dan `hotspot_detail(...)`
+
+Kedua RPC membaca `hotspot_clusters` pada run sukses terakhir dan memakai izin pemanggil. `hotspots_list` mendukung irisan bbox, jumlah minimum POI, pengurutan, dan limit. Gunakan empat koordinat bersama-sama atau hilangkan semuanya. `hotspot_detail` menghitung ringkasan kategori dan lima tempat teratas dari `places` yang aktif dan beririsan dengan poligon klaster. Angka tersebut bisa berbeda dari daftar anggota DBSCAN yang diringkas saat run dibuat.
+
+Ketiga fungsi diimplementasikan dalam [migrasi M3-04](./supabase/migrations/20261202000009_m3_hotspots.sql).
 
 ### 5.6b `categories_with_counts()`
 
