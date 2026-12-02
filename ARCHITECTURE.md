@@ -103,7 +103,7 @@ kulinerdekat/
 │  ├─ masuk/page.tsx                 # login (F6)
 │  ├─ daftar/page.tsx                # registrasi (F6)
 │  ├─ tentang/page.tsx               # metode & sumber data (statis)
-│  ├─ auth/callback/route.ts         # exchange code -> session
+│  ├─ auth/callback/route.ts         # PKCE atau token hash email → sesi
 │  └─ api/v1/
 │     ├─ places/route.ts
 │     ├─ places/nearby/route.ts

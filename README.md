@@ -115,6 +115,12 @@ Arsitektur lengkap: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ---
 
+## Konfigurasi email akun
+
+- Setel `NEXT_PUBLIC_SITE_URL` ke origin aplikasi. Gunakan origin yang sama di browser saat menguji PKCE secara lokal, misalnya `http://127.0.0.1:3000`.
+- Pada Supabase hosted, aktifkan konfirmasi email, setel **Site URL** ke URL aplikasi, dan daftarkan callback pada **Redirect URLs**. Contoh untuk lokal `http://127.0.0.1:3000/auth/callback?next=**`. Untuk produksi, gunakan pola yang sama dengan origin HTTPS produksi. Gunakan SMTP produksi jika email akan dikirim ke pengguna di luar tim Supabase.
+- Template bawaan mengembalikan `code` PKCE dan membutuhkan browser yang memulai permintaan. Agar email bisa dibuka dari browser lain, gunakan tautan `{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=email` di template **Confirm signup**, dan ganti `type=email` menjadi `type=magiclink` di template **Magic Link**. Aplikasi selalu mengirim URL callback dengan parameter `next`.
+
 ## Data & Atribusi
 
 Data POI berasal dari [Overture Maps Foundation](https://docs.overturemaps.org/attribution/#places), dengan lisensi sesuai penyedia data, dan [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), dengan lisensi ODbL. Kredit [© CARTO](https://carto.com/attribution/) tampil bersama kredit OpenStreetMap saat memakai peta dasar CARTO. Halaman `/tentang` menjelaskan metode analisis, cakupan, dan atribusi.
