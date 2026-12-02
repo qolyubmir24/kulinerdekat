@@ -1,26 +1,38 @@
-// Client Supabase untuk RSC & route handler (sesi pengguna, TECH_STACK §3.4).
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
+// Client Supabase per request untuk RSC, Server Action, dan Route Handler.
+import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { getEnv } from "@/lib/config";
+
+import { getSupabasePublicEnv } from "@/lib/config";
+import { authCookieOptions } from "@/lib/supabase/auth-cookies";
+import type { Database } from "@/types/database";
 
 export async function getSupabaseServerClient() {
-  // env dibaca lazy agar dev server tetap jalan sebelum .env.local diisi
-  const env = getEnv();
+  const env = getSupabasePublicEnv();
   const cookieStore = await cookies();
-  return createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll();
-      },
-      setAll(cookiesToSet) {
-        try {
-          cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options as CookieOptions)
-          );
-        } catch {
-          // dilempar dari RSC = halaman statis; aman diabaikan
-        }
+  return createServerClient<Database>(
+    env.NEXT_PUBLIC_SUPABASE_URL,
+    env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    {
+      cookieOptions: authCookieOptions,
+      cookies: {
+        getAll: () => cookieStore.getAll(),
+        setAll(cookiesToSet) {
+          try {
+            for (const { name, value, options } of cookiesToSet) {
+              cookieStore.set(name, value, options);
+            }
+          } catch (error) {
+            // Server Components memakai cookie yang sudah diperbarui middleware.
+            if (
+              !(error instanceof Error) ||
+              !error.message.startsWith(
+                "Cookies can only be modified in a Server Action or Route Handler.",
+              )
+            )
+              throw error;
+          }
+        },
       },
     },
-  });
+  );
 }

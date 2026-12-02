@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M4-01** — Supabase Auth (browser + server client) & refresh sesi — *Ref: TECH_STACK §3.4* (shaffanjani)
+1. [~] **M4-01** — Supabase Auth (browser + server client) & refresh sesi — *Ref: TECH_STACK §3.4* (qolyubmir24)
 2. [ ] **M4-02** — Halaman `/masuk`, `/daftar`, `auth/callback` — *Ref: PRD F6* (shaffanjani)
 3. [ ] **M4-03** — `UserMenu` + logout — *Ref: PRD F6* (shaffanjani)
 
@@ -147,7 +147,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
-| M4-01 | Supabase Auth (browser + server client) & refresh sesi | TECH_STACK §3.4 | shaffanjani | [ ] | — |
+| M4-01 | Supabase Auth (browser + server client) & refresh sesi | TECH_STACK §3.4 | qolyubmir24 | [~] | — |
 | M4-02 | Halaman `/masuk`, `/daftar`, `auth/callback` | PRD F6 | shaffanjani | [ ] | — |
 | M4-03 | `UserMenu` + logout | PRD F6 | shaffanjani | [ ] | — |
 | M4-04 | `GET|PATCH /profile` + halaman `/profil` | API §3.15–3.16 | shaffanjani | [ ] | — |

@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
   }
 
   const query = parsed.data;
-  const categories = query.categories.length > 0 ? query.categories : null;
+  const categories = query.categories.length > 0 ? query.categories : undefined;
   const supabase = await getSupabaseServerClient();
 
   const [placesResult, countResult] = await Promise.all([

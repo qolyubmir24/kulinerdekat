@@ -78,6 +78,8 @@
 - `ST_ClusterDBSCAN` sudah built-in → tidak perlu implementasi DBSCAN sendiri.
 - Psycopg memberi `pnpm analyze` koneksi Postgres langsung via `DATABASE_URL` untuk batch di luar batas waktu HTTP.
 - Supabase memberikan Auth, RLS, dan dashboard SQL gratis dalam satu layanan.
+- `@supabase/ssr` membagikan sesi browser dan server melalui cookie. Browser client perlu membaca cookie untuk refresh dan alur PKCE, sehingga cookie ini dapat diakses kode browser. Konfigurasi memakai `SameSite=Lax`, path `/`, dan `Secure` di produksi.
+- Middleware Next.js 15 memanggil `getClaims()` saat cookie sesi tersedia. Cookie hasil refresh diteruskan ke request Server Component dan respons browser dengan `Cache-Control: private, no-store`. Aset, `/auth/callback`, dan route `/api` ditangani di luar middleware. Route Auth dan API yang memerlukan sesi memakai server client per request serta respons privat saat menulis cookie. Otorisasi tetap dilakukan dengan identitas terverifikasi dan RLS.
 
 **Ditolak:** Firebase/Firestore (query geo terbatas, tidak ada SQL spasial), MySQL (tanpa PostGIS), SQLite+SpatiaLite (sulit deploy multi-user).
 

@@ -308,7 +308,7 @@ Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan stri
 
 | Area | Kontrol |
 |---|---|
-| Autentikasi | Supabase Auth (email+password / magic link), cookie HttpOnly via `@supabase/ssr` |
+| Autentikasi | Supabase Auth (email+password / magic link), cookie `@supabase/ssr` dengan `SameSite=Lax` dan `Secure` di produksi |
 | Otorisasi data | RLS di setiap tabel; policy `auth.uid() = user_id` |
 | Data master | Hanya `service_role` (server) — tidak pernah dikirim ke browser |
 | Input | Zod di setiap route handler dan form |
