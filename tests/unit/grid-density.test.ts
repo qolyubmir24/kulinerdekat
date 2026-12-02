@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { gridDensityLevel, gridViewportBbox } from "@/lib/geo/grid-density";
+import {
+  gridDensityLevel,
+  gridDensityRanges,
+  gridViewportBbox,
+} from "@/lib/geo/grid-density";
 
 describe("gridDensityLevel", () => {
   it("memakai lima rentang dan memasukkan nilai P90 ke warna hotspot", () => {
@@ -31,5 +35,22 @@ describe("gridViewportBbox", () => {
     expect(
       gridViewportBbox({ minLng: 111, minLat: -8, maxLng: 112, maxLat: -7 }),
     ).toBeNull();
+  });
+});
+
+describe("gridDensityRanges", () => {
+  it.each([
+    { p10: 0, p25: 1, p75: 7, p90: 12 },
+    { p10: 0, p25: 0, p75: 3, p90: 11 },
+    { p10: 1.5, p25: 3.25, p75: 5, p90: 5 },
+    { p10: 0, p25: 0, p75: 0, p90: 0 },
+  ])("memberi rentang yang sama dengan warna grid untuk %j", (thresholds) => {
+    const ranges = gridDensityRanges(thresholds);
+    for (let count = 0; count <= 20; count += 1) {
+      const matching = ranges.flatMap(({ min, max }, index) =>
+        count >= min && (max === null || count <= max) ? [index + 1] : [],
+      );
+      expect(matching).toEqual([gridDensityLevel(count, thresholds)]);
+    }
   });
 });

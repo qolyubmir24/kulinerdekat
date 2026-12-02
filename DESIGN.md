@@ -311,6 +311,8 @@ Sumber: Overture + OSM · dihitung 30 Nov 2026
 ```
 
 - Selalu tampil saat layer kepadatan aktif.
+- Rentang ditulis sebagai jumlah POI bulat. Kelas yang tidak punya rentang tersendiri karena persentil berimpit ditandai dengan `—` dan label aksesibel.
+- Legenda dapat diringkas agar pengguna ponsel bisa melihat lebih banyak area peta.
 - Klik legenda → highlight kelas terkait di peta (opsional).
 
 ### 4.7 ClusterPanel
@@ -360,6 +362,8 @@ Kartu yang muncul saat klaster diklik: nama kawasan (dari reverse geocode), `poi
 | Performa | `preferCanvas: true` untuk layer grid; marker di-*cluster* bila > 300 |
 
 Aktifkan grid dari tombol **Kepadatan** pada peta terdekat. Grid digambar di pane Canvas di bawah marker. Tooltip muncul saat hover atau tap dan menampilkan jumlah POI, kategori dominan, dan status sel. Tap pada sel aktif membuka tooltip. Untuk memilih pusat pencarian pada area grid, matikan layer **Kepadatan** terlebih dahulu.
+
+Tombol **Hotspot** menampilkan batas putus-putus dan nama kawasan. Batas berada di atas grid, dan marker tempat makan tetap di urutan teratas. Label kawasan tampil mulai zoom 13. Area dalam batas klaster tetap dapat dipakai untuk membuka tooltip sel grid.
 
 Jika persentil sama, batas bawah (`≤ P10`, lalu `≤ P25`) berlaku lebih dulu. Sel setelah dua batas itu diberi warna hotspot saat `≥ P90`, warna normal saat `≤ P75`, dan warna padat untuk sisanya. Status pada tooltip tetap memakai `properties.class` dari API.
 

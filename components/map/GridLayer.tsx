@@ -1,10 +1,12 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { DomEvent, type Map } from "leaflet";
+import type { Map } from "leaflet";
 import { useMemo, useState } from "react";
 import { GeoJSON, Pane, useMap, useMapEvents } from "react-leaflet";
 
+import { HotspotLegend } from "@/components/map/HotspotLegend";
+import { MapLayerFeedback } from "@/components/map/MapLayerFeedback";
 import { fetchGrid, type GridCell, type GridPage } from "@/lib/api/grid";
 import { CATEGORY_LABELS, isCategorySlug } from "@/lib/categories";
 import { formatNumber } from "@/lib/geo/format";
@@ -92,34 +94,6 @@ function GridPolygons({
   );
 }
 
-function GridFeedback({
-  message,
-  onRetry,
-}: {
-  message: string;
-  onRetry?: () => void;
-}) {
-  return (
-    <div
-      ref={(node) => {
-        if (node) DomEvent.disableClickPropagation(node);
-      }}
-      className="absolute left-14 top-3 z-[800] max-w-[calc(100%-11rem)] rounded-md border border-border bg-bg px-3 py-2 text-xs text-text shadow-sm"
-    >
-      <p role="status">{message}</p>
-      {onRetry && (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="mt-1 min-h-11 rounded-md px-2 font-semibold text-primary-700 underline focus-visible:outline-2 focus-visible:outline-primary-500"
-        >
-          Coba lagi
-        </button>
-      )}
-    </div>
-  );
-}
-
 export function GridLayer() {
   const map = useMap();
   const [viewport, setViewport] = useState(() => ({
@@ -144,24 +118,28 @@ export function GridLayer() {
   });
 
   if (bbox === null)
-    return <GridFeedback message="Area ini di luar wilayah analisis." />;
+    return <MapLayerFeedback message="Area ini di luar wilayah analisis." />;
   if (query.fetchStatus === "paused" && !query.data)
-    return <GridFeedback message="Kamu sedang offline." />;
-  if (query.isPending) return <GridFeedback message="Memuat grid kepadatan…" />;
+    return <MapLayerFeedback message="Kamu sedang offline." />;
+  if (query.isPending)
+    return <MapLayerFeedback message="Memuat grid kepadatan…" />;
   if (query.isError && !query.data) {
     return (
-      <GridFeedback
+      <MapLayerFeedback
         message={query.error.message}
         onRetry={() => void query.refetch()}
       />
     );
   }
   if (!query.data?.data.features.length)
-    return <GridFeedback message="Tidak ada sel grid di area ini." />;
+    return <MapLayerFeedback message="Tidak ada sel grid di area ini." />;
 
   return (
-    <Pane name={gridPane} style={{ zIndex: 350 }}>
-      <GridPolygons grid={query.data} bbox={bbox} zoom={zoom} />
-    </Pane>
+    <>
+      <Pane name={gridPane} style={{ zIndex: 350 }}>
+        <GridPolygons grid={query.data} bbox={bbox} zoom={zoom} />
+      </Pane>
+      <HotspotLegend meta={query.data.meta} />
+    </>
   );
 }

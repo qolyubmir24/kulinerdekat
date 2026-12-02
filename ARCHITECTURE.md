@@ -280,6 +280,8 @@ sequenceDiagram
 
 `GridLayer` membaca bbox viewport setelah peta berhenti bergerak. TanStack Query menyimpan hasil per bbox. Jika respons lebih dari satu halaman, klien menggabungkan halaman hanya selama `run_id` sama. Grid menggunakan ambang seluruh run untuk mewarnai sel di Canvas.
 
+`HotspotLayer` membaca klaster dari `/hotspots` dan menggambar cincin poligon pada pane di atas grid. Label klaster ditambatkan ke centroid. `HotspotLegend` memakai ukuran sel, persentil, dan `computed_at` dari respons grid yang sedang ditampilkan.
+
 Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan strip statistik memakai `stats_summary`. Rincian tempat dalam panel mengikuti data POI aktif, dengan cache 10 menit seperti statistik.
 
 ---

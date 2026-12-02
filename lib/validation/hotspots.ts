@@ -43,7 +43,9 @@ export const hotspotsListSchema = z.object({
       centroid: z.object({ lat: z.number(), lng: z.number() }),
       geom: z.object({
         type: z.literal("MultiPolygon"),
-        coordinates: z.array(z.unknown()),
+        coordinates: z.array(
+          z.array(z.array(z.tuple([z.number(), z.number()]))),
+        ),
       }),
     }),
   ),
