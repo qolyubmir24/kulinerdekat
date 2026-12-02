@@ -1,27 +1,17 @@
-import {
-  createServerClient,
-  isChunkLike,
-  type SetAllCookies,
-} from "@supabase/ssr";
+import { createServerClient, type SetAllCookies } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { getSupabasePublicEnv } from "@/lib/config";
-import { authCookieOptions } from "@/lib/supabase/auth-cookies";
+import {
+  authCookieOptions,
+  hasSupabaseSession,
+} from "@/lib/supabase/auth-cookies";
 import type { Database } from "@/types/database";
 
 export async function middleware(request: NextRequest) {
-  const incoming = request.cookies.getAll();
-  if (!incoming.some(({ name }) => name.startsWith("sb-")))
-    return NextResponse.next();
+  if (!hasSupabaseSession(request.cookies.getAll())) return NextResponse.next();
 
   const env = getSupabasePublicEnv();
-  const projectRef = new URL(env.NEXT_PUBLIC_SUPABASE_URL).hostname.split(
-    ".",
-  )[0];
-  const sessionKey = `sb-${projectRef}-auth-token`;
-  if (!incoming.some(({ name }) => isChunkLike(name, sessionKey)))
-    return NextResponse.next();
-
   const pendingCookies: Parameters<SetAllCookies>[0] = [];
   const responseHeaders = new Headers({ "Cache-Control": "private, no-store" });
   const supabase = createServerClient<Database>(

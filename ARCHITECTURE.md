@@ -319,6 +319,8 @@ Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan stri
 | Dependency | `pnpm audit` di CI, dependabot mingguan |
 | SQL | Semua parameter lewat RPC argumen / prepared statement |
 
+Header membaca cookie per request. Identitas diverifikasi lewat `getClaims()` sebelum nama profil dibaca. Server Action `signOut` menggunakan scope `local`. Saat cookie sesi sudah bersih, aplikasi mengarahkan browser ke peta.
+
 ### CSP yang direncanakan
 
 ```

@@ -1,10 +1,11 @@
 import Link from "next/link";
 
+import { UserMenu } from "@/components/auth/UserMenu";
+
 const pages = [
   { href: "/", label: "Terdekat" },
   { href: "/hotspot", label: "Hotspot" },
   { href: "/tentang", label: "Tentang" },
-  { href: "/masuk", label: "Masuk" },
 ] as const;
 
 export function SiteHeader({
@@ -33,6 +34,7 @@ export function SiteHeader({
             {label}
           </Link>
         ))}
+        <UserMenu current={current} />
       </nav>
     </header>
   );

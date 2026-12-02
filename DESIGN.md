@@ -346,6 +346,10 @@ StatsStrip menampilkan jumlah tempat makan, sel hotspot, sel sepi, jumlah klaste
 | Izin lokasi ditolak | kartu bantuan 3 langkah + "Pilih titik di peta" |
 | Data analisis belum ada | "Analisis hotspot belum dijalankan" + tautan ke `/tentang` |
 
+### 4.11 UserMenu
+
+Header menampilkan tombol **Masuk** bagi tamu. Pengguna dengan sesi aktif melihat ikon akun, dengan nama tampilan di layar lebar. Buka ikon untuk membaca nama dan memilih **Keluar**. Tombol keluar dinonaktifkan saat diproses, dan kegagalan ditampilkan di dalam panel. Keluar menutup sesi pada browser saat ini dan membuka kembali peta dalam mode tamu.
+
 ---
 
 ## 5. Peta
