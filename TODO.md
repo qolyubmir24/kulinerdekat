@@ -106,10 +106,10 @@ revisi acceptance criteria PRD (§10) sebelum M1 dinyatakan selesai.
 | M2-03 | `PlaceMarkers` + sinkronisasi klik marker ↔ kartu | PRD F2 | qolyubi | [x] | [50b9279](https://github.com/qolyubmir24/kulinerdekat/commit/50b9279) |
 | M2-04 | `PlaceList` + `PlaceCard` + skeleton & empty state | PRD F2, DESIGN §4.1 | qolyubi | [x] | [50b9279](https://github.com/qolyubmir24/kulinerdekat/commit/50b9279) |
 | M2-05 | `GET /places/nearby` + skema Zod + envelope | API §3.1 | qolyubi | [x] | [50b9279](https://github.com/qolyubmir24/kulinerdekat/commit/50b9279) |
-| M2-06 | `GET /places` (search+bbox) & `GET /places/{id}` | API §3.2–3.3 | qolyubi | [x] | — |
+| M2-06 | `GET /places` (search+bbox) & `GET /places/{id}` | API §3.2–3.3 | qolyubi | [x] | [d14eb36](https://github.com/qolyubmir24/kulinerdekat/commit/d14eb36) |
 | M2-07 | `RadiusSlider` + state di URL | PRD F2, DESIGN §4.3 | qolyubi | [x] | [489085d](https://github.com/qolyubmir24/kulinerdekat/commit/489085d) |
 | M2-08 | `CategoryChips` + toggle `open_only` + state di URL | PRD F3 | qolyubi | [x] | [489085d](https://github.com/qolyubmir24/kulinerdekat/commit/489085d) |
-| M2-09 | Halaman `/place/[id]` (jadwal, rating, mini-map, tombol rute) | PRD F5 | qolyubi | [x] | — |
+| M2-09 | Halaman `/place/[id]` (jadwal, rating, mini-map, tombol rute) | PRD F5 | qolyubi | [x] | [d14eb36](https://github.com/qolyubmir24/kulinerdekat/commit/d14eb36) |
 | M2-10 | `GET /categories` + cache 1 jam | API §3.7 | qolyubi | [x] | [489085d](https://github.com/qolyubmir24/kulinerdekat/commit/489085d) |
 | M2-11 | Formatter jarak/angka Indonesia + unit test | AGENTS §11 | qolyubi | [x] | [50b9279](https://github.com/qolyubmir24/kulinerdekat/commit/50b9279) |
 
@@ -200,4 +200,4 @@ Format:
 | 2026-12-02 | M1-04..06: OSM Overpass 1.877 elemen → 1.560 POI baru (317 duplikat dilewati RPC `upsert_osm_places`, 30 m + pg_trgm > 0,6); normalisasi jam 307 baris; verifikasi: 0 POI di luar bbox, duplikat sisa 0%. | [c032d3e](https://github.com/qolyubmir24/kulinerdekat/commit/c032d3e) |
 | 2026-12-02 | M2-01..05 + M2-11: peta Leaflet dinamis (CARTO), geolokasi + fallback, pin per kategori, daftar kartu dengan skeleton/empty/error, sinkronisasi marker ↔ kartu, `GET /places/nearby` + `nearby_places_count`, formatter teruji, smoke E2E desktop & 360 px. | [50b9279](https://github.com/qolyubmir24/kulinerdekat/commit/50b9279) |
 | 2026-12-02 | M2-07/08/10: filter radius (debounce 300 ms) + kategori + `open_only` dengan state URL shareable, `GET /categories` (cache 1 jam), warna kategori DB diselaraskan dengan token DESIGN, 4 E2E lulus. | [489085d](https://github.com/qolyubmir24/kulinerdekat/commit/489085d) |
-| 2026-12-02 | M2-06/09: RPC `search_places` (q + bbox, total window, sort relevance/rating/name) + `GET /places`, `GET /places/{id}` (jarak Haversine, `is_open_now`), halaman `/place/[id]` (jadwal mingguan, kontak, mini-map dinamis, tombol Rute, gerbang favorit), 404 global, unit + 3 E2E baru. | — |
+| 2026-12-02 | M2-06/09: RPC `search_places` (q + bbox, total window, sort relevance/rating/name) + `GET /places`, `GET /places/{id}` (jarak Haversine, `is_open_now`), halaman `/place/[id]` (jadwal mingguan, kontak, mini-map dinamis, tombol Rute, gerbang favorit), 404 global, unit + 3 E2E baru. | [d14eb36](https://github.com/qolyubmir24/kulinerdekat/commit/d14eb36) |
