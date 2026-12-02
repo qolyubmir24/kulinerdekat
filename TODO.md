@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M4 — Akun (implementasi M3 selesai; M1 menunggu keputusan target data)
-> **Progress:** 48 / 66 task selesai
+> **Progress:** 49 / 66 task selesai
 > **Diperbarui:** 2 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -40,9 +40,9 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [~] **M4-02** — Halaman `/masuk`, `/daftar`, `auth/callback` — *Ref: PRD F6* (qolyubmir24)
-2. [ ] **M4-03** — `UserMenu` + logout — *Ref: PRD F6* (shaffanjani)
-3. [ ] **M4-04** — `GET|PATCH /profile` + halaman `/profil` — *Ref: API §3.15–3.16* (shaffanjani)
+1. [ ] **M4-03** — `UserMenu` + logout — *Ref: PRD F6* (shaffanjani)
+2. [ ] **M4-04** — `GET|PATCH /profile` + halaman `/profil` — *Ref: API §3.15–3.16* (shaffanjani)
+3. [ ] **M4-05** — API favorit + tombol hati (optimistic UI) — *Ref: PRD F7* (shaffanjani)
 
 M4-08 memakai API ulasan dari M4-07.
 
@@ -148,7 +148,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
 | M4-01 | Supabase Auth (browser + server client) & refresh sesi | TECH_STACK §3.4 | qolyubmir24 | [x] | [#13](https://github.com/qolyubmir24/kulinerdekat/pull/13) |
-| M4-02 | Halaman `/masuk`, `/daftar`, `auth/callback` | PRD F6 | qolyubmir24 | [~] | — |
+| M4-02 | Halaman `/masuk`, `/daftar`, `auth/callback` | PRD F6 | qolyubmir24 | [x] | [#14](https://github.com/qolyubmir24/kulinerdekat/pull/14) |
 | M4-03 | `UserMenu` + logout | PRD F6 | shaffanjani | [ ] | — |
 | M4-04 | `GET|PATCH /profile` + halaman `/profil` | API §3.15–3.16 | shaffanjani | [ ] | — |
 | M4-05 | API favorit + tombol hati (optimistic UI) | PRD F7 | shaffanjani | [ ] | — |
@@ -215,3 +215,4 @@ Format:
 | 2026-12-02 | M3-10: workflow analisis Senin pukul 03.17 WIB dan pemicu manual dari `main` lulus actionlint dan uji respons tiruan. Konfigurasi dan uji produksi mengikuti M5-06. | [#11](https://github.com/qolyubmir24/kulinerdekat/pull/11) |
 | 2026-12-02 | M3-11: halaman `/tentang` menjelaskan wilayah studi, metode grid dan DBSCAN, keterbatasan, dan atribusi. Lulus uji 360 px, 1280 px, dan preview Chrome. | [#12](https://github.com/qolyubmir24/kulinerdekat/pull/12) |
 | 2026-12-02 | M4-01: client Supabase bertipe Database dan middleware refresh sesi. Uji dengan respons Auth tiruan memverifikasi rotasi cookie, penghapusan sesi tidak valid, dan cache privat. | [#13](https://github.com/qolyubmir24/kulinerdekat/pull/13) |
+| 2026-12-02 | M4-02: form masuk, daftar, dan tautan email memakai callback PKCE atau token hash. Alur Auth diuji dengan respons tiruan. Konfigurasi pengiriman email hosted tercatat di README. | [#14](https://github.com/qolyubmir24/kulinerdekat/pull/14) |
