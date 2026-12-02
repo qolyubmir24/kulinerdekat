@@ -15,7 +15,7 @@ Dibangun sebagai proyek mata kuliah GPS semester 5.
 | M0 — Fondasi (Next.js, Postgres/PostGIS, tooling) | ✅ selesai |
 | M1 — Data (Overture + OSM) | 🟨 data inti ✅ 9.640 POI; target PRD perlu ditinjau |
 | M2 — LBS (peta & tempat terdekat) | ✅ peta, lokasi, daftar, filter radius/kategori, pencarian, detail tempat (P95 menyusul M5) |
-| M3 — Geospatial (grid + DBSCAN) | ⬜ belum |
+| M3 — Geospatial (grid + DBSCAN) | ✅ implementasi selesai dalam rangkaian PR; aktivasi jadwal produksi mengikuti M5-06 |
 | M4 — Akun (auth, favorit, ulasan) | ⬜ belum |
 | M5 — Polish & rilis | ⬜ belum |
 
