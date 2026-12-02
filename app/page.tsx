@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { NearbyExplorer } from "@/components/places/NearbyExplorer";
 
 export default function HomePage() {
@@ -10,7 +12,15 @@ export default function HomePage() {
           Temukan yang dekat, pahami yang ramai.
         </span>
       </header>
-      <NearbyExplorer />
+      <Suspense
+        fallback={
+          <div className="flex flex-1 items-center justify-center text-sm text-muted">
+            Memuat…
+          </div>
+        }
+      >
+        <NearbyExplorer />
+      </Suspense>
     </div>
   );
 }

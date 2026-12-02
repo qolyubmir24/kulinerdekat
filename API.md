@@ -319,12 +319,16 @@ Satu ulasan per user per POI. Jika sudah ada → **update** (idempoten).
 ```json
 {
   "data": [
-    { "slug": "restoran", "label": "Restoran", "icon": "utensils", "color": "#F59E0B", "place_count": 8421 },
-    { "slug": "kafe", "label": "Kafe", "icon": "coffee", "color": "#B45309", "place_count": 3102 }
+    { "slug": "restoran", "label": "Restoran", "icon": "utensils", "color": "#F59E0B", "place_count": 6375 },
+    { "slug": "kafe", "label": "Kafe", "icon": "coffee", "color": "#14B8A6", "place_count": 2191 }
   ],
-  "meta": { "total": 7 }
+  "meta": { "request_id": "req_01HZX...", "total": 7, "took_ms": 4 }
 }
 ```
+
+- `color` identik dengan token `--color-cat-*` (DESIGN §2.1) dan pin peta.
+- `place_count` hanya menghitung `places.is_active = true`.
+- **Cache 1 jam:** `Cache-Control: public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400` + Next Data Cache (`revalidate: 3600`, tag `categories`). Setelah mengubah kategori, panggil revalidasi tag.
 
 ---
 

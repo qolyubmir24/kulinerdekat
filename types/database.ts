@@ -621,6 +621,17 @@ export type Database = {
             };
             Returns: string;
           };
+      categories_with_counts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          slug: string;
+          label: string;
+          icon: string;
+          color: string;
+          sort_order: number;
+          place_count: number;
+        }[];
+      };
       disablelongtransactions: {
         Args: Record<PropertyKey, never>;
         Returns: string;

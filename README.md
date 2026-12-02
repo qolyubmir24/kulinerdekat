@@ -14,7 +14,7 @@ Dibangun sebagai proyek mata kuliah GPS semester 5.
 |---|---|
 | M0 — Fondasi (Next.js, Postgres/PostGIS, tooling) | ✅ selesai |
 | M1 — Data (Overture + OSM) | 🟨 data inti ✅ 9.640 POI; target PRD perlu ditinjau |
-| M2 — LBS (peta & tempat terdekat) | 🟨 peta + lokasi + daftar nearby ✅ (sisa filter & detail) |
+| M2 — LBS (peta & tempat terdekat) | 🟨 peta, lokasi, daftar, filter radius/kategori ✅ (sisa detail tempat) |
 | M3 — Geospatial (grid + DBSCAN) | ⬜ belum |
 | M4 — Akun (auth, favorit, ulasan) | ⬜ belum |
 | M5 — Polish & rilis | ⬜ belum |
@@ -45,6 +45,7 @@ Detail & alasan pemilihan: [`TECH_STACK.md`](./TECH_STACK.md).
 ```bash
 # 1. Install dependency
 pnpm install
+pnpm exec playwright install chromium  # sekali, untuk pnpm test:e2e
 
 # 2. Konfigurasi environment
 cp .env.example .env.local
@@ -75,6 +76,7 @@ pnpm dev                             # http://localhost:3000
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm test` | Vitest (unit) |
 | `pnpm test:py` | pytest (unit skrip Python) |
+| `pnpm test:e2e` | Playwright (smoke peta, lokasi, filter) |
 | `pnpm data:overture` | Ingest Overture → `places` (idempoten) |
 | `pnpm data:osm` | Ingest OSM Overpass + dedupe 30 m |
 | `pnpm data:hours` | Normalisasi `opening_hours` → `hours` jsonb |

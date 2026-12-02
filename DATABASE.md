@@ -147,12 +147,14 @@ Seed awal:
 | slug | label | icon | color | sort |
 |---|---|---|---|---|
 | `restoran` | Restoran | `utensils` | `#F59E0B` | 1 |
-| `kafe` | Kafe | `coffee` | `#B45309` | 2 |
-| `cepat_saji` | Cepat Saji | `burger` | `#EA580C` | 3 |
-| `warung` | Warung | `rice-bowl` | `#CA8A04` | 4 |
-| `toko_kue` | Toko Kue | `cake` | `#DB2777` | 5 |
-| `food_court` | Food Court | `store` | `#0D9488` | 6 |
+| `kafe` | Kafe | `coffee` | `#14B8A6` | 2 |
+| `cepat_saji` | Cepat Saji | `burger` | `#EF4444` | 3 |
+| `warung` | Warung | `rice-bowl` | `#22C55E` | 4 |
+| `toko_kue` | Toko Kue | `cake` | `#EC4899` | 5 |
+| `food_court` | Food Court | `store` | `#8B5CF6` | 6 |
 | `lainnya` | Lainnya | `ellipsis` | `#64748B` | 99 |
+
+> Warna di atas identik dengan token `--color-cat-*` (DESIGN §2.1) dan dikembalikan `GET /categories`. Migrasi `20261202000004_m2_categories.sql` menyelaraskan data lama.
 
 ### 4.2 `places`
 
@@ -810,6 +812,27 @@ as $$
 $$;
 ```
 
+### 5.6b `categories_with_counts()`
+
+Daftar kategori + jumlah POI aktif, dipakai `GET /categories` (API §3.7).
+
+```sql
+create or replace function public.categories_with_counts()
+returns table (
+  slug text, label text, icon text, color text,
+  sort_order smallint, place_count bigint
+)
+language sql stable
+as $$
+  select c.slug, c.label, c.icon, c.color, c.sort_order, count(p.id)
+  from public.categories c
+  left join public.places p
+    on p.category_slug = c.slug and p.is_active
+  group by c.slug, c.label, c.icon, c.color, c.sort_order
+  order by c.sort_order;
+$$;
+```
+
 ### 5.7 Hak Eksekusi (Grants)
 
 Fungsi `SECURITY DEFINER` **wajib** dicabut dari `anon`/`authenticated`, karena fungsi tersebut menulis ke tabel dengan hak pemilik (melewati RLS).
@@ -823,6 +846,7 @@ grant execute on function public.nearby_places(double precision, double precisio
   to anon, authenticated;
 grant execute on function public.nearby_places_count(double precision, double precision, integer, text[], boolean)
   to anon, authenticated;
+grant execute on function public.categories_with_counts() to anon, authenticated;
 grant execute on function public.stats_summary() to anon, authenticated;
 grant execute on function public.latest_run_id() to anon, authenticated;
 grant execute on function public.is_open_now(jsonb, timestamptz, text) to anon, authenticated;

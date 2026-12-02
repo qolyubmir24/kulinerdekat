@@ -55,3 +55,48 @@ test.describe("mobile 360px", () => {
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
 });
+
+test("filter kategori, radius, dan buka-sekarang tersimpan di URL", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByText(/\d+ tempat dalam/)).toBeVisible({
+    timeout: 30_000,
+  });
+
+  const kafeChip = page.getByRole("button", { name: /^Kafe/ });
+  await kafeChip.click();
+  await expect(kafeChip).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/categories=kafe/);
+  await expect(page.getByRole("listitem").first()).toContainText("Kafe", {
+    timeout: 30_000,
+  });
+
+  const slider = page.locator("#radius");
+  await slider.focus();
+  for (let step = 0; step < 4; step += 1) {
+    await slider.press("ArrowRight");
+  }
+  await expect(page).toHaveURL(/radius=2000/, { timeout: 5_000 });
+
+  const openChip = page.getByRole("button", { name: /Buka sekarang/ });
+  await openChip.click();
+  await expect(page).toHaveURL(/open=1/);
+});
+
+test("memulihkan filter dari URL", async ({ page }) => {
+  await page.goto(
+    "/?lat=-7.79560&lng=110.36950&radius=2000&categories=kafe&open=1"
+  );
+
+  await expect(page.locator("#radius")).toHaveValue("2000", {
+    timeout: 15_000,
+  });
+  await expect(page.getByRole("button", { name: /^Kafe/ })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
+  await expect(
+    page.getByRole("button", { name: /Buka sekarang/ })
+  ).toHaveAttribute("aria-pressed", "true");
+});
