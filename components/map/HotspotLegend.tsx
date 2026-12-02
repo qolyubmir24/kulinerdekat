@@ -3,8 +3,7 @@
 import { DomEvent } from "leaflet";
 
 import type { GridPage } from "@/lib/api/grid";
-import { TIMEZONE } from "@/lib/config";
-import { formatNumber } from "@/lib/geo/format";
+import { formatAnalysisTime, formatNumber } from "@/lib/geo/format";
 import { gridDensityRanges } from "@/lib/geo/grid-density";
 
 const bands = [
@@ -14,15 +13,6 @@ const bands = [
   { label: "Padat", fill: "bg-density-4" },
   { label: "Hotspot", fill: "bg-density-5" },
 ] as const;
-
-const dateFormat = new Intl.DateTimeFormat("id-ID", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: TIMEZONE,
-});
 
 function formatRange(min: number, max: number | null) {
   const start = formatNumber(min, 0);
@@ -73,7 +63,7 @@ export function HotspotLegend({ meta }: { meta: GridPage["meta"] }) {
       <p className="px-3 pb-2 pt-2 text-muted">
         Overture + OSM
         <br />
-        Dihitung {dateFormat.format(new Date(meta.computed_at))} WIB
+        Dihitung {formatAnalysisTime(meta.computed_at)}
       </p>
     </details>
   );

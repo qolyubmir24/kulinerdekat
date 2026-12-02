@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Smoke test M2: peta + daftar terdekat + sinkronisasi marker ↔ kartu (PRD F1–F2).
-const YOGYAKARTA = { latitude: -7.7956, longitude: 110.3695 };
+const YOGYAKARTA = { latitude: -7.7942, longitude: 110.3695 };
 
 test.use({ geolocation: YOGYAKARTA, permissions: ["geolocation"] });
 
@@ -29,9 +29,9 @@ test("menampilkan peta, daftar terdekat, dan marker yang tersinkron", async ({
   await page.getByRole("listitem").first().getByRole("button").click();
   await expect(page.locator(".kd-marker--active")).toHaveCount(1);
 
-  // Tombol lokasi → halo pengguna muncul.
+  // Lokasi perangkat menjadi pusat pencarian. Halo digambar di Canvas Leaflet.
   await page.getByRole("button", { name: "Gunakan lokasi saya" }).click();
-  await expect(page.locator(".kd-user-dot")).toBeVisible();
+  await expect(page).toHaveURL(/lat=-7\.79420&lng=110\.36950/);
 
   expect(pageErrors).toEqual([]);
 });

@@ -124,7 +124,7 @@ kulinerdekat/
 ├─ components/
 │  ├─ map/{MapShell,PlaceMarkers,GridLayer,HotspotLayer,Legend,LocateButton}.tsx
 │  ├─ places/{PlaceCard,PlaceList,PlaceDetail,CategoryChips,RadiusSlider}.tsx
-│  ├─ hotspot/{HotspotList,ClusterPanel,StatsStrip}.tsx
+│  ├─ hotspot/{HotspotDashboard,ClusterPanel,ClusterNearby,StatsStrip}.tsx
 │  ├─ reviews/{ReviewList,ReviewForm,StarRating}.tsx
 │  ├─ auth/{AuthForm,UserMenu}.tsx
 │  └─ ui/{Button,Sheet,Skeleton,Toast,EmptyState}.tsx
@@ -281,6 +281,8 @@ sequenceDiagram
 `GridLayer` membaca bbox viewport setelah peta berhenti bergerak. TanStack Query menyimpan hasil per bbox. Jika respons lebih dari satu halaman, klien menggabungkan halaman hanya selama `run_id` sama. Grid menggunakan ambang seluruh run untuk mewarnai sel di Canvas.
 
 `HotspotLayer` membaca klaster dari `/hotspots` dan menggambar cincin poligon pada pane di atas grid. Label klaster ditambatkan ke centroid. `HotspotLegend` memakai ukuran sel, persentil, dan `computed_at` dari respons grid yang sedang ditampilkan.
+
+Pada `/hotspot`, `StatsStrip` membaca `/stats/summary`. Memilih klaster membuka `ClusterPanel` dan memuat `/hotspots/{clusterId}`. Detail hanya digabungkan jika `run_id` sama karena ID klaster dapat dipakai ulang pada run baru. `ClusterNearby` memakai `/places/nearby` dengan centroid klaster dan radius standar 1 km.
 
 Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan strip statistik memakai `stats_summary`. Rincian tempat dalam panel mengikuti data POI aktif, dengan cache 10 menit seperti statistik.
 

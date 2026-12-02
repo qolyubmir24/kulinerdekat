@@ -197,7 +197,7 @@ Transisi 220 ms `cubic-bezier(.32,.72,0,1)`. Peta tetap bisa digeser saat sheet 
 │ Header: logo · tab · profil                                  │
 ├──────────────────────────────────────────────────────────────┤
 │ StatsStrip: 18.432 POI · 241 sel hotspot · 604 sel sepi      │
-│             · 14 klaster · diperbarui 30 Nov 17:00           │
+│             · 14 klaster · 5,86 km² · dihitung 30 Nov       │
 ├──────────────────────────────────────────────────────────────┤
 │ Peta (100%) + legenda 5 kelas + toggle Marker/Grid/Hotspot   │
 │                                                              │
@@ -317,7 +317,9 @@ Sumber: Overture + OSM · dihitung 30 Nov 2026
 
 ### 4.7 ClusterPanel
 
-Kartu yang muncul saat klaster diklik: nama kawasan (dari reverse geocode), `poi_count`, `density_per_km2`, kategori dominan, tombol "Lihat 20 tempat di sini" (memicu nearby pada centroid klaster).
+Kartu tampil di kanan peta pada desktop dan di bawah peta pada ponsel. Pilih klaster dari nama atau garis batasnya di peta, atau lewat pemilih kawasan. Kartu menampilkan nama kawasan (dari reverse geocode), `poi_count`, `density_per_km2`, kategori dominan, dan hingga lima tempat unggulan. Tombol "Lihat 20 tempat di sini" mencari hingga 20 tempat dalam radius 1 km dari centroid klaster.
+
+StatsStrip menampilkan jumlah tempat makan, sel hotspot, sel sepi, jumlah klaster, luas gabungan klaster, dan waktu analisis dalam WIB.
 
 ### 4.8 StarRating
 

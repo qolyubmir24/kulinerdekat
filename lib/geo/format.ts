@@ -1,3 +1,5 @@
+import { TIMEZONE } from "@/lib/config";
+
 // Format angka Indonesia — AGENTS.md §5.6, §11.
 // < 1000 m → "212 m"; ≥ 1000 m → "1,2 km" (koma desimal).
 export function formatDistanceMeters(meters: number): string {
@@ -21,4 +23,17 @@ export function formatNumber(n: number, maxFractionDigits = 1): string {
 /** Label radius untuk slider: 1000 → "1 km", 800 → "800 m". */
 export function formatRadiusLabel(meters: number): string {
   return formatDistanceMeters(meters);
+}
+
+const analysisDateFormat = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: TIMEZONE,
+});
+
+export function formatAnalysisTime(timestamp: string): string {
+  return `${analysisDateFormat.format(new Date(timestamp))} WIB`;
 }

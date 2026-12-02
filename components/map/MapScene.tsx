@@ -8,6 +8,7 @@ import { useState } from "react";
 import { GridLayer } from "@/components/map/GridLayer";
 import { HotspotLayer } from "@/components/map/HotspotLayer";
 import type { NearbyPlace } from "@/lib/api/nearby";
+import type { Hotspot } from "@/lib/api/hotspots";
 
 import MapShell from "./MapShell";
 import { PlaceMarkers } from "./PlaceMarkers";
@@ -19,10 +20,14 @@ export interface MapSceneProps {
   zoom: number;
   focus?: LatLng | null;
   userLocation?: UserLocation | null;
-  places: NearbyPlace[];
-  selectedId: string | null;
-  onSelect: (id: string) => void;
+  places?: NearbyPlace[];
+  selectedId?: string | null;
+  onSelect?: (id: string) => void;
   onMapClick?: (point: LatLng) => void;
+  hotspot?: {
+    selectedId?: number;
+    onSelect: (cluster: Hotspot, runId: string) => void;
+  };
 }
 
 export default function MapScene({
@@ -34,9 +39,10 @@ export default function MapScene({
   selectedId,
   onSelect,
   onMapClick,
+  hotspot,
 }: MapSceneProps) {
-  const [showGrid, setShowGrid] = useState(false);
-  const [showHotspots, setShowHotspots] = useState(false);
+  const [showGrid, setShowGrid] = useState(Boolean(hotspot));
+  const [showHotspots, setShowHotspots] = useState(Boolean(hotspot));
 
   return (
     <div className="relative h-full w-full">
@@ -48,12 +54,20 @@ export default function MapScene({
         preferCanvas
       >
         {showGrid && <GridLayer />}
-        {showHotspots && <HotspotLayer gridVisible={showGrid} />}
-        <PlaceMarkers
-          places={places}
-          selectedId={selectedId}
-          onSelect={onSelect}
-        />
+        {showHotspots && (
+          <HotspotLayer
+            gridVisible={showGrid}
+            onSelect={hotspot?.onSelect}
+            selectedId={hotspot?.selectedId}
+          />
+        )}
+        {places && onSelect && (
+          <PlaceMarkers
+            places={places}
+            selectedId={selectedId ?? null}
+            onSelect={onSelect}
+          />
+        )}
         {userLocation && <UserLocationMarker location={userLocation} />}
       </MapShell>
       <div
