@@ -161,21 +161,27 @@ kulinerdekat/
 ```mermaid
 sequenceDiagram
     participant Dev as Operator/CI
-    participant P as ingest_overture.py
-    participant S3 as Overture S3
-    participant St as staging_overture
+    participant O as ingest_overture.py
+    participant S as ingest_osm.py
+    participant SRC as Overture S3 / Overpass
+    participant API as PostgREST (service_role)
     participant PG as places
     participant H as normalize_hours.ts
 
-    Dev->>P: pnpm data:overture
-    P->>S3: read_parquet (bbox + confidence)
-    S3-->>P: ~20k baris
-    P->>P: map kategori, bersihkan nama/alamat
-    P->>St: COPY CSV
-    P->>PG: upsert on (source, source_id)
+    Dev->>O: pnpm data:overture
+    O->>SRC: read_parquet (bbox + confidence)
+    SRC-->>O: ~8k baris kuliner
+    O->>O: map kategori (7 slug)
+    O->>API: upsert on (source, source_id)
+    API->>PG: insert/update
+    Dev->>S: pnpm data:osm
+    S->>SRC: query Overpass (bbox)
+    S->>API: rpc upsert_osm_places (dedupe 30 m)
+    API->>PG: insert/update
     Dev->>H: pnpm data:hours
-    H->>PG: update hours jsonb
-    H-->>Dev: ringkasan (x% punya jam buka)
+    H->>API: rpc update_places_hours
+    API->>PG: update hours jsonb
+    H-->>Dev: ringkasan (x% berhasil diparse)
 ```
 
 **Idempotensi:** `upsert` berbasis `(source, source_id)`; POI yang hilang dari sumber ditandai `is_active = false`, bukan dihapus (agar favorit/ulasan tidak hilang).

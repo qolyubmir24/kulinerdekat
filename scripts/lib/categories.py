@@ -23,6 +23,8 @@ CATEGORY_RULES: tuple[tuple[tuple[str, ...], str], ...] = (
             "frozen_yogurt",
             "chocolat",
             "candy",
+            "pastry",
+            "confectionery",
         ),
         "toko_kue",
     ),

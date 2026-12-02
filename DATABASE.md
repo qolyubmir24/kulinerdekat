@@ -1003,24 +1003,56 @@ Implementasi: `scripts/lib/categories.py::map_category`, diuji di
 
 ### 7.3 Normalisasi jam buka
 
-1. Simpan teks asli di `hours_raw`.
-2. Parse dengan library `opening_hours` (JS) di `scripts/refresh_hours.ts`.
-3. Hasil → `hours = {"rules":[...], "raw": "..."}`.
-4. Jika parsing gagal → `hours = null` (UI menampilkan "Jam buka tidak tersedia").
+Sumber jam buka saat ini hanya tag `opening_hours` OSM (Overture tidak menyediakannya).
+
+1. Simpan teks asli di `hours_raw` (diisi oleh ingest OSM).
+2. Normalisasi dengan library `opening_hours` (npm 3.x) di
+   `scripts/normalize_hours.ts` (`pnpm data:hours`); zona waktu proses dipaksa
+   `Asia/Jakarta` agar hasil sama di mesin/CI mana pun.
+3. Hasil → `hours = {"rules":[{"days":[1..7],"open":"HH:MM","close":"HH:MM"}],"raw":"<teks asli>"}`.
+4. Interval yang melewati tengah malam (mis. `18:00-02:00`) dipecah menjadi dua
+   rule: `18:00-23:59` (hari ini) dan `00:00-02:00` (hari berikutnya). `days`
+   selalu ISO weekday saat interval **mulai**.
+5. Aturan libur `PH`/`SH` dibuang karena library tidak memuat kalender libur
+   Indonesia; selektor `PH` di dalam daftar hari (mis. `Mo-Su,PH 07:00-22:00`)
+   dihapus agar jadwal rutin tetap tersimpan.
+6. Jika parsing gagal → `hours = null` (UI menampilkan "Jam buka tidak tersedia";
+   unknown ≠ tutup).
+7. Update massal lewat RPC `update_places_hours(jsonb)` (`service_role`), bukan
+   PATCH per baris.
+
+Snapshot 2 Des 2026: 318 baris punya `hours_raw`; **307 berhasil dinormalisasi**
+(96,5%), 1 gagal (`12 hours`), 10 baris seed sudah terisi lebih dulu.
 
 ### 7.4 OSM Overpass (pelengkap)
 
 ```overpass
-[out:json][timeout:60];
+[out:json][timeout:180];
 (
-  node["amenity"~"^(restaurant|cafe|fast_food)$"](-7.90,110.30,-7.65,110.50);
-  node["shop"="bakery"](-7.90,110.30,-7.65,110.50);
-  way["amenity"~"^(restaurant|cafe|fast_food)$"](-7.90,110.30,-7.65,110.50);
+  node["amenity"~"^(cafe|fast_food|food_court|ice_cream|restaurant)$"](-7.90,110.30,-7.65,110.50);
+  way["amenity"~"^(cafe|fast_food|food_court|ice_cream|restaurant)$"](-7.90,110.30,-7.65,110.50);
+  relation["amenity"~"^(cafe|fast_food|food_court|ice_cream|restaurant)$"](-7.90,110.30,-7.65,110.50);
+  node["shop"~"^(bakery|confectionery|pastry)$"](-7.90,110.30,-7.65,110.50);
+  way["shop"~"^(bakery|confectionery|pastry)$"](-7.90,110.30,-7.65,110.50);
+  relation["shop"~"^(bakery|confectionery|pastry)$"](-7.90,110.30,-7.65,110.50);
 );
 out center tags;
 ```
 
-Dipetakan ke `source='osm'`, `source_id` = `"node/<id>"` atau `"way/<id>"`, dengan deduplikasi terhadap Overture menggunakan jarak < 30 m **dan** kemiripan nama (`pg_trgm similarity > 0.6`) sebelum insert.
+Implementasi: `scripts/ingest_osm.py` (`pnpm data:osm`). Dipetakan ke
+`source='osm'`, `source_id` = `"node/<id>"`, `"way/<id>"`, atau
+`"relation/<id>"`. Nama kosong, kategori di luar daftar, atau tanpa koordinat
+dilewati. `phone`/`website` diambil dari tag utama atau `contact:*`;
+`hours_raw` dari `opening_hours`.
+
+Dedupe dilakukan **di database** oleh RPC `upsert_osm_places(jsonb)` sebelum
+insert: POI lain (bukan baris OSM itu sendiri) dalam **30 m** dengan
+`similarity(lower(name)) > 0.6` dilewati. RPC hanya dapat dipanggil
+`service_role`.
+
+Snapshot 2 Des 2026: 1.877 elemen → **1.560 POI baru**, 317 duplikat dilewati;
+20,4% POI OSM punya jam buka. Duplikat lintas sumber yang tersisa: **0**
+(aturan 30 m, pg_trgm > 0.6).
 
 ---
 

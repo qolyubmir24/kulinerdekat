@@ -1,0 +1,5 @@
+# Setelan pnpm 12 (pengganti field "pnpm" di package.json).
+# Izinkan esbuild (dependensi tsx) menjalankan postinstall agar skrip TS
+# (`pnpm data:hours`) bisa dieksekusi tanpa build.
+allowBuilds:
+  esbuild: true

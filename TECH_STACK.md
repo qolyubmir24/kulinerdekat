@@ -124,6 +124,7 @@ Konsekuensi yang diterima: **rating berasal dari ulasan pengguna aplikasi**, buk
 | Python | 3.12+ (hanya untuk ingest & analisis; diuji 3.14) |
 | DuckDB CLI | 2.x (via `python -m` / paket `duckdb`) |
 | pytest | 8+ (unit test skrip Python) |
+| Runner TS | `tsx` 4.x (menjalankan `scripts/*.ts` tanpa build) |
 | Supabase CLI | 1.x (`supabase start`, `supabase db push`) |
 | Docker Desktop | Untuk `supabase start` lokal (opsional) |
 | Editor | VS Code + ESLint + Prettier + Tailwind IntelliSense |

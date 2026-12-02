@@ -14,7 +14,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:py": "python -m pytest -q",
-    "data:overture": "python -m scripts.ingest_overture"
+    "data:overture": "python -m scripts.ingest_overture",
+    "data:osm": "python -m scripts.ingest_osm",
+    "data:hours": "tsx scripts/normalize_hours.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
@@ -38,8 +40,10 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "opening_hours": "^3.16.0",
     "prettier": "^3.10.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }

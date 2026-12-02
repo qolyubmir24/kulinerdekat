@@ -13,7 +13,7 @@ Dibangun sebagai proyek mata kuliah GPS semester 5.
 | Milestone | Status |
 |---|---|
 | M0 — Fondasi (Next.js, Postgres/PostGIS, tooling) | ✅ selesai |
-| M1 — Data (Overture + OSM) | 🟨 berjalan — Overture ✅ 8.070 POI, OSM ⬜ |
+| M1 — Data (Overture + OSM) | 🟨 data inti ✅ 9.640 POI; target PRD perlu ditinjau |
 | M2 — LBS (peta & tempat terdekat) | ⬜ belum |
 | M3 — Geospatial (grid + DBSCAN) | ⬜ belum |
 | M4 — Akun (auth, favorit, ulasan) | ⬜ belum |
@@ -76,9 +76,9 @@ pnpm dev                             # http://localhost:3000
 | `pnpm test` | Vitest (unit) |
 | `pnpm test:py` | pytest (unit skrip Python) |
 | `pnpm data:overture` | Ingest Overture → `places` (idempoten) |
+| `pnpm data:osm` | Ingest OSM Overpass + dedupe 30 m |
+| `pnpm data:hours` | Normalisasi `opening_hours` → `hours` jsonb |
 | `pnpm analyze` | Grid + DBSCAN → `analysis_runs` (M3) |
-
-Perintah data lain (`pnpm data:osm`, `pnpm data:hours`) ditambahkan pada milestone M1.
 
 ---
 

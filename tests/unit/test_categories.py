@@ -34,6 +34,8 @@ from scripts.lib.categories import FALLBACK_SLUG, map_category
         ("frozen_yogurt_shop", "toko_kue"),
         ("chocolatier", "toko_kue"),
         ("candy_store", "toko_kue"),
+        ("pastry", "toko_kue"),
+        ("confectionery", "toko_kue"),
         # food court
         ("food_court", "food_court"),
         ("food_hall", "food_court"),
