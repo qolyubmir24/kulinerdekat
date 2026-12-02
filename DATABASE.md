@@ -536,6 +536,35 @@ as $$
 $$;
 ```
 
+### 5.3b `nearby_places_count(...)` — total untuk paginasi
+
+`meta.total` di `GET /places/nearby` dihitung fungsi terpisah agar kontrak `nearby_places` tidak berubah. Filter sama tanpa `limit`/`offset`.
+
+```sql
+create or replace function public.nearby_places_count(
+  p_lat        double precision,
+  p_lng        double precision,
+  p_radius_m   integer default 1000,
+  p_categories text[]  default null,
+  p_open_only  boolean default false
+)
+returns bigint
+language sql
+stable
+as $$
+  with origin as (
+    select st_setsrid(st_makepoint(p_lng, p_lat), 4326)::geography as g
+  )
+  select count(*)
+  from public.places p
+  cross join origin o
+  where p.is_active
+    and st_dwithin(p.geom, o.g, least(greatest(p_radius_m, 250), 5000))
+    and (p_categories is null or p.category_slug = any (p_categories))
+    and (not p_open_only or coalesce(public.is_open_now(p.hours), true));
+$$;
+```
+
 ### 5.4 `run_analysis(...)` — grid + DBSCAN
 
 Menghitung ulang seluruh analisis dan menyimpannya sebagai satu *run*. Idempoten: setiap pemanggilan membuat `analysis_runs` baru.
@@ -791,6 +820,8 @@ grant execute on function public.run_analysis(integer, integer, integer) to serv
 
 -- RPC baca: boleh dipanggil klien
 grant execute on function public.nearby_places(double precision, double precision, integer, text[], boolean, integer, integer)
+  to anon, authenticated;
+grant execute on function public.nearby_places_count(double precision, double precision, integer, text[], boolean)
   to anon, authenticated;
 grant execute on function public.stats_summary() to anon, authenticated;
 grant execute on function public.latest_run_id() to anon, authenticated;

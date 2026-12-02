@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
-> **Milestone aktif:** M1 — Data (data inti selesai; target volume perlu keputusan)
-> **Progress:** 25 / 66 task selesai
+> **Milestone aktif:** M2 — LBS (peta + nearby jalan; M1 menunggu keputusan target data)
+> **Progress:** 31 / 66 task selesai
 > **Diperbarui:** 2 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -40,9 +40,9 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M2-01** — `MapShell` (Leaflet dynamic import, tile CARTO, attribution) — *Ref: DESIGN §5*
-2. [ ] **M2-02** — `LocateButton` + geolocation + fallback tolak izin — *Ref: PRD F1*
-3. [ ] **M2-03** — `PlaceMarkers` + sinkronisasi klik marker ↔ kartu — *Ref: PRD F2*
+1. [ ] **M2-07** — `RadiusSlider` + state di URL — *Ref: PRD F2, DESIGN §4.3*
+2. [ ] **M2-08** — `CategoryChips` + toggle `open_only` + state di URL — *Ref: PRD F3*
+3. [ ] **M2-10** — `GET /categories` + cache 1 jam — *Ref: API §3.7*
 
 ---
 
@@ -101,17 +101,17 @@ revisi acceptance criteria PRD (§10) sebelum M1 dinyatakan selesai.
 
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
-| M2-01 | `MapShell` (Leaflet dynamic import, tile CARTO, attribution) | DESIGN §5 | — | [ ] | — |
-| M2-02 | `LocateButton` + geolocation + fallback tolak izin | PRD F1 | — | [ ] | — |
-| M2-03 | `PlaceMarkers` + sinkronisasi klik marker ↔ kartu | PRD F2 | — | [ ] | — |
-| M2-04 | `PlaceList` + `PlaceCard` + skeleton & empty state | PRD F2, DESIGN §4.1 | — | [ ] | — |
-| M2-05 | `GET /places/nearby` + skema Zod + envelope | API §3.1 | — | [ ] | — |
+| M2-01 | `MapShell` (Leaflet dynamic import, tile CARTO, attribution) | DESIGN §5 | qolyubi | [x] | — |
+| M2-02 | `LocateButton` + geolocation + fallback tolak izin | PRD F1 | qolyubi | [x] | — |
+| M2-03 | `PlaceMarkers` + sinkronisasi klik marker ↔ kartu | PRD F2 | qolyubi | [x] | — |
+| M2-04 | `PlaceList` + `PlaceCard` + skeleton & empty state | PRD F2, DESIGN §4.1 | qolyubi | [x] | — |
+| M2-05 | `GET /places/nearby` + skema Zod + envelope | API §3.1 | qolyubi | [x] | — |
 | M2-06 | `GET /places` (search+bbox) & `GET /places/{id}` | API §3.2–3.3 | — | [ ] | — |
 | M2-07 | `RadiusSlider` + state di URL | PRD F2, DESIGN §4.3 | — | [ ] | — |
 | M2-08 | `CategoryChips` + toggle `open_only` + state di URL | PRD F3 | — | [ ] | — |
 | M2-09 | Halaman `/place/[id]` (jadwal, rating, mini-map, tombol rute) | PRD F5 | — | [ ] | — |
 | M2-10 | `GET /categories` + cache 1 jam | API §3.7 | — | [ ] | — |
-| M2-11 | Formatter jarak/angka Indonesia + unit test | AGENTS §11 | — | [ ] | — |
+| M2-11 | Formatter jarak/angka Indonesia + unit test | AGENTS §11 | qolyubi | [x] | — |
 
 **Kriteria selesai M2:** F1–F5 lulus acceptance criteria; nearby P95 < 400 ms.
 
@@ -176,7 +176,7 @@ revisi acceptance criteria PRD (§10) sebelum M1 dinyatakan selesai.
 
 ## 9. Blocker
 
-_Tidak ada blocker._
+- **[M1]** Target PRD ≥10.000 POI dan ≥40% jam buka belum tercapai dari sumber gratis: 9.640 POI, 317 berjadwal (3,3%) — Overture tidak menyediakan jam buka dan hanya ~20% POI OSM punya `opening_hours`. Keputusan revisi acceptance criteria ditunda atas persetujuan pengguna; M2 berjalan dengan data yang ada. (sejak 2026-12-02)
 
 <!--
 Format:
@@ -194,3 +194,4 @@ Format:
 | 2026-12-02 | M0 tuntas: project Supabase cloud (Singapore) + 10 migrasi + seed; migrasi `m0_grants` menutup error `42501` (RLS tanpa GRANT); `types/database.ts` digenerate; smoke test `nearby_places`, `is_open_now`, filter kategori, dan penolakan RLS/`run_analysis` lulus. | [9c8bd69](https://github.com/qolyubmir24/kulinerdekat/commit/9c8bd69) |
 | 2026-12-02 | M1-01..03: ingest Overture rilis 2026-11-18.0 via DuckDB (bbox + confidence + filter venue) → 8.070 POI, `lainnya` 0,09%, upsert idempoten; mapping kategori + pytest; CI job `scripts`. | [a2738e6](https://github.com/qolyubmir24/kulinerdekat/commit/a2738e6) |
 | 2026-12-02 | M1-04..06: OSM Overpass 1.877 elemen → 1.560 POI baru (317 duplikat dilewati RPC `upsert_osm_places`, 30 m + pg_trgm > 0,6); normalisasi jam 307 baris; verifikasi: 0 POI di luar bbox, duplikat sisa 0%. | [c032d3e](https://github.com/qolyubmir24/kulinerdekat/commit/c032d3e) |
+| 2026-12-02 | M2-01..05 + M2-11: peta Leaflet dinamis (CARTO), geolokasi + fallback, pin per kategori, daftar kartu dengan skeleton/empty/error, sinkronisasi marker ↔ kartu, `GET /places/nearby` + `nearby_places_count`, formatter teruji, smoke E2E desktop & 360 px. | — |

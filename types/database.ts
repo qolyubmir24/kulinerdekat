@@ -771,6 +771,16 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: boolean;
       };
+      nearby_places_count: {
+        Args: {
+          p_categories?: string[];
+          p_lat: number;
+          p_lng: number;
+          p_open_only?: boolean;
+          p_radius_m?: number;
+        };
+        Returns: number;
+      };
       nearby_places: {
         Args: {
           p_categories?: string[];

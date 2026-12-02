@@ -41,6 +41,15 @@
   --color-density-5: #e31a1c; /* ≥ P90 */
   --color-density-accent: #800026; /* garis klaster */
 
+  /* Warna pin peta per kategori — DESIGN §2.1 */
+  --color-cat-restoran: #f59e0b;
+  --color-cat-kafe: #14b8a6;
+  --color-cat-cepat-saji: #ef4444;
+  --color-cat-warung: #22c55e;
+  --color-cat-toko-kue: #ec4899;
+  --color-cat-food-court: #8b5cf6;
+  --color-cat-lainnya: #64748b;
+
   /* Radius */
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -56,3 +65,44 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
 }
+
+/* Pin peta (divIcon Leaflet) — ukuran DESIGN §5; warna dari token kategori. */
+.kd-marker {
+  background: transparent;
+  border: 0;
+}
+
+.kd-marker svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgb(15 23 42 / 0.35));
+  transform-origin: 50% 100%;
+  transition: transform 160ms ease-out;
+}
+
+.kd-marker--active svg {
+  transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kd-marker svg {
+    transition: none;
+  }
+}
+
+/* Marker posisi pengguna: lingkaran biru + halo akurasi (DESIGN §5). */
+.kd-user-dot {
+  stroke: var(--color-bg);
+  fill: var(--color-info);
+}
+
+.kd-user-halo {
+  stroke: var(--color-info);
+  fill: var(--color-info);
+}
+
+/* Leaflet memakai font sistem; samakan dengan token tipografi. */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+}
+

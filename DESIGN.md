@@ -75,6 +75,20 @@
 
 > Rasio kontras: teks di atas semua kelas warna memakai `#0F172A` pada kelas 1–3 dan `#FFFFFF` pada kelas 4–5. Diuji ≥ 4.5:1.
 
+**Pin kategori (peta)** — satu warna per kategori, dipakai pin Leaflet dan titik di kartu
+
+| Token | Hex | Kategori |
+|---|---|---|
+| `--color-cat-restoran` | `#F59E0B` | Restoran |
+| `--color-cat-kafe` | `#14B8A6` | Kafe |
+| `--color-cat-cepat-saji` | `#EF4444` | Cepat Saji |
+| `--color-cat-warung` | `#22C55E` | Warung |
+| `--color-cat-toko-kue` | `#EC4899` | Toko Kue |
+| `--color-cat-food-court` | `#8B5CF6` | Food Court |
+| `--color-cat-lainnya` | `#64748B` | Lainnya |
+
+> Warna pin bukan satu-satunya pembeda: kartu selalu menampilkan label kategori teks (WCAG 1.4.1).
+
 ### 2.2 Tipografi
 
 | Peran | Font | Ukuran / Line-height | Weight |

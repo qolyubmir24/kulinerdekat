@@ -24,19 +24,20 @@
 | UI runtime | React | 19.x |
 | Styling | Tailwind CSS | 4.x |
 | Komponen UI | Radix UI primitives + komponen lokal (gaya shadcn/ui) | latest |
+| Ikon | `lucide-react` | 1.x |
 | Peta | Leaflet + react-leaflet | 1.9.x / 5.x |
 | Heatmap | `leaflet.heat` (opsional) | 0.2.x |
 | State/data fetching | TanStack Query | 5.x |
-| Form & validasi | React Hook Form + Zod | 7.x / 3.x |
+| Form & validasi | React Hook Form + Zod | 7.x / 4.x |
 | Database | Supabase Postgres + PostGIS | PG 15+ / PostGIS 3.4+ |
 | Auth | Supabase Auth | `@supabase/supabase-js` 2.x, `@supabase/ssr` 0.x |
 | Ingest data | Python 3.12+ + DuckDB + `requests` | 3.12+ (diuji 3.14) / 2.x |
 | Analisis spasial | SQL di PostGIS (`ST_ClusterDBSCAN`, `ST_SnapToGrid`) | — |
 | Jam buka | `opening_hours` (npm) untuk parsing, fungsi SQL untuk evaluasi | 3.x |
-| Testing unit | Vitest + Testing Library | 2.x / 16.x |
+| Testing unit | Vitest | 5.x |
 | Testing E2E | Playwright | 1.x |
 | Lint & format | ESLint (next/core-web-vitals) + Prettier | 9.x / 3.x |
-| Package manager | pnpm | 9.x+ |
+| Package manager | pnpm | 10.x+ |
 | Deploy web | Vercel (Hobby) | — |
 | Deploy DB | Supabase (Free) | — |
 | CI | GitHub Actions | — |
