@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M3 — Geospatial (M1 menunggu keputusan target data; M2 fungsional selesai)
-> **Progress:** 40 / 66 task selesai
+> **Progress:** 41 / 66 task selesai
 > **Diperbarui:** 2 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -40,11 +40,11 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [~] **M3-05** — `scripts/label_clusters.ts` (reverse geocode nama kawasan) — *Ref: ARCHITECTURE §5.2* (qolyubmir24)
-2. [ ] **M3-06** — `GridLayer` choropleth `YlOrRd` + tooltip per sel — *Ref: DESIGN §5* (auliacahaya)
-3. [ ] **M3-07** — `HotspotLayer` + `HotspotLegend` 5 kelas — *Ref: DESIGN §4.6* (auliacahaya)
+1. [ ] **M3-06** — `GridLayer` choropleth `YlOrRd` + tooltip per sel — *Ref: DESIGN §5* (auliacahaya)
+2. [ ] **M3-07** — `HotspotLayer` + `HotspotLegend` 5 kelas — *Ref: DESIGN §4.6* (auliacahaya)
+3. [ ] **M3-08** — Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` — *Ref: PRD F4, F9* (auliacahaya)
 
-M3-05 memakai klaster dari M3-01, dan M3-06 memakai API grid dari M3-03. Untuk integrasi, M3-07 dan M3-08 memakai API dari M3-04, sedangkan M4-08 memakai API ulasan dari M4-07.
+M3-06 memakai API grid dari M3-03. Untuk integrasi, M3-07 dan M3-08 memakai API dari M3-04, sedangkan M4-08 memakai API ulasan dari M4-07.
 
 ---
 
@@ -131,7 +131,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M3-02 | `POST /analysis/run` + header `x-analysis-secret` | API §3.18 | Codex | [x] | [#2](https://github.com/qolyubmir24/kulinerdekat/pull/2) |
 | M3-03 | `GET /grid` (GeoJSON + `thresholds`) | API §3.8 | Codex | [x] | [#3](https://github.com/qolyubmir24/kulinerdekat/pull/3) |
 | M3-04 | `GET /hotspots`, `/hotspots/{id}`, `/stats/summary` | API §3.9–3.11 | qolyubmir24 | [x] | [#5](https://github.com/qolyubmir24/kulinerdekat/pull/5) |
-| M3-05 | `scripts/label_clusters.ts` (reverse geocode nama kawasan) | ARCHITECTURE §5.2 | qolyubmir24 | [~] | — |
+| M3-05 | `scripts/label_clusters.ts` (reverse geocode nama kawasan) | ARCHITECTURE §5.2 | qolyubmir24 | [x] | [#6](https://github.com/qolyubmir24/kulinerdekat/pull/6) |
 | M3-06 | `GridLayer` choropleth `YlOrRd` + tooltip per sel | DESIGN §5 | auliacahaya | [ ] | — |
 | M3-07 | `HotspotLayer` + `HotspotLegend` 5 kelas | DESIGN §4.6 | auliacahaya | [ ] | — |
 | M3-08 | Halaman `/hotspot` + `StatsStrip` + `ClusterPanel` | PRD F4, F9 | auliacahaya | [ ] | — |
@@ -207,3 +207,4 @@ Format:
 | 2026-12-02 | M3-02: endpoint analisis terproteksi dengan kuota tiga request per jam. Kontrak mengembalikan status akhir run. Smoke test lokal ke Supabase lulus untuk 403 tanpa secret dan 200 saat run sukses. | [#2](https://github.com/qolyubmir24/kulinerdekat/pull/2) |
 | 2026-12-02 | M3-03: `GET /grid` menyajikan GeoJSON, filter bbox dan kelas, paginasi, dan ambang seluruh run. Migrasi terpasang di Supabase. Uji role `anon` dan smoke test 2.520 sel dalam dua halaman tanpa duplikasi lulus. | [#3](https://github.com/qolyubmir24/kulinerdekat/pull/3) |
 | 2026-12-02 | M3-04: API daftar klaster, detail, dan statistik diuji dengan run sukses terbaru di Supabase. Ringkasan mencatat 25 klaster hotspot dengan luas gabungan 141,65 km². | [#5](https://github.com/qolyubmir24/kulinerdekat/pull/5) |
+| 2026-12-02 | M3-05: qolyubmir24 mengambil alih penamaan klaster. Skrip memberi nama pada 25 hotspot di Supabase. Eksekusi ulang menemukan 0 kandidat tersisa dan tidak melakukan lookup baru. | [#6](https://github.com/qolyubmir24/kulinerdekat/pull/6) |
