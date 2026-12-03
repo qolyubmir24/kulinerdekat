@@ -6,6 +6,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 
+import {
+  changeFavorite,
+  FavoriteApiError,
+  favoriteListKey,
+  favoriteMembership,
+} from "@/lib/api/favorites";
 import { authPageHref } from "@/lib/auth/redirect";
 
 const resultSchema = z.object({
@@ -46,32 +52,14 @@ export function FavoriteButton({
     },
   });
   const loginHref = authPageHref("/masuk", next);
-  const matchingMembership = {
-    queryKey: ["favorite-membership", accountId],
-    predicate: ({ queryKey }: { queryKey: readonly unknown[] }) =>
-      Array.isArray(queryKey[2]) && queryKey[2].includes(id),
-  };
+  const matchingMembership = favoriteMembership(accountId, id);
   const toggle = useMutation({
     networkMode: "always",
     onMutate: () => queryClient.cancelQueries(matchingMembership),
-    mutationFn: async (add: boolean) => {
-      if (!navigator.onLine) throw new Error("Kamu sedang offline.");
-      const response = await fetch(
-        add ? "/api/v1/favorites" : `/api/v1/favorites/${id}`,
-        {
-          method: add ? "POST" : "DELETE",
-          ...(add && {
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ place_id: id }),
-          }),
-        },
-      );
-      if (response.status === 401) {
+    mutationFn: (add: boolean) => changeFavorite(id, add),
+    onError(error) {
+      if (error instanceof FavoriteApiError && error.status === 401)
         router.push(loginHref);
-        throw new Error("Sesi berakhir. Masuk kembali untuk mengubah favorit.");
-      }
-      if (!response.ok && (add || response.status !== 404))
-        throw new Error("Favorit belum dapat diubah. Coba lagi.");
     },
     onSuccess(_data, add) {
       queryClient.setQueriesData<string[]>(
@@ -82,6 +70,9 @@ export function FavoriteButton({
             ? [...new Set([...previous, id])]
             : previous.filter((value) => value !== id)),
       );
+      void queryClient.invalidateQueries({
+        queryKey: favoriteListKey(accountId),
+      });
     },
   });
 

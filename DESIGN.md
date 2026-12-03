@@ -354,6 +354,10 @@ Header menampilkan tombol **Masuk** bagi tamu. Pengguna dengan sesi aktif meliha
 
 Tautan **Profil saya** di menu akun membuka `/profil`. Halaman menampilkan jumlah ulasan dan favorit serta satu kolom nama tampilan. Saat menyimpan, kontrol dinonaktifkan dan pesan hasil tampil di bawah kolom. Setelah berhasil, nama di header mengikuti nama yang tersimpan.
 
+### 4.13 Daftar favorit
+
+Tautan **Favorit saya** di menu akun membuka daftar pribadi, dari simpanan terbaru. Setiap tempat dapat dibuka atau langsung dihapus dari daftar. Item muncul kembali jika penghapusan gagal. Jika daftar kosong, tampilkan tautan **Jelajahi tempat makan**. Daftar panjang memakai paginasi 20 tempat.
+
 ---
 
 ## 5. Peta

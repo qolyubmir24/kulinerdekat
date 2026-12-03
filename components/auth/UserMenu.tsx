@@ -36,6 +36,13 @@ export async function UserMenu({ current }: { current: string }) {
         >
           Profil saya
         </Link>
+        <Link
+          href="/favorit"
+          aria-current={current === "/favorit" ? "page" : undefined}
+          className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500 aria-[current=page]:text-primary-700"
+        >
+          Favorit saya
+        </Link>
         <SignOutForm />
       </div>
     </details>
