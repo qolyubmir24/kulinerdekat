@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M4 — Akun (implementasi M3 selesai; M1 menunggu keputusan target data)
-> **Progress:** 54 / 66 task selesai
+> **Progress:** 55 / 66 task selesai
 > **Diperbarui:** 3 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -40,10 +40,9 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [~] **M4-08** — `ReviewList` + ringkasan rating + paginasi — *Ref: API §3.4* (qolyubmir24)
-2. [ ] **M4-09** — Login gate + redirect `next` — *Ref: PRD F6* (shaffanjani)
-
-3. [ ] **M4-10** — Test integrasi trigger agregasi rating — *Ref: DATABASE §4.5* (qolyubmir24)
+1. [ ] **M4-09** — Login gate + redirect `next` — *Ref: PRD F6* (shaffanjani)
+2. [ ] **M4-10** — Test integrasi trigger agregasi rating — *Ref: DATABASE §4.5* (qolyubmir24)
+3. [ ] **M5-01** — Audit a11y (axe) + fallback daftar untuk peta — *Ref: DESIGN §7* (auliacahaya)
 
 ---
 
@@ -153,7 +152,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M4-05 | API favorit + tombol hati (optimistic UI) | PRD F7 | qolyubmir24 | [x] | [#17](https://github.com/qolyubmir24/kulinerdekat/pull/17) |
 | M4-06 | Halaman `/favorit` (protected) | PRD F7 | qolyubmir24 | [x] | [#18](https://github.com/qolyubmir24/kulinerdekat/pull/18) |
 | M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | qolyubmir24 | [x] | [#19](https://github.com/qolyubmir24/kulinerdekat/pull/19) |
-| M4-08 | `ReviewList` + ringkasan rating + paginasi | API §3.4 | qolyubmir24 | [~] | — |
+| M4-08 | `ReviewList` + ringkasan rating + paginasi | API §3.4 | qolyubmir24 | [x] | [#20](https://github.com/qolyubmir24/kulinerdekat/pull/20) |
 | M4-09 | Login gate + redirect `next` | PRD F6 | shaffanjani | [ ] | — |
 | M4-10 | Test integrasi trigger agregasi rating | DATABASE §4.5 | qolyubmir24 | [ ] | — |
 
@@ -220,3 +219,4 @@ Format:
 | 2026-12-03 | M4-05: GET, POST, dan DELETE favorit serta tombol hati pada kartu dan detail. Uji 360 px dan 1280 px memeriksa rollback, simpan, duplikat, dan hapus dengan backend tiruan. | [#17](https://github.com/qolyubmir24/kulinerdekat/pull/17) |
 | 2026-12-03 | M4-06: daftar privat `/favorit` menampilkan favorit terbaru, paginasi, dan penghapusan optimistis. Uji tamu serta uji backend tiruan pada 360 px dan 1280 px lulus. | [#18](https://github.com/qolyubmir24/kulinerdekat/pull/18) |
 | 2026-12-03 | M4-07 · API ulasan dan form rating untuk kirim, perbarui, dan hapus ulasan sendiri. Uji keyboard, kiriman ulang tanpa duplikat, perubahan ringkasan, dan hapus lulus pada 360 px dan 1280 px dengan backend tiruan. | [#19](https://github.com/qolyubmir24/kulinerdekat/pull/19) |
+| 2026-12-03 | M4-08 · Daftar ulasan terbaru dan distribusi rating dengan paginasi 10 entri. Uji 360 px dan 1280 px dengan backend tiruan lulus, termasuk kirim/hapus, halaman kedaluwarsa, dan pemulihan saat gagal memuat. | [#20](https://github.com/qolyubmir24/kulinerdekat/pull/20) |
