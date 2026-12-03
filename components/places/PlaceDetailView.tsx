@@ -2,7 +2,6 @@
 import {
   ExternalLink,
   Globe,
-  Heart,
   MapPin,
   Navigation,
   Phone,
@@ -11,6 +10,7 @@ import {
 import Link from "next/link";
 
 import { MiniMap } from "@/components/map/MiniMap";
+import { FavoriteButton } from "@/components/places/FavoriteButton";
 import type { PlaceDetail } from "@/lib/api/place-detail";
 import { CATEGORY_MARKER_COLORS } from "@/lib/categories";
 import { formatDistanceMeters, formatNumber } from "@/lib/geo/format";
@@ -31,15 +31,12 @@ function websiteHost(url: string): string | null {
   }
 }
 
-export function PlaceDetailView({ place }: { place: PlaceDetail }) {
+export function PlaceDetailView({ place, accountId }: { place: PlaceDetail; accountId: string | null }) {
   const hasRating = place.rating.count > 0;
   const price = place.price_level
     ? "Rp".repeat(Math.min(place.price_level, 4))
     : null;
   const mapsHref = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
-  const favoriteHref = `/masuk?next=${encodeURIComponent(
-    `/place/${place.id}`
-  )}`;
   const host = place.website ? websiteHost(place.website) : null;
 
   return (
@@ -76,14 +73,7 @@ export function PlaceDetailView({ place }: { place: PlaceDetail }) {
             <Navigation aria-hidden="true" className="h-4 w-4" />
             Rute
           </a>
-          <Link
-            href={favoriteHref}
-            aria-label={`Simpan ${place.name} ke favorit (butuh masuk)`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-4 text-sm font-semibold hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
-          >
-            <Heart aria-hidden="true" className="h-4 w-4" />
-            Simpan
-          </Link>
+          <FavoriteButton key={accountId ?? "guest"} id={place.id} name={place.name} accountId={accountId} next={`/place/${place.id}`} />
         </div>
       </div>
 

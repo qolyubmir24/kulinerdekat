@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M4-05** — API favorit + tombol hati (optimistic UI) — *Ref: PRD F7* (shaffanjani)
+1. [~] **M4-05** — API favorit + tombol hati (optimistic UI) — *Ref: PRD F7* (qolyubmir24)
 2. [ ] **M4-06** — Halaman `/favorit` (protected) — *Ref: PRD F7* (shaffanjani)
 3. [ ] **M4-07** — API ulasan + `ReviewForm` + `StarRating` — *Ref: PRD F8* (shaffanjani)
 
@@ -151,7 +151,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M4-02 | Halaman `/masuk`, `/daftar`, `auth/callback` | PRD F6 | qolyubmir24 | [x] | [#14](https://github.com/qolyubmir24/kulinerdekat/pull/14) |
 | M4-03 | `UserMenu` + logout | PRD F6 | qolyubmir24 | [x] | [#15](https://github.com/qolyubmir24/kulinerdekat/pull/15) |
 | M4-04 | `GET|PATCH /profile` + halaman `/profil` | API §3.15–3.16 | qolyubmir24 | [x] | [#16](https://github.com/qolyubmir24/kulinerdekat/pull/16) |
-| M4-05 | API favorit + tombol hati (optimistic UI) | PRD F7 | shaffanjani | [ ] | — |
+| M4-05 | API favorit + tombol hati (optimistic UI) | PRD F7 | qolyubmir24 | [~] | — |
 | M4-06 | Halaman `/favorit` (protected) | PRD F7 | shaffanjani | [ ] | — |
 | M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | shaffanjani | [ ] | — |
 | M4-08 | `ReviewList` + ringkasan rating + paginasi | API §3.4 | auliacahaya | [ ] | — |

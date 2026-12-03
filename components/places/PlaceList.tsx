@@ -9,6 +9,7 @@ import { formatDistanceMeters, formatNumber } from "@/lib/geo/format";
 import { PlaceCard } from "./PlaceCard";
 
 export interface PlaceListProps {
+  accountId: string | null;
   places: NearbyPlace[];
   total: number;
   radius: number;
@@ -25,6 +26,7 @@ export interface PlaceListProps {
 }
 
 export function PlaceList({
+  accountId,
   places,
   total,
   radius,
@@ -39,6 +41,7 @@ export function PlaceList({
   onExpandRadius,
 }: PlaceListProps) {
   const listRef = useRef<HTMLUListElement>(null);
+  const favoriteBatch = places.map(({ id }) => id);
 
   useEffect(() => {
     if (!selectedId) return;
@@ -119,6 +122,8 @@ export function PlaceList({
             <PlaceCard
               key={place.id}
               place={place}
+              accountId={accountId}
+              favoriteBatch={favoriteBatch}
               selected={place.id === selectedId}
               detailHref={
                 origin

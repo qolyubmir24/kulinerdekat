@@ -30,7 +30,7 @@ import { useNearbyPlaces } from "@/lib/hooks/use-nearby-places";
 
 const DEBOUNCE_RADIUS_MS = 300;
 
-export function NearbyExplorer() {
+export function NearbyExplorer({ accountId }: { accountId: string | null }) {
   const searchParams = useSearchParams();
 
   const [ready, setReady] = useState(false);
@@ -230,6 +230,7 @@ export function NearbyExplorer() {
         )}
 
         <PlaceList
+          accountId={accountId}
           places={places}
           total={total}
           radius={queryRadius}

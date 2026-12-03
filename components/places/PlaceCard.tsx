@@ -5,6 +5,7 @@
 import { ChevronRight, Star } from "lucide-react";
 import Link from "next/link";
 
+import { FavoriteButton } from "@/components/places/FavoriteButton";
 import type { NearbyPlace } from "@/lib/api/nearby";
 import { CATEGORY_MARKER_COLORS } from "@/lib/categories";
 import { formatDistanceMeters, formatNumber } from "@/lib/geo/format";
@@ -14,6 +15,8 @@ export interface PlaceCardProps {
   selected: boolean;
   detailHref: string;
   onSelect: (id: string) => void;
+  accountId: string | null;
+  favoriteBatch: string[];
 }
 
 export function PlaceCard({
@@ -21,6 +24,8 @@ export function PlaceCard({
   selected,
   detailHref,
   onSelect,
+  accountId,
+  favoriteBatch,
 }: PlaceCardProps) {
   const hasRating = place.rating.count > 0;
   const price = place.price_level
@@ -41,7 +46,7 @@ export function PlaceCard({
           type="button"
           onClick={() => onSelect(place.id)}
           aria-current={selected ? "true" : undefined}
-          className="min-h-24 flex-1 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
+          className="min-h-24 min-w-0 flex-1 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
         >
           <div className="flex items-start justify-between gap-3">
             <span className="truncate text-sm font-semibold">
@@ -108,6 +113,7 @@ export function PlaceCard({
           )}
         </button>
 
+        <FavoriteButton key={accountId ?? "guest"} id={place.id} name={place.name} accountId={accountId} next={detailHref} batch={favoriteBatch} compact />
         <Link
           href={detailHref}
           aria-label={`Lihat detail ${place.name}`}

@@ -488,6 +488,8 @@ Sumber: `rpc('stats_summary')` — lihat [DATABASE.md §5.6](./DATABASE.md#56-st
 
 ### 3.12 `GET /favorites` 🔒
 
+Mengembalikan tempat aktif milik akun terverifikasi, diurutkan dari waktu simpan terbaru. `limit` default 20 (1–50) dan `offset` default 0. Opsional `place_ids` menerima maksimal 50 UUID dipisah koma untuk membaca status favorit tempat yang sedang tampil. Respons menggunakan `Cache-Control: private, no-store`.
+
 ```json
 {
   "data": [
@@ -503,7 +505,7 @@ Sumber: `rpc('stats_summary')` — lihat [DATABASE.md §5.6](./DATABASE.md#56-st
       "created_at": "2026-11-29T11:00:00Z"
     }
   ],
-  "meta": { "total": 1 }
+  "meta": { "request_id": "…", "total": 1, "limit": 20, "offset": 0, "has_more": false }
 }
 ```
 
@@ -511,11 +513,11 @@ Sumber: `rpc('stats_summary')` — lihat [DATABASE.md §5.6](./DATABASE.md#56-st
 
 **Body** `{ "place_id": "uuid" }` → `201` `{ "data": { "place_id": "…", "created_at": "…" } }`
 
-Idempoten: jika sudah ada → `200` dengan data yang sama.
+Idempoten: jika sudah ada → `200` dengan data yang sama. Tempat tidak aktif atau tidak ditemukan menghasilkan `404`. Jika favorit dihapus bersamaan sebelum respons duplikat bisa dibaca, server mengembalikan `409`.
 
 ### 3.14 `DELETE /favorites/{placeId}` 🔒
 
-`204 No Content`. Tidak ada → `404 NOT_FOUND`.
+`204 No Content` dengan `X-Request-ID`. Tidak ada → `404 NOT_FOUND`.
 
 ---
 
@@ -669,6 +671,8 @@ export const reviewBodySchema = z.object({
 | `/analysis/run` | 3/jam | kuota endpoint untuk semua klien dengan secret valid |
 
 Implementasi: *sliding window* berbasis Postgres (`rate_limit_hits`) atau `@upstash/ratelimit` bila tersedia. Respons `429` menyertakan header `Retry-After`.
+
+Penerapan batas untuk favorit mengikuti M5-04.
 
 ---
 

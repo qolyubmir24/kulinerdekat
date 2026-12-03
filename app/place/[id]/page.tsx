@@ -4,11 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PlaceDetailView } from "@/components/places/PlaceDetailView";
+import { getVerifiedAccount } from "@/lib/auth/account";
 import { getPlaceDetail } from "@/lib/places/detail";
-import {
-  placeDetailQuerySchema,
-  placeIdSchema,
-} from "@/lib/validation/places";
+import { placeDetailQuerySchema, placeIdSchema } from "@/lib/validation/places";
 
 // Status buka bergantung waktu sekarang → jangan di-prerender.
 export const dynamic = "force-dynamic";
@@ -31,7 +29,8 @@ export default async function PlacePage({
   const parsedQuery = placeDetailQuerySchema.safeParse(rawSearchParams);
   const coordinates = parsedQuery.success ? parsedQuery.data : {};
 
-  const place = await getPlaceDetail(id, coordinates);
+  const account = await getVerifiedAccount().catch(() => null);
+  const place = await getPlaceDetail(id, coordinates, account);
   if (!place) notFound();
 
   return (
@@ -47,7 +46,7 @@ export default async function PlacePage({
         <span className="text-sm font-bold tracking-tight">KulinerDekat</span>
       </header>
 
-      <PlaceDetailView place={place} />
+      <PlaceDetailView place={place} accountId={account?.id ?? null} />
     </div>
   );
 }

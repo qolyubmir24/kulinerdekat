@@ -233,7 +233,7 @@ Transisi 220 ms `cubic-bezier(.32,.72,0,1)`. Peta tetap bisa digeser saat sheet 
 | Status buka | Badge hanya tampil bila `is_open_now` bukan `null`; `null` ≠ tutup |
 | Jarak | Hanya tampil bila `?lat=&lng=` tersedia; format sama dengan PlaceCard |
 | Aksi utama | `Rute` = tautan eksternal Google Maps (`target="_blank"`, `rel="noopener noreferrer"`) |
-| Favorit | Belum login → `/masuk?next=/place/{id}`; label aksesibel "Simpan … ke favorit" |
+| Favorit | Tombol hati di kartu dan detail. Tamu diarahkan ke `/masuk?next=/place/{id}`. Untuk pengguna yang masuk, ikon berubah saat request dikirim dan kembali ke status sebelumnya jika gagal. |
 | Mini-map | Leaflet dimuat dinamis (`ssr:false`), tanpa zoom control & scroll wheel, attribution tetap tampil |
 | 404 | Id tidak valid/tidak aktif → halaman "Tempat tidak ditemukan" + tautan kembali ke peta |
 

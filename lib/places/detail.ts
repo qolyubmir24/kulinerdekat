@@ -5,6 +5,8 @@ import {
   type PlaceDetail,
   type PlaceDetailRow,
 } from "@/lib/api/place-detail";
+import type { getVerifiedAccount } from "@/lib/auth/account";
+import { hasFavorite } from "@/lib/favorites/favorites";
 import { haversineMeters } from "@/lib/geo/distance";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import type { Json } from "@/types/database";
@@ -36,9 +38,10 @@ const DETAIL_COLUMNS = [
 
 export async function getPlaceDetail(
   id: string,
-  options: PlaceDetailOptions = {}
+  options: PlaceDetailOptions = {},
+  account?: Awaited<ReturnType<typeof getVerifiedAccount>>,
 ): Promise<PlaceDetail | null> {
-  const supabase = await getSupabaseServerClient();
+  const supabase = account?.supabase ?? await getSupabaseServerClient();
   const { data, error } = await supabase
     .from("places")
     .select(DETAIL_COLUMNS)
@@ -76,10 +79,9 @@ export async function getPlaceDetail(
         )
       : null;
 
-  // Favorit butuh sesi pengguna (M4); sebelum itu selalu false.
   return mapPlaceDetailRow(row, {
     isOpenNow,
     distanceM,
-    isFavorite: false,
+    isFavorite: account ? await hasFavorite(account.supabase, account.id, id) : false,
   });
 }
