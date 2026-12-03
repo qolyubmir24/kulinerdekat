@@ -36,6 +36,7 @@ export async function ReviewSection({
     <section aria-labelledby="reviews-heading">
       <h2
         id="reviews-heading"
+        tabIndex={-1}
         className="mb-2 scroll-mt-20 text-base font-semibold"
       >
         Ulasan pengguna

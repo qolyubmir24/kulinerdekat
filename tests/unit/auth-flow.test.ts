@@ -71,9 +71,21 @@ describe("form dan URL akun", () => {
       error: null,
     });
     await expect(
-      authenticate("login", idle, form(reviewTarget)),
+      authenticate("login", idle, form("/favorit?offset=20")),
     ).rejects.toThrow("NEXT_REDIRECT");
-    expect(redirect).toHaveBeenCalledWith(reviewTarget);
+    expect(redirect).toHaveBeenCalledWith("/favorit?offset=20");
+  });
+
+  it("mengembalikan URL dengan fragmen ke browser setelah masuk", async () => {
+    auth.signInWithPassword.mockResolvedValue({
+      data: { session: {} },
+      error: null,
+    });
+    expect(await authenticate("login", idle, form(reviewTarget))).toEqual({
+      status: "success",
+      destination: reviewTarget,
+    });
+    expect(redirect).not.toHaveBeenCalled();
   });
 
   it("mempertahankan halaman dan fragmen saat berpindah mode masuk", () => {

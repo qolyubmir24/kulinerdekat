@@ -15,6 +15,7 @@ type AuthState = {
   status: "idle" | "success" | "error";
   message?: string;
   field?: "email" | "password";
+  destination?: string;
 };
 
 export async function authenticate(
@@ -89,7 +90,11 @@ export async function authenticate(
     };
   }
 
-  if (signedIn) redirect(next);
+  if (signedIn) {
+    // Server Action redirects can omit the fragment during client navigation.
+    if (next.includes("#")) return { status: "success", destination: next };
+    redirect(next);
+  }
   return {
     status: "success",
     message:

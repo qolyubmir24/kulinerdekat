@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { AuthDestination } from "@/components/auth/AuthDestination";
 import { AuthForm } from "@/components/auth/AuthForm";
 import { getVerifiedAccount } from "@/lib/auth/account";
 import { authPageHref, safeNext } from "@/lib/auth/redirect";
@@ -26,7 +27,8 @@ export async function AuthScreen({
   const next = safeNext(
     typeof search.next === "string" ? search.next : undefined,
   );
-  if (await getVerifiedAccount().catch(() => null)) redirect(next);
+  const account = await getVerifiedAccount().catch(() => null);
+  if (account && !next.includes("#")) redirect(next);
 
   const mode: AuthMode = signup
     ? "signup"
@@ -43,45 +45,54 @@ export async function AuthScreen({
         <h1 className="mt-2 text-3xl font-bold tracking-tight">
           {title[mode]}
         </h1>
-        {mode === "magic" && (
-          <p className="mt-2 text-sm text-muted">
-            Minta tautan masuk jika kamu sudah memiliki akun.
-          </p>
+        {account ? (
+          <AuthDestination href={next} />
+        ) : (
+          <>
+            {mode === "magic" && (
+              <p className="mt-2 text-sm text-muted">
+                Minta tautan masuk jika kamu sudah memiliki akun.
+              </p>
+            )}
+            {search.status === "tautan-tidak-valid" && (
+              <p
+                role="alert"
+                className="mt-3 rounded-md border border-danger/30 bg-danger/5 px-3 py-2 text-sm text-danger"
+              >
+                Tautan sudah kedaluwarsa atau tidak bisa dipakai. Minta tautan
+                baru untuk masuk.
+              </p>
+            )}
+            <AuthForm key={mode} next={next} mode={mode} />
+            <div className="mt-4 flex flex-wrap gap-x-4 border-t border-border pt-1 text-sm">
+              {mode === "login" && (
+                <Link
+                  className={linkClass}
+                  href={authPageHref("/masuk", next, "magic")}
+                >
+                  Masuk dengan tautan email
+                </Link>
+              )}
+              {mode === "magic" && (
+                <Link className={linkClass} href={authPageHref("/masuk", next)}>
+                  Masuk dengan kata sandi
+                </Link>
+              )}
+              {signup ? (
+                <Link className={linkClass} href={authPageHref("/masuk", next)}>
+                  Sudah punya akun? Masuk
+                </Link>
+              ) : (
+                <Link
+                  className={linkClass}
+                  href={authPageHref("/daftar", next)}
+                >
+                  Buat akun
+                </Link>
+              )}
+            </div>
+          </>
         )}
-        {search.status === "tautan-tidak-valid" && (
-          <p
-            role="alert"
-            className="mt-3 rounded-md border border-danger/30 bg-danger/5 px-3 py-2 text-sm text-danger"
-          >
-            Tautan sudah kedaluwarsa atau tidak bisa dipakai. Minta tautan baru
-            untuk masuk.
-          </p>
-        )}
-        <AuthForm key={mode} next={next} mode={mode} />
-        <div className="mt-4 flex flex-wrap gap-x-4 border-t border-border pt-1 text-sm">
-          {mode === "login" && (
-            <Link
-              className={linkClass}
-              href={authPageHref("/masuk", next, "magic")}
-            >
-              Masuk dengan tautan email
-            </Link>
-          )}
-          {mode === "magic" && (
-            <Link className={linkClass} href={authPageHref("/masuk", next)}>
-              Masuk dengan kata sandi
-            </Link>
-          )}
-          {signup ? (
-            <Link className={linkClass} href={authPageHref("/masuk", next)}>
-              Sudah punya akun? Masuk
-            </Link>
-          ) : (
-            <Link className={linkClass} href={authPageHref("/daftar", next)}>
-              Buat akun
-            </Link>
-          )}
-        </div>
       </div>
     </main>
   );

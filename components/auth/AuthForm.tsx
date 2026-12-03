@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 
 import { authenticate } from "@/app/auth/actions";
+import { AuthDestination } from "@/components/auth/AuthDestination";
 import type { AuthMode } from "@/lib/validation/auth";
 
 const buttons = {
@@ -20,6 +21,8 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
   );
   const [email, setEmail] = useState("");
   const feedback = state.status !== "idle";
+
+  if (state.destination) return <AuthDestination href={state.destination} />;
 
   return (
     <form action={action} className="mt-5 space-y-4">
