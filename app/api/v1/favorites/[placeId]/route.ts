@@ -1,5 +1,8 @@
 import { removeFavorite } from "@/lib/favorites/favorites";
-import { favoriteHeaders, respondToFavorite } from "@/lib/favorites/response";
+import {
+  privateHeaders as favoriteHeaders,
+  authenticatedResponse,
+} from "@/lib/http/authenticated-response";
 import { fail } from "@/lib/http/fail";
 import { getRequestId } from "@/lib/http/requestId";
 import { placeIdSchema } from "@/lib/validation/places";
@@ -16,7 +19,7 @@ export async function DELETE(
       favoriteHeaders,
     );
 
-  return respondToFavorite(request, async (account, meta) => {
+  return authenticatedResponse(request, "favorit", async (account, meta) => {
     if (!(await removeFavorite(account.supabase, account.id, id.data))) {
       return fail(
         { code: "NOT_FOUND", message: "Favorit tidak ditemukan." },

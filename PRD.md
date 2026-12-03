@@ -195,7 +195,7 @@ Prioritas memakai MoSCoW: **M**ust / **S**hould / **C**ould.
 - [ ] `places.rating_avg` dan `places.rating_count` ter-update otomatis via trigger.
 - [ ] Ulasan baru tampil paling atas; menampilkan nama tampilan, rating, tanggal relatif.
 - [ ] Pengguna hanya bisa mengubah/menghapus ulasannya sendiri (ditegakkan RLS).
-- [ ] Konten kosong / rating di luar 1–5 ditolak dengan pesan validasi.
+- [ ] Rating wajib berupa bilangan 1–5. Rating tanpa teks diperbolehkan, dan teks lebih dari 500 karakter ditolak.
 
 ---
 

@@ -265,6 +265,8 @@ GET /api/v1/places?q=nasi&bbox=110.34,-7.82,110.40,-7.78&sort=rating&limit=3
 
 ### 3.4 `GET /places/{id}/reviews`
 
+Ulasan tempat aktif dapat dibaca oleh tamu. `is_mine` dihitung dari identitas terverifikasi jika sesi tersedia, dan respons memakai `Cache-Control: private, no-store`.
+
 | Param | Default | Keterangan |
 |---|---|---|
 | `limit` | 10 | maks 50 |
@@ -285,6 +287,7 @@ GET /api/v1/places?q=nasi&bbox=110.34,-7.82,110.40,-7.78&sort=rating&limit=3
     }
   ],
   "meta": {
+    "request_id": "…",
     "total": 18,
     "summary": { "avg": 4.6, "1": 0, "2": 1, "3": 2, "4": 5, "5": 10 },
     "limit": 10,
@@ -317,13 +320,13 @@ Satu ulasan per user per POI. Jika sudah ada → **update** (idempoten).
     "created_at": "2026-12-01T03:00:00Z",
     "updated_at": "2026-12-01T03:00:00Z"
   },
-  "meta": { "place_rating": { "avg": 4.5, "count": 19 } }
+  "meta": { "request_id": "…", "place_rating": { "avg": 4.5, "count": 19 } }
 }
 ```
 
 ### 3.6 `DELETE /reviews/{id}` 🔒
 
-`204 No Content`. Hanya pemilik (RLS). Rating POI otomatis dihitung ulang oleh trigger.
+`204 No Content` dengan `X-Request-ID`. Hanya pemilik (RLS). ID yang tidak ditemukan pada akun pemanggil menghasilkan `404`. Rating POI otomatis dihitung ulang oleh trigger.
 
 ---
 
@@ -672,7 +675,7 @@ export const reviewBodySchema = z.object({
 
 Implementasi: *sliding window* berbasis Postgres (`rate_limit_hits`) atau `@upstash/ratelimit` bila tersedia. Respons `429` menyertakan header `Retry-After`.
 
-Penerapan batas untuk favorit mengikuti M5-04.
+Penerapan batas untuk favorit dan ulasan mengikuti M5-04.
 
 ---
 

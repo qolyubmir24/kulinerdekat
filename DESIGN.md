@@ -325,13 +325,13 @@ StatsStrip menampilkan jumlah tempat makan, sel hotspot, sel sepi, jumlah klaste
 
 ### 4.8 StarRating
 
-- Interaktif (form): 5 bintang, hover preview, keyboard `←/→` untuk mengubah, `aria-label="Beri 4 dari 5 bintang"`.
+- Interaktif (form): 5 bintang dengan pilihan radio dan dukungan keyboard `←/→` untuk mengubah. Label pilihan, misalnya `aria-label="Beri 4 dari 5 bintang"`.
 - Read-only: bintang penuh + angka `4,6` (koma) + `(18)`.
 
 ### 4.9 ReviewForm
 
 - Textarea 96 px, counter `0/500`, tombol "Kirim ulasan" (disabled sampai rating dipilih).
-- Setelah sukses: kartu ulasan baru muncul di atas, toast "Ulasan tersimpan".
+- Setelah sukses, form menampilkan status "Ulasan tersimpan" dan rating tempat diperbarui. Daftar ulasan mengikuti M4-08.
 - Jika sudah pernah mengulas: form terisi dan tombol berubah "Perbarui ulasan".
 
 ### 4.10 State

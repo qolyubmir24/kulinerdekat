@@ -2,10 +2,11 @@ import { getVerifiedAccount } from "@/lib/auth/account";
 import { fail } from "@/lib/http/fail";
 import { getRequestId } from "@/lib/http/requestId";
 
-export const favoriteHeaders = { "Cache-Control": "private, no-store" };
+export const privateHeaders = { "Cache-Control": "private, no-store" };
 
-export async function respondToFavorite(
+export async function authenticatedResponse(
   request: Request,
+  resource: string,
   operation: (
     account: NonNullable<Awaited<ReturnType<typeof getVerifiedAccount>>>,
     meta: { request_id: string },
@@ -18,9 +19,9 @@ export async function respondToFavorite(
     );
     if (!account)
       return fail(
-        { code: "UNAUTHORIZED", message: "Masuk untuk mengakses favorit." },
+        { code: "UNAUTHORIZED", message: `Masuk untuk mengakses ${resource}.` },
         meta,
-        favoriteHeaders,
+        privateHeaders,
       );
     return await operation(account, meta);
   } catch (error) {
@@ -31,15 +32,18 @@ export async function respondToFavorite(
       error.code === "42501"
     ) {
       return fail(
-        { code: "FORBIDDEN", message: "Akses favorit ditolak." },
+        { code: "FORBIDDEN", message: `Akses ${resource} ditolak.` },
         meta,
-        favoriteHeaders,
+        privateHeaders,
       );
     }
     return fail(
-      { code: "INTERNAL_ERROR", message: "Favorit belum dapat diproses." },
+      {
+        code: "INTERNAL_ERROR",
+        message: `Permintaan ${resource} belum dapat diproses.`,
+      },
       meta,
-      favoriteHeaders,
+      privateHeaders,
     );
   }
 }

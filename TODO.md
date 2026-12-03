@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M4-07** — API ulasan + `ReviewForm` + `StarRating` — *Ref: PRD F8* (shaffanjani)
+1. [~] **M4-07** — API ulasan + `ReviewForm` + `StarRating` — *Ref: PRD F8* (qolyubmir24)
 2. [ ] **M4-08** — `ReviewList` + ringkasan rating + paginasi — *Ref: API §3.4* (auliacahaya)
 3. [ ] **M4-09** — Login gate + redirect `next` — *Ref: PRD F6* (shaffanjani)
 
@@ -153,7 +153,7 @@ M5-02. Endpoint `/masuk` masih placeholder sampai M4.
 | M4-04 | `GET|PATCH /profile` + halaman `/profil` | API §3.15–3.16 | qolyubmir24 | [x] | [#16](https://github.com/qolyubmir24/kulinerdekat/pull/16) |
 | M4-05 | API favorit + tombol hati (optimistic UI) | PRD F7 | qolyubmir24 | [x] | [#17](https://github.com/qolyubmir24/kulinerdekat/pull/17) |
 | M4-06 | Halaman `/favorit` (protected) | PRD F7 | qolyubmir24 | [x] | [#18](https://github.com/qolyubmir24/kulinerdekat/pull/18) |
-| M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | shaffanjani | [ ] | — |
+| M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | qolyubmir24 | [~] | — |
 | M4-08 | `ReviewList` + ringkasan rating + paginasi | API §3.4 | auliacahaya | [ ] | — |
 | M4-09 | Login gate + redirect `next` | PRD F6 | shaffanjani | [ ] | — |
 | M4-10 | Test integrasi trigger agregasi rating | DATABASE §4.5 | qolyubmir24 | [ ] | — |

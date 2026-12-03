@@ -1,5 +1,8 @@
 import { addFavorite, listFavorites } from "@/lib/favorites/favorites";
-import { favoriteHeaders, respondToFavorite } from "@/lib/favorites/response";
+import {
+  privateHeaders as favoriteHeaders,
+  authenticatedResponse,
+} from "@/lib/http/authenticated-response";
 import { toValidationError } from "@/lib/http/errors";
 import { fail } from "@/lib/http/fail";
 import { ok } from "@/lib/http/ok";
@@ -20,21 +23,25 @@ export async function GET(request: Request) {
       favoriteHeaders,
     );
 
-  return respondToFavorite(request, async ({ supabase, id }, meta) => {
-    const result = await listFavorites(supabase, id, query.data);
-    const { limit, offset } = query.data;
-    return ok(
-      result.data,
-      {
-        ...meta,
-        total: result.total,
-        limit,
-        offset,
-        has_more: offset + limit < result.total,
-      },
-      { headers: favoriteHeaders },
-    );
-  });
+  return authenticatedResponse(
+    request,
+    "favorit",
+    async ({ supabase, id }, meta) => {
+      const result = await listFavorites(supabase, id, query.data);
+      const { limit, offset } = query.data;
+      return ok(
+        result.data,
+        {
+          ...meta,
+          total: result.total,
+          limit,
+          offset,
+          has_more: offset + limit < result.total,
+        },
+        { headers: favoriteHeaders },
+      );
+    },
+  );
 }
 
 export async function POST(request: Request) {
@@ -48,30 +55,37 @@ export async function POST(request: Request) {
       favoriteHeaders,
     );
 
-  return respondToFavorite(request, async ({ supabase, id }, meta) => {
-    const favorite = await addFavorite(supabase, id, body.data.place_id);
-    if (!favorite)
-      return fail(
-        { code: "NOT_FOUND", message: "Tempat tidak ditemukan." },
+  return authenticatedResponse(
+    request,
+    "favorit",
+    async ({ supabase, id }, meta) => {
+      const favorite = await addFavorite(supabase, id, body.data.place_id);
+      if (!favorite)
+        return fail(
+          { code: "NOT_FOUND", message: "Tempat tidak ditemukan." },
+          meta,
+          favoriteHeaders,
+        );
+      if (favorite.status === "conflict")
+        return fail(
+          {
+            code: "CONFLICT",
+            message: "Favorit baru saja berubah. Coba lagi.",
+          },
+          meta,
+          favoriteHeaders,
+        );
+      return ok(
+        {
+          ...favorite.data,
+          created_at: new Date(favorite.data.created_at).toISOString(),
+        },
         meta,
-        favoriteHeaders,
+        {
+          status: favorite.status === "created" ? 201 : 200,
+          headers: favoriteHeaders,
+        },
       );
-    if (favorite.status === "conflict")
-      return fail(
-        { code: "CONFLICT", message: "Favorit baru saja berubah. Coba lagi." },
-        meta,
-        favoriteHeaders,
-      );
-    return ok(
-      {
-        ...favorite.data,
-        created_at: new Date(favorite.data.created_at).toISOString(),
-      },
-      meta,
-      {
-        status: favorite.status === "created" ? 201 : 200,
-        headers: favoriteHeaders,
-      },
-    );
-  });
+    },
+  );
 }

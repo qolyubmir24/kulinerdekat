@@ -7,7 +7,7 @@ import {
   Phone,
   Star,
 } from "lucide-react";
-import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { MiniMap } from "@/components/map/MiniMap";
 import { FavoriteButton } from "@/components/places/FavoriteButton";
@@ -31,7 +31,7 @@ function websiteHost(url: string): string | null {
   }
 }
 
-export function PlaceDetailView({ place, accountId }: { place: PlaceDetail; accountId: string | null }) {
+export function PlaceDetailView({ place, accountId, reviews }: { place: PlaceDetail; accountId: string | null; reviews: ReactNode }) {
   const hasRating = place.rating.count > 0;
   const price = place.price_level
     ? "Rp".repeat(Math.min(place.price_level, 4))
@@ -178,31 +178,7 @@ export function PlaceDetailView({ place, accountId }: { place: PlaceDetail; acco
             )}
           </section>
 
-          <section aria-labelledby="reviews-heading">
-            <h2 id="reviews-heading" className="mb-2 text-base font-semibold">
-              Ulasan pengguna
-            </h2>
-            {hasRating ? (
-              <p className="text-sm text-muted">
-                Rating {formatNumber(place.rating.avg)} dari{" "}
-                {formatNumber(place.rating.count, 0)} ulasan pengguna
-                KulinerDekat.
-              </p>
-            ) : (
-              <p className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-muted">
-                Belum ada ulasan.{" "}
-                <Link
-                  href={`/masuk?next=${encodeURIComponent(
-                    `/place/${place.id}`
-                  )}`}
-                  className="font-medium text-primary-700 hover:underline"
-                >
-                  Masuk
-                </Link>{" "}
-                untuk menulis ulasan pertama.
-              </p>
-            )}
-          </section>
+          {reviews}
 
           <p className="text-xs text-muted">
             Sumber data: {SOURCE_LABELS[place.source.name] ?? place.source.name}

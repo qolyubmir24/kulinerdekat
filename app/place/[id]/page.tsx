@@ -2,8 +2,10 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { PlaceDetailView } from "@/components/places/PlaceDetailView";
+import { ReviewSection } from "@/components/reviews/ReviewSection";
 import { getVerifiedAccount } from "@/lib/auth/account";
 import { getPlaceDetail } from "@/lib/places/detail";
 import { placeDetailQuerySchema, placeIdSchema } from "@/lib/validation/places";
@@ -46,7 +48,25 @@ export default async function PlacePage({
         <span className="text-sm font-bold tracking-tight">KulinerDekat</span>
       </header>
 
-      <PlaceDetailView place={place} accountId={account?.id ?? null} />
+      <PlaceDetailView
+        place={place}
+        accountId={account?.id ?? null}
+        reviews={
+          <Suspense
+            fallback={
+              <p role="status" className="text-sm text-muted">
+                Memuat ulasan…
+              </p>
+            }
+          >
+            <ReviewSection
+              placeId={place.id}
+              rating={place.rating}
+              account={account}
+            />
+          </Suspense>
+        }
+      />
     </div>
   );
 }
