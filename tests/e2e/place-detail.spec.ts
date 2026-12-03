@@ -47,13 +47,12 @@ test("favorit tanpa login diarahkan ke /masuk dengan next", async ({ page }) => 
     timeout: 30_000,
   });
 
-  await page
-    .getByRole("listitem")
-    .first()
-    .getByRole("link", { name: /^Lihat detail/ })
-    .click();
+  const firstCard = page.getByRole("listitem").first();
+  await expect(firstCard.getByRole("link", { name: /Simpan .* ke favorit/ })).toHaveAttribute("href", /^\/masuk\?next=%2Fplace%2F/);
+  await firstCard.getByRole("link", { name: /^Lihat detail/ }).click();
+  await expect(page).toHaveURL(/\/place\//, { timeout: 15_000 });
 
-  const favorite = page.getByRole("link", { name: /Simpan .* ke favorit/ });
+  const favorite = page.getByRole("main").getByRole("link", { name: /Simpan .* ke favorit/ });
   const href = await favorite.getAttribute("href");
   expect(href).toMatch(/^\/masuk\?next=%2Fplace%2F/);
 
