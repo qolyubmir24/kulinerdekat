@@ -331,8 +331,12 @@ StatsStrip menampilkan jumlah tempat makan, sel hotspot, sel sepi, jumlah klaste
 ### 4.9 ReviewForm
 
 - Textarea 96 px, counter `0/500`, tombol "Kirim ulasan" (disabled sampai rating dipilih).
-- Setelah sukses, form menampilkan status "Ulasan tersimpan" dan rating tempat diperbarui. Daftar ulasan mengikuti M4-08.
+- Setelah sukses, form menampilkan status "Ulasan tersimpan". Ringkasan rating dan daftar di halaman ikut diperbarui. Kiriman baru dari halaman lanjutan membawa pengguna kembali ke halaman pertama daftar.
 - Jika sudah pernah mengulas: form terisi dan tombol berubah "Perbarui ulasan".
+
+### Daftar ulasan dan ringkasan rating
+
+Tamu dan pengguna yang masuk dapat melihat rata-rata, jumlah ulasan, dan distribusi jumlah untuk setiap bintang. Daftar menampilkan nama penulis, rating, tanggal relatif, dan teks jika ada. Urutkan dari ulasan terbaru dengan 10 entri per halaman. Paginasi memakai parameter `review_page` dan mempertahankan koordinat yang sudah ada di URL detail. Jika sebuah halaman sudah kosong, sediakan tautan ke halaman terakhir yang tersedia.
 
 ### 4.10 State
 

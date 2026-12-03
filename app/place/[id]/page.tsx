@@ -9,6 +9,7 @@ import { ReviewSection } from "@/components/reviews/ReviewSection";
 import { getVerifiedAccount } from "@/lib/auth/account";
 import { getPlaceDetail } from "@/lib/places/detail";
 import { placeDetailQuerySchema, placeIdSchema } from "@/lib/validation/places";
+import { reviewPageSchema } from "@/lib/validation/reviews";
 
 // Status buka bergantung waktu sekarang → jangan di-prerender.
 export const dynamic = "force-dynamic";
@@ -30,6 +31,7 @@ export default async function PlacePage({
   const rawSearchParams = await searchParams;
   const parsedQuery = placeDetailQuerySchema.safeParse(rawSearchParams);
   const coordinates = parsedQuery.success ? parsedQuery.data : {};
+  const reviewPage = reviewPageSchema.safeParse(rawSearchParams.review_page);
 
   const account = await getVerifiedAccount().catch(() => null);
   const place = await getPlaceDetail(id, coordinates, account);
@@ -63,6 +65,8 @@ export default async function PlacePage({
               placeId={place.id}
               rating={place.rating}
               account={account}
+              page={reviewPage.success ? reviewPage.data : 1}
+              coordinates={coordinates}
             />
           </Suspense>
         }

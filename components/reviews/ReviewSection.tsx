@@ -1,19 +1,26 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { ReviewForm } from "@/components/reviews/ReviewForm";
+import { ReviewList, ReviewListLoading } from "@/components/reviews/ReviewList";
 import type { getVerifiedAccount } from "@/lib/auth/account";
 import { authPageHref } from "@/lib/auth/redirect";
 import { formatNumber } from "@/lib/geo/format";
 import { getOwnReview } from "@/lib/reviews/reviews";
+import type { PlaceDetailQuery } from "@/lib/validation/places";
 
 export async function ReviewSection({
   placeId,
   rating,
   account,
+  page,
+  coordinates,
 }: {
   placeId: string;
   rating: { avg: number; count: number };
   account: Awaited<ReturnType<typeof getVerifiedAccount>>;
+  page: number;
+  coordinates: PlaceDetailQuery;
 }) {
   const review =
     account &&
@@ -51,6 +58,21 @@ export async function ReviewSection({
           initial={review}
         />
       )}
+      <h3
+        id="review-list-heading"
+        tabIndex={-1}
+        className="mt-4 scroll-mt-20 text-sm font-semibold"
+      >
+        Daftar ulasan
+      </h3>
+      <Suspense key={page} fallback={<ReviewListLoading />}>
+        <ReviewList
+          placeId={placeId}
+          page={page}
+          coordinates={coordinates}
+          account={account}
+        />
+      </Suspense>
     </section>
   );
 }

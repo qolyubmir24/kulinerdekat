@@ -1,7 +1,9 @@
 import { z } from "zod";
 
 export const REVIEW_BODY_LIMIT = 500;
+export const REVIEW_PAGE_SIZE = 10;
 export const REVIEW_RATINGS = [1, 2, 3, 4, 5] as const;
+const MAX_REVIEW_OFFSET = 2_147_483_647;
 
 export const reviewBodySchema = z.strictObject({
   rating: z.number().int().min(1).max(5),
@@ -17,7 +19,13 @@ export const reviewBodySchema = z.strictObject({
 });
 
 export const reviewQuerySchema = z.strictObject({
-  limit: z.coerce.number().int().min(1).max(50).default(10),
-  offset: z.coerce.number().int().min(0).max(2_147_483_647).default(0),
+  limit: z.coerce.number().int().min(1).max(50).default(REVIEW_PAGE_SIZE),
+  offset: z.coerce.number().int().min(0).max(MAX_REVIEW_OFFSET).default(0),
   sort: z.enum(["recent", "rating_desc", "rating_asc"]).default("recent"),
 });
+
+export const reviewPageSchema = z
+  .string()
+  .regex(/^[1-9]\d*$/)
+  .transform(Number)
+  .pipe(z.int().max(Math.floor(MAX_REVIEW_OFFSET / REVIEW_PAGE_SIZE) + 1));

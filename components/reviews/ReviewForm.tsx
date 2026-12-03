@@ -72,13 +72,23 @@ export function ReviewForm({
       );
       if (!result.success)
         throw new Error("Ulasan belum dapat dikonfirmasi. Muat ulang halaman.");
-      return result.data.data;
+      return { review: result.data.data, created: response.status === 201 };
     },
-    onSuccess(review) {
+    onSuccess(result) {
+      const review = result?.review;
       setReviewId(review?.id ?? null);
       setRating(review?.rating ?? 0);
       setBody(review?.body ?? "");
       setFeedback(review ? "Ulasan tersimpan." : "Ulasan dihapus.");
+      if (result?.created) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("review_page")) {
+          params.delete("review_page");
+          const query = params.size ? `?${params}` : "";
+          router.replace(`/place/${placeId}${query}#review-list-heading`);
+          return;
+        }
+      }
       router.refresh();
     },
   });

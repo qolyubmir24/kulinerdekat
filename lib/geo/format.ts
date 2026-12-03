@@ -37,3 +37,26 @@ const analysisDateFormat = new Intl.DateTimeFormat("id-ID", {
 export function formatAnalysisTime(timestamp: string): string {
   return `${analysisDateFormat.format(new Date(timestamp))} WIB`;
 }
+
+const relativeTimeFormat = new Intl.RelativeTimeFormat("id-ID", {
+  numeric: "auto",
+});
+const relativeUnits = [
+  ["year", 365 * 86_400],
+  ["month", 30 * 86_400],
+  ["day", 86_400],
+  ["hour", 3_600],
+  ["minute", 60],
+] as const;
+
+export function formatRelativeTime(timestamp: string, now: number): string {
+  const secondsAgo = Math.floor((now - Date.parse(timestamp)) / 1000);
+  for (const [unit, secondsPerUnit] of relativeUnits) {
+    if (secondsAgo >= secondsPerUnit)
+      return relativeTimeFormat.format(
+        -Math.floor(secondsAgo / secondsPerUnit),
+        unit,
+      );
+  }
+  return "Baru saja";
+}

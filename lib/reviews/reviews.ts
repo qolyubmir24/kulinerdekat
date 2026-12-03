@@ -65,7 +65,8 @@ export async function listReviews(
         .eq("rating", rating),
     ),
   ]);
-  if (rows.error) throw rows.error;
+  const outOfRange = offset > 0 && rows.error?.code === "PGRST103";
+  if (rows.error && !outOfRange) throw rows.error;
   const distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   for (const [index, rating] of REVIEW_RATINGS.entries()) {
     const { count, error } = counts[index];
@@ -73,7 +74,8 @@ export async function listReviews(
     distribution[rating] = count ?? 0;
   }
 
-  const ids = [...new Set(rows.data.map(({ user_id }) => user_id))];
+  const entries = rows.data ?? [];
+  const ids = [...new Set(entries.map(({ user_id }) => user_id))];
   const authors = new Map<
     string,
     { display_name: string; avatar_url: string | null }
@@ -87,7 +89,7 @@ export async function listReviews(
     for (const { id, ...author } of data) authors.set(id, author);
   }
   return {
-    data: rows.data.map(({ user_id, ...row }) => ({
+    data: entries.map(({ user_id, ...row }) => ({
       ...serializeReview(row),
       author: authors.get(user_id) ?? {
         display_name: "Pengguna KulinerDekat",
@@ -95,7 +97,8 @@ export async function listReviews(
       },
       is_mine: user_id === viewerId,
     })),
-    total: rows.count ?? 0,
+    // PostgREST can reject an offset made stale by deleted reviews.
+    total: rows.count ?? (outOfRange ? place.count : 0),
     summary: { avg: place.avg, ...distribution },
   };
 }
