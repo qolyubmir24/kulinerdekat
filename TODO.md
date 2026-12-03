@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
-> **Milestone aktif:** M4 — Akun (implementasi M3 selesai; M1 menunggu keputusan target data)
-> **Progress:** 56 / 66 task selesai
+> **Milestone aktif:** M5 — Polish & Rilis (M4 selesai; M1 menunggu keputusan target data)
+> **Progress:** 57 / 66 task selesai
 > **Diperbarui:** 3 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -40,9 +40,9 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [~] **M4-10** — Test integrasi trigger agregasi rating — *Ref: DATABASE §4.5* (qolyubmir24)
-2. [ ] **M5-01** — Audit a11y (axe) + fallback daftar untuk peta — *Ref: DESIGN §7* (auliacahaya)
-3. [ ] **M5-02** — Lighthouse perf & a11y ≥ 90, LCP < 2,5 s — *Ref: PRD §8* (auliacahaya)
+1. [ ] **M5-01** — Audit a11y (axe) + fallback daftar untuk peta — *Ref: DESIGN §7* (auliacahaya)
+2. [ ] **M5-02** — Lighthouse perf & a11y ≥ 90, LCP < 2,5 s — *Ref: PRD §8* (auliacahaya)
+3. [ ] **M5-03** — State offline, error boundary, toast — *Ref: DESIGN §4.10* (auliacahaya)
 
 ---
 
@@ -154,7 +154,7 @@ M5-02.
 | M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | qolyubmir24 | [x] | [#19](https://github.com/qolyubmir24/kulinerdekat/pull/19) |
 | M4-08 | `ReviewList` + ringkasan rating + paginasi | API §3.4 | qolyubmir24 | [x] | [#20](https://github.com/qolyubmir24/kulinerdekat/pull/20) |
 | M4-09 | Login gate + redirect `next` | PRD F6 | qolyubmir24 | [x] | [#21](https://github.com/qolyubmir24/kulinerdekat/pull/21) |
-| M4-10 | Test integrasi trigger agregasi rating | DATABASE §4.5 | qolyubmir24 | [~] | — |
+| M4-10 | Test integrasi trigger agregasi rating | DATABASE §4.5 | qolyubmir24 | [x] | [#22](https://github.com/qolyubmir24/kulinerdekat/pull/22) |
 
 **Kriteria selesai M4:** F6–F8 lulus; rating POI berubah otomatis setelah ulasan.
 
@@ -221,3 +221,4 @@ Format:
 | 2026-12-03 | M4-07 · API ulasan dan form rating untuk kirim, perbarui, dan hapus ulasan sendiri. Uji keyboard, kiriman ulang tanpa duplikat, perubahan ringkasan, dan hapus lulus pada 360 px dan 1280 px dengan backend tiruan. | [#19](https://github.com/qolyubmir24/kulinerdekat/pull/19) |
 | 2026-12-03 | M4-08 · Daftar ulasan terbaru dan distribusi rating dengan paginasi 10 entri. Uji 360 px dan 1280 px dengan backend tiruan lulus, termasuk kirim/hapus, halaman kedaluwarsa, dan pemulihan saat gagal memuat. | [#20](https://github.com/qolyubmir24/kulinerdekat/pull/20) |
 | 2026-12-03 | M4-09 · Gerbang sesi Favorit dan Profil, pengalihan ke tujuan lokal dengan query dan bagian ulasan, serta fallback peta. Alur kata sandi dan callback email lulus pada 360 px dan 1280 px dengan backend tiruan. | [#21](https://github.com/qolyubmir24/kulinerdekat/pull/21) |
+| 2026-12-03 | M4-10 · Tes trigger agregasi dan RLS lulus dua kali di PostgreSQL 17 Supabase. Pembulatan, kiriman ganda, penolakan edit/hapus oleh akun lain, dan pengembalian agregat ke nol diverifikasi. Fixture dibatalkan. | [#22](https://github.com/qolyubmir24/kulinerdekat/pull/22) |
