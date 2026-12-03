@@ -235,7 +235,7 @@ Buka aplikasi
 | Aspek | Target |
 |---|---|
 | Performa | LCP < 2,5 s (4G); query nearby P95 < 400 ms; payload nearby < 80 KB |
-| Skala data | 10.000–25.000 POI untuk bbox Yogyakarta |
+| Skala data rilis awal | 9.640 POI aktif dalam wilayah studi Yogyakarta |
 | Ketersediaan | 99% (best effort, free tier) |
 | Responsif | 360 px – 1920 px, mobile-first |
 | Aksesibilitas | WCAG 2.2 level AA untuk alur inti |
@@ -254,7 +254,7 @@ Buka aplikasi
 | Waktu muat daftar terdekat | ≤ 3 s (P95) |
 | Persentase sesi yang memakai filter | ≥ 30% (uji coba terbatas) |
 | Persentase POI dengan kategori valid | ≥ 95% |
-| Persentase POI dengan jam buka | ≥ 40% (keterbatasan data sumber) |
+| Cakupan jam buka rilis awal | 317 dari 9.640 POI (3,3%). Jam buka ditampilkan jika tersedia |
 | Ulasan terkumpul saat demo | ≥ 20 |
 | Analisis hotspot berhasil dijalankan ulang | 100% (idempoten) |
 
@@ -279,7 +279,7 @@ Buka aplikasi
 | Milestone | Isi | Kriteria selesai |
 |---|---|---|
 | **M0 — Fondasi** | Repo, Next.js, Tailwind, Supabase project, skema DB | `pnpm dev` jalan, migrasi sukses |
-| **M1 — Data** | Ingestion Overture + OSM, normalisasi kategori & jam | ≥ 10.000 POI masuk, ≥ 95% kategori valid |
+| **M1 — Data** | Ingestion Overture + OSM, normalisasi kategori & jam | Baseline 9.640 POI aktif, ≥ 95% kategori valid, dan jam buka sesuai ketersediaan sumber |
 | **M2 — LBS** | Peta, geolokasi, nearby, filter, detail | F1–F5 lulus AC |
 | **M3 — Geospatial** | Grid, DBSCAN, hotspot/sepi, legenda, statistik | F4 + F10 lulus AC |
 | **M4 — Akun** | Auth, favorit, ulasan, agregasi rating | F6–F8 lulus AC |

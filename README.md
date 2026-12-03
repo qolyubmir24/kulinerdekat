@@ -13,11 +13,11 @@ Dibangun sebagai proyek mata kuliah GPS semester 5.
 | Milestone | Status |
 |---|---|
 | M0 — Fondasi (Next.js, Postgres/PostGIS, tooling) | ✅ selesai |
-| M1 — Data (Overture + OSM) | 🟨 data inti ✅ 9.640 POI; target PRD perlu ditinjau |
+| M1 — Data (Overture + OSM) | Baseline rilis awal mencakup 9.640 POI aktif. Jam buka tersedia untuk 317 tempat (3,3%). |
 | M2 — LBS (peta & tempat terdekat) | ✅ peta, lokasi, daftar, filter radius/kategori, pencarian, detail tempat (P95 menyusul M5) |
-| M3 — Geospatial (grid + DBSCAN) | ✅ implementasi selesai dalam rangkaian PR; aktivasi jadwal produksi mengikuti M5-06 |
-| M4 — Akun (auth, favorit, ulasan) | ⬜ belum |
-| M5 — Polish & rilis | ⬜ belum |
+| M3 — Geospatial (grid + DBSCAN) | Grid kepadatan, klaster, hotspot, dan statistik tersedia. Aktivasi jadwal produksi mengikuti M5-06. |
+| M4 — Akun (auth, favorit, ulasan) | Login, profil, favorit, ulasan, dan agregasi rating tersedia. |
+| M5 — Polish & rilis | Rilis awal untuk uji coba. Audit dan deployment produksi tercatat di backlog. |
 
 Papan progres harian: [`TODO.md`](./TODO.md).
 

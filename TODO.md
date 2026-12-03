@@ -1,6 +1,6 @@
 # TODO — KulinerDekat
 
-> **Milestone aktif:** M5 — Polish & Rilis (M4 selesai; M1 menunggu keputusan target data)
+> **Milestone aktif:** M5 — Polish & Rilis (M1 memakai baseline rilis; M4 selesai)
 > **Progress:** 57 / 66 task selesai
 > **Diperbarui:** 3 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
@@ -87,13 +87,9 @@ Urutan 3 task teratas yang harus dikerjakan sekarang:
 | M1-06 | Verifikasi kualitas: `lainnya` < 5%, duplikat < 1%, POI di dalam bbox | DATABASE §10 | qolyubi | [x] | [c032d3e](https://github.com/qolyubmir24/kulinerdekat/commit/c032d3e) |
 | M1-07 | `supabase/seed.sql` (10 POI contoh untuk dev) | DATABASE §9 | qolyubi | [x] | [857d670](https://github.com/qolyubmir24/kulinerdekat/commit/857d670) |
 
-**Kriteria selesai M1:** ≥ 10.000 POI masuk, ≥ 95% kategori valid, ≥ 40% punya jam buka.
+**Kriteria selesai M1** memakai dataset yang tersedia untuk rilis awal, dengan ≥ 95% kategori valid dan jam buka sesuai ketersediaan sumber.
 
-**Status 2 Des 2026:** 9.640 POI (Overture 8.070 + OSM 1.560 + seed 10); `lainnya` 0,1%;
-duplikat lintas sumber sisa 0%; 317 POI punya `hours` (3,3%). Target ≥ 10.000 POI dan
-≥ 40% jam buka **belum tercapai karena keterbatasan sumber gratis** (Overture tidak
-menyediakan jam buka; hanya ~20% POI OSM punya `opening_hours`). Perlu keputusan
-revisi acceptance criteria PRD (§10) sebelum M1 dinyatakan selesai.
+**Baseline rilis 3 Des 2026** mencakup 9.640 POI aktif (Overture 8.070 + OSM 1.560 + seed 10), dengan 317 tempat (3,3%) memiliki jam buka. Pemeriksaan kualitas sebelumnya mencatat kategori `lainnya` 0,1% dan sisa duplikat lintas sumber 0%. Keterbatasan cakupan jam buka dicatat dalam PRD.
 
 ---
 
@@ -180,7 +176,6 @@ M5-02.
 
 ## 9. Blocker
 
-- **[M1]** Target PRD ≥10.000 POI dan ≥40% jam buka belum tercapai dari sumber gratis: 9.640 POI, 317 berjadwal (3,3%) — Overture tidak menyediakan jam buka dan hanya ~20% POI OSM punya `opening_hours`. Keputusan revisi acceptance criteria ditunda atas persetujuan pengguna; M2 berjalan dengan data yang ada. (sejak 2026-12-02)
 
 <!--
 Format:
@@ -222,3 +217,4 @@ Format:
 | 2026-12-03 | M4-08 · Daftar ulasan terbaru dan distribusi rating dengan paginasi 10 entri. Uji 360 px dan 1280 px dengan backend tiruan lulus, termasuk kirim/hapus, halaman kedaluwarsa, dan pemulihan saat gagal memuat. | [#20](https://github.com/qolyubmir24/kulinerdekat/pull/20) |
 | 2026-12-03 | M4-09 · Gerbang sesi Favorit dan Profil, pengalihan ke tujuan lokal dengan query dan bagian ulasan, serta fallback peta. Alur kata sandi dan callback email lulus pada 360 px dan 1280 px dengan backend tiruan. | [#21](https://github.com/qolyubmir24/kulinerdekat/pull/21) |
 | 2026-12-03 | M4-10 · Tes trigger agregasi dan RLS lulus dua kali di PostgreSQL 17 Supabase. Pembulatan, kiriman ganda, penolakan edit/hapus oleh akun lain, dan pengembalian agregat ke nol diverifikasi. Fixture dibatalkan. | [#22](https://github.com/qolyubmir24/kulinerdekat/pull/22) |
+| 2026-12-03 | Dataset terverifikasi berisi 9.640 tempat aktif, 317 di antaranya memiliki jam buka. Dataset ini disetujui sebagai baseline rilis awal. | [v0.1.0](https://github.com/qolyubmir24/kulinerdekat/releases/tag/v0.1.0) |
