@@ -319,6 +319,16 @@ create trigger reviews_refresh_rating
   for each row execute function public.refresh_place_rating();
 ```
 
+**Tes integrasi agregasi rating**
+
+Jalankan [`review-rating.sql`](./tests/integration/review-rating.sql) dengan role pemilik pada database yang sudah dimigrasi dan memiliki kategori `kafe` dari seed.
+
+```bash
+psql -X -v ON_ERROR_STOP=1 --dbname="$DATABASE_URL" --file=tests/integration/review-rating.sql
+```
+
+Tes beralih ke role `authenticated` dan `anon` untuk memeriksa agregasi dan RLS. Fixture akun, tempat, dan ulasan dibatalkan dengan `ROLLBACK`.
+
 ### 4.6 `analysis_runs`
 
 ```sql

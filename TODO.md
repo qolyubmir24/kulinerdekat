@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M4-10** — Test integrasi trigger agregasi rating — *Ref: DATABASE §4.5* (qolyubmir24)
+1. [~] **M4-10** — Test integrasi trigger agregasi rating — *Ref: DATABASE §4.5* (qolyubmir24)
 2. [ ] **M5-01** — Audit a11y (axe) + fallback daftar untuk peta — *Ref: DESIGN §7* (auliacahaya)
 3. [ ] **M5-02** — Lighthouse perf & a11y ≥ 90, LCP < 2,5 s — *Ref: PRD §8* (auliacahaya)
 
@@ -154,7 +154,7 @@ M5-02.
 | M4-07 | API ulasan + `ReviewForm` + `StarRating` | PRD F8 | qolyubmir24 | [x] | [#19](https://github.com/qolyubmir24/kulinerdekat/pull/19) |
 | M4-08 | `ReviewList` + ringkasan rating + paginasi | API §3.4 | qolyubmir24 | [x] | [#20](https://github.com/qolyubmir24/kulinerdekat/pull/20) |
 | M4-09 | Login gate + redirect `next` | PRD F6 | qolyubmir24 | [x] | [#21](https://github.com/qolyubmir24/kulinerdekat/pull/21) |
-| M4-10 | Test integrasi trigger agregasi rating | DATABASE §4.5 | qolyubmir24 | [ ] | — |
+| M4-10 | Test integrasi trigger agregasi rating | DATABASE §4.5 | qolyubmir24 | [~] | — |
 
 **Kriteria selesai M4:** F6–F8 lulus; rating POI berubah otomatis setelah ulasan.
 
