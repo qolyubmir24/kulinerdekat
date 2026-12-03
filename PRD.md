@@ -171,6 +171,7 @@ Prioritas memakai MoSCoW: **M**ust / **S**hould / **C**ould.
 - [ ] Registrasi & login via email + password (Supabase Auth), plus opsi *magic link*.
 - [ ] Sesi persist antar-refresh; logout menghapus sesi.
 - [ ] Halaman terproteksi (`/favorit`) mengarahkan ke `/masuk` bila belum login.
+- [ ] Seusai masuk, pengguna kembali ke tujuan lokal dari parameter `next`, termasuk posisi daftar atau bagian ulasan. Jika tujuan tidak valid, aplikasi membuka peta.
 - [ ] Nama tampilan default = bagian lokal email; dapat diubah di halaman profil.
 - [ ] Validasi: email format valid, password minimal 8 karakter.
 - [ ] Pesan error tidak membocorkan apakah email terdaftar.

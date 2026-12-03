@@ -6,6 +6,7 @@ import { ReviewList, ReviewListLoading } from "@/components/reviews/ReviewList";
 import type { getVerifiedAccount } from "@/lib/auth/account";
 import { authPageHref } from "@/lib/auth/redirect";
 import { formatNumber } from "@/lib/geo/format";
+import { placeDetailHref } from "@/lib/places/detail-href";
 import { getOwnReview } from "@/lib/reviews/reviews";
 import type { PlaceDetailQuery } from "@/lib/validation/places";
 
@@ -22,6 +23,10 @@ export async function ReviewSection({
   page: number;
   coordinates: PlaceDetailQuery;
 }) {
+  const loginHref = authPageHref(
+    "/masuk",
+    placeDetailHref(placeId, coordinates, page, "reviews-heading"),
+  );
   const review =
     account &&
     (await getOwnReview(account.supabase, account.id, placeId).catch(
@@ -42,7 +47,7 @@ export async function ReviewSection({
       </p>
       {!account ? (
         <Link
-          href={authPageHref("/masuk", `/place/${placeId}#reviews-heading`)}
+          href={loginHref}
           className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-primary-700 underline focus-visible:outline-2 focus-visible:outline-primary-500"
         >
           Masuk untuk menulis ulasan
@@ -56,6 +61,12 @@ export async function ReviewSection({
           key={`${account.id}:${placeId}`}
           placeId={placeId}
           initial={review}
+          loginHref={loginHref}
+          firstPageHref={
+            page > 1
+              ? placeDetailHref(placeId, coordinates, 1, "review-list-heading")
+              : undefined
+          }
         />
       )}
       <h3

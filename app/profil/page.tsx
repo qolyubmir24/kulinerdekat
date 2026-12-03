@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
 import { ProfileForm } from "@/components/auth/ProfileForm";
 import { SiteHeader } from "@/components/ui/SiteHeader";
-import { getVerifiedAccount } from "@/lib/auth/account";
-import { authPageHref } from "@/lib/auth/redirect";
+import { getProtectedPageAccount } from "@/lib/auth/account";
 import { formatNumber } from "@/lib/geo/format";
 import { readProfile } from "@/lib/profile/profile";
 
 export const metadata: Metadata = { title: "Profil" };
 
 export default async function ProfilePage() {
-  const account = await getVerifiedAccount().catch(() => undefined);
-  if (account === null) redirect(authPageHref("/masuk", "/profil"));
+  const account = await getProtectedPageAccount("/profil");
 
   const profile =
     account &&

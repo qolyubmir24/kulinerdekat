@@ -6,7 +6,6 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 
 import { StarRating } from "@/components/reviews/StarRating";
-import { authPageHref } from "@/lib/auth/redirect";
 import { REVIEW_BODY_LIMIT, reviewBodySchema } from "@/lib/validation/reviews";
 
 const savedReviewSchema = z.object({
@@ -21,9 +20,13 @@ type OwnReview = z.infer<typeof savedReviewSchema>["data"];
 export function ReviewForm({
   placeId,
   initial,
+  loginHref,
+  firstPageHref,
 }: {
   placeId: string;
   initial: OwnReview | null;
+  loginHref: string;
+  firstPageHref?: string;
 }) {
   const router = useRouter();
   const [reviewId, setReviewId] = useState(initial?.id ?? null);
@@ -58,9 +61,7 @@ export function ReviewForm({
           : { method: "DELETE" },
       );
       if (response.status === 401) {
-        router.push(
-          authPageHref("/masuk", `/place/${placeId}#reviews-heading`),
-        );
+        router.push(loginHref);
         throw new Error("Sesi berakhir. Masuk kembali untuk melanjutkan.");
       }
       if (!response.ok && (saving || response.status !== 404))
@@ -80,16 +81,8 @@ export function ReviewForm({
       setRating(review?.rating ?? 0);
       setBody(review?.body ?? "");
       setFeedback(review ? "Ulasan tersimpan." : "Ulasan dihapus.");
-      if (result?.created) {
-        const params = new URLSearchParams(window.location.search);
-        if (params.has("review_page")) {
-          params.delete("review_page");
-          const query = params.size ? `?${params}` : "";
-          router.replace(`/place/${placeId}${query}#review-list-heading`);
-          return;
-        }
-      }
-      router.refresh();
+      if (result?.created && firstPageHref) router.replace(firstPageHref);
+      else router.refresh();
     },
   });
 

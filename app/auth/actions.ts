@@ -40,8 +40,10 @@ export async function authenticate(
       field: "password",
     };
 
-  const target = form.get("next");
-  const next = safeNext(typeof target === "string" ? target : null);
+  const targets = form.getAll("next");
+  const next = safeNext(
+    targets.length === 1 && typeof targets[0] === "string" ? targets[0] : null,
+  );
   let signedIn = false;
   try {
     const { auth } = await getSupabaseServerClient();

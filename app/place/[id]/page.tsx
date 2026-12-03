@@ -8,6 +8,7 @@ import { PlaceDetailView } from "@/components/places/PlaceDetailView";
 import { ReviewSection } from "@/components/reviews/ReviewSection";
 import { getVerifiedAccount } from "@/lib/auth/account";
 import { getPlaceDetail } from "@/lib/places/detail";
+import { placeDetailHref } from "@/lib/places/detail-href";
 import { placeDetailQuerySchema, placeIdSchema } from "@/lib/validation/places";
 import { reviewPageSchema } from "@/lib/validation/reviews";
 
@@ -32,6 +33,7 @@ export default async function PlacePage({
   const parsedQuery = placeDetailQuerySchema.safeParse(rawSearchParams);
   const coordinates = parsedQuery.success ? parsedQuery.data : {};
   const reviewPage = reviewPageSchema.safeParse(rawSearchParams.review_page);
+  const page = reviewPage.success ? reviewPage.data : 1;
 
   const account = await getVerifiedAccount().catch(() => null);
   const place = await getPlaceDetail(id, coordinates, account);
@@ -53,6 +55,7 @@ export default async function PlacePage({
       <PlaceDetailView
         place={place}
         accountId={account?.id ?? null}
+        detailHref={placeDetailHref(place.id, coordinates, page)}
         reviews={
           <Suspense
             fallback={
@@ -65,7 +68,7 @@ export default async function PlacePage({
               placeId={place.id}
               rating={place.rating}
               account={account}
-              page={reviewPage.success ? reviewPage.data : 1}
+              page={page}
               coordinates={coordinates}
             />
           </Suspense>

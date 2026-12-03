@@ -233,7 +233,7 @@ Transisi 220 ms `cubic-bezier(.32,.72,0,1)`. Peta tetap bisa digeser saat sheet 
 | Status buka | Badge hanya tampil bila `is_open_now` bukan `null`; `null` ≠ tutup |
 | Jarak | Hanya tampil bila `?lat=&lng=` tersedia; format sama dengan PlaceCard |
 | Aksi utama | `Rute` = tautan eksternal Google Maps (`target="_blank"`, `rel="noopener noreferrer"`) |
-| Favorit | Tombol hati di kartu dan detail. Tamu diarahkan ke `/masuk?next=/place/{id}`. Untuk pengguna yang masuk, ikon berubah saat request dikirim dan kembali ke status sebelumnya jika gagal. |
+| Favorit | Tombol hati di kartu dan detail. Tamu diarahkan ke `/masuk` dengan `next` yang menyimpan URL detail. Untuk pengguna yang masuk, ikon berubah saat request dikirim dan kembali ke status sebelumnya jika gagal. |
 | Mini-map | Leaflet dimuat dinamis (`ssr:false`), tanpa zoom control & scroll wheel, attribution tetap tampil |
 | 404 | Id tidak valid/tidak aktif → halaman "Tempat tidak ditemukan" + tautan kembali ke peta |
 
@@ -353,6 +353,8 @@ Tamu dan pengguna yang masuk dapat melihat rata-rata, jumlah ulasan, dan distrib
 ### 4.11 UserMenu
 
 Header menampilkan tombol **Masuk** bagi tamu. Pengguna dengan sesi aktif melihat ikon akun, dengan nama tampilan di layar lebar. Buka ikon untuk membaca nama dan memilih **Keluar**. Tombol keluar dinonaktifkan saat diproses, dan kegagalan ditampilkan di dalam panel. Keluar menutup sesi pada browser saat ini dan membuka kembali peta dalam mode tamu.
+
+Tamu yang membuka favorit atau profil diarahkan ke **Masuk**. Setelah masuk lewat kata sandi atau tautan email, halaman kembali ke tujuan lokal di `next`. Aksi ulasan dari halaman detail menyimpan posisi ulasan, dan daftar favorit menyimpan offset. Tujuan kosong atau tidak valid kembali ke peta.
 
 ### 4.12 Profil
 

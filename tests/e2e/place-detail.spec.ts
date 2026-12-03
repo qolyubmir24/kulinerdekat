@@ -41,7 +41,7 @@ test("membuka detail tempat dari kartu daftar", async ({ page }) => {
   expect(pageErrors).toEqual([]);
 });
 
-test("favorit tanpa login diarahkan ke /masuk dengan next", async ({ page }) => {
+test("favorit dan ulasan membawa posisi halaman detail ke Masuk", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText(/\d+ tempat dalam/)).toBeVisible({
     timeout: 30_000,
@@ -52,12 +52,21 @@ test("favorit tanpa login diarahkan ke /masuk dengan next", async ({ page }) => 
   await firstCard.getByRole("link", { name: /^Lihat detail/ }).click();
   await expect(page).toHaveURL(/\/place\//, { timeout: 15_000 });
 
-  const favorite = page.getByRole("main").getByRole("link", { name: /Simpan .* ke favorit/ });
-  const href = await favorite.getAttribute("href");
-  expect(href).toMatch(/^\/masuk\?next=%2Fplace%2F/);
+  const detail = new URL(page.url());
+  detail.search = "lat=-7.7956&lng=110.3695&review_page=2";
+  await page.goto(detail.href);
+  const destination = `${detail.pathname}${detail.search}`;
 
+  const review = page.getByRole("link", { name: "Masuk untuk menulis ulasan" });
+  await expect(review).toBeVisible();
+  const reviewHref = new URL((await review.getAttribute("href"))!, detail);
+  expect(reviewHref.searchParams.get("next")).toBe(`${destination}#reviews-heading`);
+
+  const favorite = page.getByRole("main").getByRole("link", { name: /Simpan .* ke favorit/ });
   await favorite.click();
-  await expect(page).toHaveURL(/\/masuk\?next=/, { timeout: 15_000 });
+  await expect(page).toHaveURL((url) =>
+    url.pathname === "/masuk" && url.searchParams.get("next") === destination,
+  { timeout: 15_000 });
   await expect(page.getByRole("heading", { name: "Masuk" })).toBeVisible();
   await expect(page.getByLabel("Kata sandi")).toBeVisible();
 });

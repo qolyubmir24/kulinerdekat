@@ -21,7 +21,8 @@ export function safeNext(value: string | null | undefined): string {
     if (
       url.origin !== localOrigin ||
       decodedPath.startsWith("//") ||
-      hasUnsafeCharacters(decodedPath)
+      hasUnsafeCharacters(decodedPath) ||
+      /^\/(?:masuk|daftar|auth\/callback)\/?$/i.test(decodedPath)
     )
       return "/";
     return `${url.pathname}${url.search}${url.hash}`;
@@ -56,7 +57,8 @@ export function authPageHref(
   mode?: "magic",
 ): string {
   const params = new URLSearchParams();
-  if (next !== "/") params.set("next", next);
+  const destination = safeNext(next);
+  if (destination !== "/") params.set("next", destination);
   if (mode) params.set("mode", mode);
   return params.size ? `${path}?${params}` : path;
 }

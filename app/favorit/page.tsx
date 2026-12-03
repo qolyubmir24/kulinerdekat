@@ -4,8 +4,7 @@ import { redirect } from "next/navigation";
 import { FavoriteList } from "@/components/places/FavoriteList";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { FAVORITES_PAGE_SIZE, favoritesHref } from "@/lib/api/favorites";
-import { getVerifiedAccount } from "@/lib/auth/account";
-import { authPageHref } from "@/lib/auth/redirect";
+import { getProtectedPageAccount } from "@/lib/auth/account";
 import { listFavorites } from "@/lib/favorites/favorites";
 import { favoritesQuerySchema } from "@/lib/validation/favorites";
 
@@ -24,8 +23,7 @@ export default async function FavoritesPage({
   if (!query.success) redirect("/favorit");
   const { offset } = query.data;
 
-  const account = await getVerifiedAccount().catch(() => undefined);
-  if (account === null) redirect(authPageHref("/masuk", favoritesHref(offset)));
+  const account = await getProtectedPageAccount(favoritesHref(offset));
   const page =
     account &&
     (await listFavorites(account.supabase, account.id, query.data).catch(

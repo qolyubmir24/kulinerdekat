@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 
+import { authPageHref } from "@/lib/auth/redirect";
 import {
   DISPLAY_NAME_LIMIT,
   profilePatchSchema,
@@ -30,10 +31,12 @@ export function ProfileForm({ displayName }: { displayName: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ display_name }),
       });
-      if (response.status === 401)
+      if (response.status === 401) {
+        router.push(authPageHref("/masuk", "/profil"));
         throw new Error(
           "Sesi berakhir. Masuk kembali untuk menyimpan perubahan.",
         );
+      }
       if (!response.ok) throw new Error("Nama belum tersimpan. Coba lagi.");
 
       const payload = savedProfile.safeParse(

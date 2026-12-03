@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { AuthForm } from "@/components/auth/AuthForm";
+import { getVerifiedAccount } from "@/lib/auth/account";
 import { authPageHref, safeNext } from "@/lib/auth/redirect";
 import type { AuthMode } from "@/lib/validation/auth";
 
@@ -24,6 +26,8 @@ export async function AuthScreen({
   const next = safeNext(
     typeof search.next === "string" ? search.next : undefined,
   );
+  if (await getVerifiedAccount().catch(() => null)) redirect(next);
+
   const mode: AuthMode = signup
     ? "signup"
     : search.mode === "magic"

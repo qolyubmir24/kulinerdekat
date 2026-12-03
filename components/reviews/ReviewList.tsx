@@ -7,6 +7,7 @@ import {
   formatNumber,
   formatRelativeTime,
 } from "@/lib/geo/format";
+import { placeDetailHref } from "@/lib/places/detail-href";
 import { getSupabasePublicClient } from "@/lib/supabase/public";
 import type { getVerifiedAccount } from "@/lib/auth/account";
 import type { PlaceDetailQuery } from "@/lib/validation/places";
@@ -60,14 +61,7 @@ export async function ReviewList({
   const now = Date.now();
 
   function href(target: number) {
-    const params = new URLSearchParams();
-    if (coordinates.lat !== undefined && coordinates.lng !== undefined) {
-      params.set("lat", String(coordinates.lat));
-      params.set("lng", String(coordinates.lng));
-    }
-    if (target > 1) params.set("review_page", String(target));
-    const query = params.size ? `?${params}` : "";
-    return `/place/${placeId}${query}#review-list-heading`;
+    return placeDetailHref(placeId, coordinates, target, "review-list-heading");
   }
 
   return (

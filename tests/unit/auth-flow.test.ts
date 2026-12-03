@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { authenticate } from "@/app/auth/actions";
 import { GET } from "@/app/auth/callback/route";
-import { safeNext } from "@/lib/auth/redirect";
+import { authPageHref, safeNext } from "@/lib/auth/redirect";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 vi.mock("@/lib/supabase/server", () => ({ getSupabaseServerClient: vi.fn() }));
@@ -31,6 +31,8 @@ function form(next = "/hotspot", password = "contoh-password") {
 }
 
 const idle = { status: "idle" } as const;
+const reviewTarget =
+  "/place/123?lat=-7.8&lng=110.37&review_page=2#reviews-heading";
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -53,9 +55,15 @@ describe("form dan URL akun", () => {
     "/%2fexample.test",
     "/a/..//example.test",
     "/a%ZZ",
-  ])("menolak tujuan eksternal atau rusak %s", (next) => {
-    expect(safeNext(next)).toBe("/");
-  });
+    "/masuk?mode=magic",
+    "/daftar/",
+    "/auth/callback",
+  ])(
+    "menolak tujuan eksternal, tujuan rusak, atau halaman autentikasi %s",
+    (next) => {
+      expect(safeNext(next)).toBe("/");
+    },
+  );
 
   it("menjaga tujuan lokal setelah masuk", async () => {
     auth.signInWithPassword.mockResolvedValue({
@@ -63,9 +71,18 @@ describe("form dan URL akun", () => {
       error: null,
     });
     await expect(
-      authenticate("login", idle, form("/place/123?lat=-7.8")),
+      authenticate("login", idle, form(reviewTarget)),
     ).rejects.toThrow("NEXT_REDIRECT");
-    expect(redirect).toHaveBeenCalledWith("/place/123?lat=-7.8");
+    expect(redirect).toHaveBeenCalledWith(reviewTarget);
+  });
+
+  it("mempertahankan halaman dan fragmen saat berpindah mode masuk", () => {
+    const link = new URL(
+      authPageHref("/masuk", reviewTarget, "magic"),
+      "https://kuliner.example",
+    );
+    expect(link.searchParams.get("next")).toBe(reviewTarget);
+    expect(link.searchParams.get("mode")).toBe("magic");
   });
 
   it("memvalidasi input sebelum memanggil Supabase", async () => {
@@ -119,14 +136,24 @@ describe("callback email", () => {
     auth[method].mockResolvedValue({ data: { session: {} }, error: null });
     const response = await GET(
       new NextRequest(
-        `https://kuliner.example/auth/callback?${query}&next=%2Fhotspot`,
+        `https://kuliner.example/auth/callback?${query}&next=${encodeURIComponent(reviewTarget)}`,
       ),
     );
     expect(auth[method]).toHaveBeenCalledOnce();
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe("/hotspot");
+    expect(response.headers.get("location")).toBe(reviewTarget);
     expect(response.headers.get("cache-control")).toContain("no-store");
     expect(response.headers.get("referrer-policy")).toBe("no-referrer");
+  });
+
+  it("memakai peta sebagai tujuan jika callback membawa next ganda", async () => {
+    auth.verifyOtp.mockResolvedValue({ data: { session: {} }, error: null });
+    const response = await GET(
+      new NextRequest(
+        "https://kuliner.example/auth/callback?token_hash=hash&type=magiclink&next=%2Fprofil&next=%2Ffavorit",
+      ),
+    );
+    expect(response.headers.get("location")).toBe("/");
   });
 
   it("menolak token pemulihan dalam callback login dan membuang tujuan eksternal", async () => {

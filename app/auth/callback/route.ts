@@ -6,7 +6,8 @@ import { authCallbackSchema } from "@/lib/validation/auth";
 
 export async function GET(request: NextRequest) {
   const params = new URLSearchParams(request.nextUrl.searchParams);
-  const next = safeNext(params.get("next"));
+  const targets = params.getAll("next");
+  const next = safeNext(targets.length === 1 ? targets[0] : null);
   params.delete("next");
   const parsed = authCallbackSchema.safeParse(Object.fromEntries(params));
   let destination = `${authPageHref("/masuk", next)}${next === "/" ? "?" : "&"}status=tautan-tidak-valid`;

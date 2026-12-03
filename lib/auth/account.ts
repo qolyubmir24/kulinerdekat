@@ -1,5 +1,7 @@
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
+import { authPageHref } from "@/lib/auth/redirect";
 import { hasSupabaseSession } from "@/lib/supabase/auth-cookies";
 import { getSupabasePublicClient } from "@/lib/supabase/public";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
@@ -33,4 +35,10 @@ export async function getAccountName(): Promise<string | null> {
   return (
     profile?.display_name.trim() || account.email?.split("@")[0] || "Akun saya"
   );
+}
+
+export async function getProtectedPageAccount(next: string) {
+  const account = await getVerifiedAccount().catch(() => undefined);
+  if (account === null) redirect(authPageHref("/masuk", next));
+  return account;
 }

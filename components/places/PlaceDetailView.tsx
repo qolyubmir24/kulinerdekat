@@ -31,7 +31,17 @@ function websiteHost(url: string): string | null {
   }
 }
 
-export function PlaceDetailView({ place, accountId, reviews }: { place: PlaceDetail; accountId: string | null; reviews: ReactNode }) {
+export function PlaceDetailView({
+  place,
+  accountId,
+  detailHref,
+  reviews,
+}: {
+  place: PlaceDetail;
+  accountId: string | null;
+  detailHref: string;
+  reviews: ReactNode;
+}) {
   const hasRating = place.rating.count > 0;
   const price = place.price_level
     ? "Rp".repeat(Math.min(place.price_level, 4))
@@ -73,7 +83,13 @@ export function PlaceDetailView({ place, accountId, reviews }: { place: PlaceDet
             <Navigation aria-hidden="true" className="h-4 w-4" />
             Rute
           </a>
-          <FavoriteButton key={accountId ?? "guest"} id={place.id} name={place.name} accountId={accountId} next={`/place/${place.id}`} />
+          <FavoriteButton
+            key={accountId ?? "guest"}
+            id={place.id}
+            name={place.name}
+            accountId={accountId}
+            next={detailHref}
+          />
         </div>
       </div>
 
