@@ -66,7 +66,12 @@ export async function listReviews(
     ),
   ]);
   if (rows.error) throw rows.error;
-  for (const count of counts) if (count.error) throw count.error;
+  const distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  for (const [index, rating] of REVIEW_RATINGS.entries()) {
+    const { count, error } = counts[index];
+    if (error) throw error;
+    distribution[rating] = count ?? 0;
+  }
 
   const ids = [...new Set(rows.data.map(({ user_id }) => user_id))];
   const authors = new Map<
@@ -91,15 +96,7 @@ export async function listReviews(
       is_mine: user_id === viewerId,
     })),
     total: rows.count ?? 0,
-    summary: {
-      avg: place.avg,
-      ...Object.fromEntries(
-        REVIEW_RATINGS.map((rating, index) => [
-          rating,
-          counts[index].count ?? 0,
-        ]),
-      ),
-    },
+    summary: { avg: place.avg, ...distribution },
   };
 }
 

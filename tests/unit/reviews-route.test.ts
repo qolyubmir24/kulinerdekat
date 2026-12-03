@@ -49,7 +49,7 @@ describe("API ulasan", () => {
     vi.mocked(listReviews).mockResolvedValue({
       data: [],
       total: 1,
-      summary: { avg: 5, "5": 1 },
+      summary: { avg: 5, 1: 0, 2: 0, 3: 0, 4: 0, 5: 1 },
     });
     const response = await GET(
       new Request(`${reviewsUrl}?sort=rating_desc`, {
