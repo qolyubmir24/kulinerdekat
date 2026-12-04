@@ -16,10 +16,10 @@ Dibangun sebagai proyek mata kuliah GPS semester 5.
 |---|---|
 | M0 — Fondasi (Next.js, Postgres/PostGIS, tooling) | ✅ selesai |
 | M1 — Data (Overture + OSM) | Baseline rilis awal mencakup 9.640 POI aktif. Jam buka tersedia untuk 317 tempat (3,3%). |
-| M2 — LBS (peta & tempat terdekat) | ✅ peta, lokasi, daftar, filter radius/kategori, pencarian, detail tempat (P95 menyusul M5) |
-| M3 — Geospatial (grid + DBSCAN) | Grid kepadatan, klaster, hotspot, dan statistik tersedia. Aktivasi jadwal produksi mengikuti M5-06. |
+| M2 — LBS (peta & tempat terdekat) | ✅ peta, lokasi, daftar, filter radius/kategori, pencarian, detail tempat |
+| M3 — Geospatial (grid + DBSCAN) | Grid kepadatan, klaster, hotspot, dan statistik tersedia. Jadwal analisis produksi sudah aktif. |
 | M4 — Akun (auth, favorit, ulasan) | Login, profil, favorit, ulasan, dan agregasi rating tersedia. |
-| M5 — Polish & rilis | Rilis awal untuk uji coba. Audit dan deployment produksi tercatat di backlog. |
+| M5 — Polish & rilis | Rilis publik, audit, dan pemeriksaan kesehatan produksi selesai. |
 
 Papan progres harian: [`TODO.md`](./TODO.md).
 
@@ -127,9 +127,9 @@ Arsitektur lengkap: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 4. Buka **Eksplorasi**. Pilih lingkaran dan bandingkan kawasan. Warna pekat menunjukkan konsentrasi tempat makan yang lebih tinggi.
 5. Untuk lampiran laporan, jalankan `pnpm data:export-hotspots https://kulinerdekat.vercel.app kawasan-jogja.csv`. CSV mencantumkan UUID dan waktu analisis agar hasil bisa dirujuk kembali.
 
-Skrip audit otomatis memakai axe untuk alur yang dicakup Playwright. Pengujian reproduksi di GitHub Actions menyimpan satu snapshot Overpass dan mengulang reset, impor, dan analisis pada Supabase lokal runner.
+Skrip audit otomatis memakai axe untuk alur yang dicakup Playwright. Pengukuran beranda produksi mencatat skor Lighthouse mobile 98 dan desktop 100, dengan skor aksesibilitas 100 pada keduanya. LCP mobile 1,40 detik dan P95 endpoint Terdekat 99 ms dari 20 sampel. Pengujian reproduksi di GitHub Actions menyimpan satu snapshot Overpass dan mengulang reset, impor, dan analisis pada Supabase lokal runner.
 
-Gunakan [endpoint kesehatan](https://kulinerdekat.vercel.app/api/v1/health) untuk mengecek kesiapan data sebelum demo.
+Jalankan `pnpm demo:check` untuk mengecek beranda dan data sebelum presentasi. Gunakan `pnpm demo:check http://127.0.0.1:3000` untuk preview lokal. Gunakan [endpoint kesehatan](https://kulinerdekat.vercel.app/api/v1/health) untuk mengecek kesiapan data sebelum demo.
 
 ## Konfigurasi email akun
 
