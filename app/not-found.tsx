@@ -11,7 +11,7 @@ export default function NotFound() {
         Tempat ini mungkin sudah tidak aktif, atau tautannya salah.
       </p>
       <Link
-        href="/"
+        href="/terdekat"
         className="mt-2 inline-flex min-h-11 items-center rounded-md bg-primary-500 px-4 text-sm font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
       >
         Kembali ke peta

@@ -108,7 +108,7 @@ export function ProfileForm({ displayName }: { displayName: string }) {
       <button
         type="submit"
         disabled={save.isPending}
-        className="min-h-11 rounded-md bg-primary-500 px-4 text-sm font-bold text-text hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:opacity-60"
+        className="min-h-11 rounded-md bg-primary-500 px-4 text-sm font-bold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:opacity-60"
       >
         {save.isPending ? "Menyimpan…" : "Simpan perubahan"}
       </button>

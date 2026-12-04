@@ -43,7 +43,7 @@ export default async function PlacePage({
     <div className="min-h-dvh bg-bg">
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-bg px-4 lg:h-16">
         <Link
-          href="/"
+          href="/terdekat"
           className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />

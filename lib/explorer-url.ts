@@ -13,6 +13,26 @@ export interface ExplorerState {
   radius: number;
   categories: CategorySlug[];
   openOnly: boolean;
+  query?: string;
+}
+
+export function explorerParamsFromRecord(
+  record: Record<string, string | string[] | undefined>,
+): URLSearchParams {
+  const params = new URLSearchParams();
+  for (const key of [
+    "lat",
+    "lng",
+    "radius",
+    "categories",
+    "open",
+    "q",
+    "locate",
+  ]) {
+    const value = record[key];
+    if (typeof value === "string" && value.trim()) params.set(key, value);
+  }
+  return params;
 }
 
 export const DEFAULT_EXPLORER_STATE: ExplorerState = {
@@ -25,7 +45,7 @@ export const DEFAULT_EXPLORER_STATE: ExplorerState = {
 function parseCoordinate(
   value: string | null,
   min: number,
-  max: number
+  max: number,
 ): number | null {
   if (value === null || value.trim() === "") return null;
   const parsed = Number(value);
@@ -54,13 +74,20 @@ export function parseExplorerParams(params: URLSearchParams): ExplorerState {
       (params.get("categories") ?? "")
         .split(",")
         .map((item) => item.trim())
-        .filter(isCategorySlug)
-    )
+        .filter(isCategorySlug),
+    ),
   );
 
   const openOnly = ["1", "true"].includes(params.get("open") ?? "");
 
-  return { origin, radius, categories, openOnly };
+  const query = (params.get("q") ?? "").trim().slice(0, 100);
+  return {
+    origin,
+    radius,
+    categories,
+    openOnly,
+    ...(query.length >= 2 ? { query } : {}),
+  };
 }
 
 export function serializeExplorerParams(state: ExplorerState): string {
@@ -72,5 +99,6 @@ export function serializeExplorerParams(state: ExplorerState): string {
     params.set("categories", state.categories.join(","));
   }
   if (state.openOnly) params.set("open", "1");
+  if (state.query) params.set("q", state.query);
   return params.toString();
 }

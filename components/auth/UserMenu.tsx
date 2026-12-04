@@ -3,18 +3,32 @@ import Link from "next/link";
 
 import { SignOutForm } from "@/components/auth/SignOutForm";
 import { authPageHref } from "@/lib/auth/redirect";
-import { getAccountName } from "@/lib/auth/account";
 
-export async function UserMenu({ current }: { current: string }) {
-  const name = await getAccountName();
+export function UserMenu({
+  current,
+  name,
+}: {
+  current: string;
+  name: string | null;
+}) {
   if (!name) {
     return (
-      <Link
-        href={authPageHref("/masuk", current)}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-1.5 text-xs font-semibold text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary-500 sm:px-3 sm:text-sm"
-      >
-        Masuk
-      </Link>
+      <div className="flex items-center gap-1">
+        <Link
+          href={authPageHref("/masuk", current)}
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-1.5 text-xs font-semibold text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary-500 sm:px-3 sm:text-sm"
+        >
+          Masuk
+        </Link>
+        {current === "/" && (
+          <Link
+            href="/daftar"
+            className="inline-flex min-h-11 items-center rounded-lg bg-primary-500 px-2.5 text-xs font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:px-3 sm:text-sm"
+          >
+            Daftar
+          </Link>
+        )}
+      </div>
     );
   }
 
@@ -35,13 +49,6 @@ export async function UserMenu({ current }: { current: string }) {
           className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500 aria-[current=page]:text-primary-700"
         >
           Profil saya
-        </Link>
-        <Link
-          href="/favorit"
-          aria-current={current === "/favorit" ? "page" : undefined}
-          className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500 aria-[current=page]:text-primary-700"
-        >
-          Favorit saya
         </Link>
         <SignOutForm />
       </div>

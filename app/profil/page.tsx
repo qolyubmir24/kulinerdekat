@@ -25,7 +25,7 @@ export default async function ProfilePage() {
           className="rounded-lg border border-border bg-bg p-5 shadow-sm sm:p-8"
           aria-labelledby="profile-title"
         >
-          <h1 id="profile-title" className="text-2xl font-bold tracking-tight">
+          <h1 id="profile-title" className="font-display text-primary-700 text-2xl font-bold tracking-tight">
             Profil saya
           </h1>
           {profile ? (

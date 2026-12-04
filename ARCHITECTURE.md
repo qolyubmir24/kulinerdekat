@@ -25,7 +25,7 @@ flowchart LR
     OV["Overture Maps<br/>[Data Provider]"]
     OSM["OpenStreetMap / Overpass<br/>[Data Provider]"]
     NOM["Nominatim<br/>[Geocoding]"]
-    TILE["Tile Server<br/>CARTO / OSM"]
+    TILE["Tile Server<br/>OpenStreetMap Standard"]
     SB["Supabase<br/>[Auth + Postgres/PostGIS]"]
 
     U -->|"HTTPS"| KD
@@ -94,7 +94,8 @@ flowchart TB
 kulinerdekat/
 ├─ app/
 │  ├─ layout.tsx                     # shell, font, provider
-│  ├─ page.tsx                       # peta + daftar terdekat (F1–F3)
+│  ├─ page.tsx                       # landing publik dan pengalihan URL peta lama
+│  ├─ terdekat/page.tsx              # peta + daftar terdekat (F1–F3)
 │  ├─ globals.css                    # Tailwind @theme + base
 │  ├─ hotspot/page.tsx               # dashboard hotspot (F4, F9)
 │  ├─ place/[id]/page.tsx            # detail POI (F5)
@@ -102,7 +103,7 @@ kulinerdekat/
 │  ├─ profil/page.tsx                # ubah nama tampilan (F6, protected)
 │  ├─ masuk/page.tsx                 # login (F6)
 │  ├─ daftar/page.tsx                # registrasi (F6)
-│  ├─ tentang/page.tsx               # metode & sumber data (statis)
+│  ├─ tentang/page.tsx               # pengalihan URL lama ke beranda
 │  ├─ auth/callback/route.ts         # PKCE atau token hash email → sesi
 │  └─ api/v1/
 │     ├─ places/route.ts
@@ -123,7 +124,7 @@ kulinerdekat/
 │     └─ health/route.ts
 ├─ components/
 │  ├─ map/{MapShell,LayerToggle,PlaceMarkers,ViewportPlaceMarkers,GridLayer,HotspotLayer,HotspotLegend,LocateButton}.tsx
-│  ├─ places/{PlaceCard,PlaceList,PlaceDetail,CategoryChips,RadiusSlider}.tsx
+│  ├─ places/{NearbyExplorer,NearbySearch,NearbyMap,PlaceCard,PlaceList,CategoryChips}.tsx
 │  ├─ hotspot/{HotspotDashboard,ClusterPanel,ClusterNearby,StatsStrip}.tsx
 │  ├─ reviews/{ReviewList,ReviewForm,StarRating}.tsx
 │  ├─ auth/{AuthForm,UserMenu}.tsx
@@ -282,9 +283,11 @@ sequenceDiagram
 
 `HotspotLayer` membaca klaster dari `/hotspots` dan menggambar cincin poligon pada pane di atas grid. Label klaster ditambatkan ke centroid. `HotspotLegend` memakai ukuran sel, persentil, dan `computed_at` dari respons grid yang sedang ditampilkan.
 
+Di `/terdekat`, TanStack Query memperluas radius berdasarkan respons API yang berhasil dan menghentikan pencarian segera setelah menemukan minimal lima tempat atau mencapai batas radius. Pencarian nama memakai `GET /api/v1/places`. Tautan lama seperti `/?lat=…&lng=…&radius=…` diteruskan ke `/terdekat`.
+
 `LayerToggle` mengubah visibilitas tiga layer secara independen. Pane grid (350) dan klaster (450) tetap ada selama peta terbuka agar renderer bisa dipakai kembali saat layer dinyalakan. Pin POI memakai pane marker Leaflet (600), diikuti penanda lokasi pengguna (625). Di `/hotspot`, `ViewportPlaceMarkers` mengambil maksimal 20 POI dari `/places/nearby` dalam radius 1 km setelah pusat peta berubah.
 
-Pada `/hotspot`, `StatsStrip` membaca `/stats/summary`. Memilih klaster membuka `ClusterPanel` dan memuat `/hotspots/{clusterId}`. Detail hanya digabungkan jika `run_id` sama karena ID klaster dapat dipakai ulang pada run baru. `ClusterNearby` memakai `/places/nearby` dengan centroid klaster dan radius standar 1 km.
+Pada `/hotspot`, `HotspotLayer` menggambar lingkaran Leaflet di centroid dan memetakan `density_per_km2` ke empat warna berdasarkan rentang data run aktif. Poligon PostGIS tetap menjadi dasar analisis. `StatsStrip` di bagian Ringkasan peta membaca `/stats/summary`. Memilih kawasan membuka `ClusterPanel` dan memuat `/hotspots/{clusterId}`. Detail hanya digabungkan jika `run_id` sama karena ID klaster dapat dipakai ulang pada run baru. `ClusterNearby` memakai `/places/nearby` dengan centroid klaster dan radius standar 1 km.
 
 Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan strip statistik memakai `stats_summary`. Rincian tempat dalam panel mengikuti data POI aktif, dengan cache 10 menit seperti statistik.
 
@@ -309,6 +312,7 @@ Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan stri
 | Area | Kontrol |
 |---|---|
 | Autentikasi | Supabase Auth (email+password / magic link), cookie `@supabase/ssr` dengan `SameSite=Lax` dan `Secure` di produksi |
+| Otorisasi halaman | `/terdekat`, `/hotspot`, dan `/favorit` memverifikasi akun di Server Component dan mengarahkan pengunjung ke `/masuk` dengan tujuan lokal `next`. |
 | Otorisasi data | RLS di setiap tabel; policy `auth.uid() = user_id` |
 | Data master | Hanya `service_role` (server) — tidak pernah dikirim ke browser |
 | Input | Zod di setiap route handler dan form |
@@ -325,7 +329,7 @@ Header membaca cookie per request. Identitas diverifikasi lewat `getClaims()` se
 
 ```
 default-src 'self';
-img-src 'self' data: https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org;
+img-src 'self' data: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org;
 connect-src 'self' https://*.supabase.co;
 style-src 'self' 'unsafe-inline';
 script-src 'self';

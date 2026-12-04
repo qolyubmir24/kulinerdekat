@@ -65,7 +65,7 @@
 ### 3.3 Leaflet + react-leaflet
 
 - Ringan (~42 KB gzip), API stabil, ekosistem plugin besar (`leaflet.heat`, `leaflet.markercluster`).
-- Tile gratis: CARTO Positron/Voyager atau OSM standard, cukup dengan attribution.
+- Peta dasar default: OpenStreetMap Standard dengan atribusi dan sesuai [kebijakan penggunaan tile](https://operations.osmfoundation.org/policies/tiles/). Penyedia dapat diganti lewat environment variables.
 - Tidak butuh token seperti Mapbox.
 
 **Ditolak:** MapLibre GL (lebih berat, vector tile butuh sumber tile tambahan), Google Maps JS (butuh billing account).
@@ -173,8 +173,8 @@ pnpm analyze            # hitung grid + DBSCAN + hotspot
 | `SUPABASE_SERVICE_ROLE_KEY` | **server only** | `eyJhbGci...` |
 | `DATABASE_URL` | skrip ingest/analisis | `postgresql://...:5432/postgres` |
 | `ANALYSIS_SECRET` | server only | string acak 32+ char |
-| `NEXT_PUBLIC_MAP_TILE_URL` | client | `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png` |
-| `NEXT_PUBLIC_MAP_ATTRIBUTION` | client | `© OpenStreetMap contributors © CARTO` |
+| `NEXT_PUBLIC_MAP_TILE_URL` | client | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` |
+| `NEXT_PUBLIC_MAP_ATTRIBUTION` | client | `© OpenStreetMap contributors` |
 | `NOMINATIM_USER_AGENT` | server only | `KulinerDekat/1.0 (email@kampus.ac.id)` |
 | `NOMINATIM_BASE_URL` | skrip label klaster | URL dasar penyedia Nominatim, default `https://nominatim.openstreetmap.org/` |
 

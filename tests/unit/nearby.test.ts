@@ -1,7 +1,53 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { buildNearbyQuery } from "@/lib/api/nearby";
+import { buildNearbyQuery, fetchNearbyWithAutoRadius } from "@/lib/api/nearby";
 import { nearbyQuerySchema } from "@/lib/validation/places";
+
+describe("radius otomatis pada Terdekat", () => {
+  const query = nearbyQuerySchema.parse({ lat: "-7.7956", lng: "110.3695" });
+  const reply = (total: number) => Response.json({ data: [], meta: { total } });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([
+    [[5], [1000]],
+    [
+      [2, 7],
+      [1000, 2000],
+    ],
+    [
+      [0, 0, 0, 0],
+      [1000, 2000, 4000, 5000],
+    ],
+  ])(
+    "memperluas hanya bila perlu hingga batas proyek",
+    async (totals, expected) => {
+      const fetch = vi.fn<typeof globalThis.fetch>();
+      for (const total of totals) fetch.mockResolvedValueOnce(reply(total));
+      vi.stubGlobal("fetch", fetch);
+      await fetchNearbyWithAutoRadius(query);
+      const radii = fetch.mock.calls.map(([url]) =>
+        Number(
+          new URL(String(url), "https://kuliner.example").searchParams.get(
+            "radius",
+          ),
+        ),
+      );
+      expect(radii).toEqual(expected);
+    },
+  );
+
+  it("tidak memperluas ketika request gagal", async () => {
+    const fetch = vi
+      .fn<typeof globalThis.fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 503 }));
+    vi.stubGlobal("fetch", fetch);
+    await expect(fetchNearbyWithAutoRadius(query)).rejects.toThrow(
+      "Gagal memuat",
+    );
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+});
 
 describe("nearbyQuerySchema", () => {
   it("mengisi default saat hanya lat/lng dikirim", () => {
@@ -43,18 +89,24 @@ describe("nearbyQuerySchema", () => {
 
   it("menolak koordinat dan radius di luar batas", () => {
     expect(
-      nearbyQuerySchema.safeParse({ lat: "91", lng: "110.36" }).success
+      nearbyQuerySchema.safeParse({ lat: "91", lng: "110.36" }).success,
     ).toBe(false);
     expect(
-      nearbyQuerySchema.safeParse({ lat: "-7.79", lng: "181" }).success
+      nearbyQuerySchema.safeParse({ lat: "-7.79", lng: "181" }).success,
     ).toBe(false);
     expect(
-      nearbyQuerySchema.safeParse({ lat: "-7.79", lng: "110.36", radius: "100" })
-        .success
+      nearbyQuerySchema.safeParse({
+        lat: "-7.79",
+        lng: "110.36",
+        radius: "100",
+      }).success,
     ).toBe(false);
     expect(
-      nearbyQuerySchema.safeParse({ lat: "-7.79", lng: "110.36", radius: "5001" })
-        .success
+      nearbyQuerySchema.safeParse({
+        lat: "-7.79",
+        lng: "110.36",
+        radius: "5001",
+      }).success,
     ).toBe(false);
   });
 
@@ -66,11 +118,11 @@ describe("nearbyQuerySchema", () => {
   it("membatasi limit 1..50", () => {
     expect(
       nearbyQuerySchema.safeParse({ lat: "-7.79", lng: "110.36", limit: "0" })
-        .success
+        .success,
     ).toBe(false);
     expect(
       nearbyQuerySchema.safeParse({ lat: "-7.79", lng: "110.36", limit: "51" })
-        .success
+        .success,
     ).toBe(false);
   });
 });

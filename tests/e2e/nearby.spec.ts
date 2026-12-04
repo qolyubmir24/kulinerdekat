@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./authenticated";
 
 // Smoke test M2: peta + daftar terdekat + sinkronisasi marker ↔ kartu (PRD F1–F2).
 const YOGYAKARTA = { latitude: -7.7942, longitude: 110.3695 };
@@ -11,10 +11,10 @@ test("menampilkan peta, daftar terdekat, dan marker yang tersinkron", async ({
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
-  await page.goto("/");
+  await page.goto("/terdekat");
 
   await expect(
-    page.getByRole("heading", { name: "Tempat makan terdekat" })
+    page.getByRole("heading", { name: "Tempat makan terdekat" }),
   ).toBeVisible();
 
   // Data dari /api/v1/places/nearby (butuh Supabase; beri waktu cold start).
@@ -26,7 +26,7 @@ test("menampilkan peta, daftar terdekat, dan marker yang tersinkron", async ({
   await expect(markers.first()).toBeVisible();
 
   // Klik kartu pertama → pin terkait aktif.
-  await page.getByRole("listitem").first().getByRole("button").click();
+  await page.getByRole("listitem").first().getByRole("button").first().click();
   await expect(page.locator(".kd-marker--active")).toHaveCount(1);
 
   // Lokasi perangkat menjadi pusat pencarian. Halo digambar di Canvas Leaflet.
@@ -34,7 +34,9 @@ test("menampilkan peta, daftar terdekat, dan marker yang tersinkron", async ({
   await expect(page).toHaveURL(/lat=-7\.79420&lng=110\.36950/);
   await page.getByRole("button", { name: "Marker", exact: true }).click();
   await expect(page.locator(".leaflet-marker-pane .kd-marker")).toHaveCount(0);
-  await expect(page.locator(".leaflet-user-location-pane canvas")).toBeVisible();
+  await expect(
+    page.locator(".leaflet-user-location-pane canvas"),
+  ).toBeVisible();
 
   expect(pageErrors).toEqual([]);
 });
@@ -43,12 +45,14 @@ test.describe("mobile 360px", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
   test("peta dan daftar tetap dapat dipakai", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/terdekat");
     await expect(page.getByText(/\d+ tempat dalam/)).toBeVisible({
       timeout: 30_000,
     });
-    await expect(page.locator(".leaflet-container")).toBeVisible();
     await expect(page.getByRole("listitem").first()).toBeVisible();
+    await expect(page.locator(".leaflet-container")).toBeHidden();
+    await page.getByRole("button", { name: "Lihat peta" }).click();
+    await expect(page.locator(".leaflet-container")).toBeVisible();
 
     // Target sentuh tombol lokasi ≥ 44 px (DESIGN §6).
     const box = await page
@@ -59,14 +63,13 @@ test.describe("mobile 360px", () => {
   });
 });
 
-test("filter kategori, radius, dan buka-sekarang tersimpan di URL", async ({
-  page,
-}) => {
-  await page.goto("/");
+test("filter kategori dan buka-sekarang tersimpan di URL", async ({ page }) => {
+  await page.goto("/terdekat");
   await expect(page.getByText(/\d+ tempat dalam/)).toBeVisible({
     timeout: 30_000,
   });
 
+  await page.getByRole("button", { name: "Filter", exact: true }).click();
   const kafeChip = page.getByRole("button", { name: /^Kafe/ });
   await kafeChip.click();
   await expect(kafeChip).toHaveAttribute("aria-pressed", "true");
@@ -75,13 +78,6 @@ test("filter kategori, radius, dan buka-sekarang tersimpan di URL", async ({
     timeout: 30_000,
   });
 
-  const slider = page.locator("#radius");
-  await slider.focus();
-  for (let step = 0; step < 4; step += 1) {
-    await slider.press("ArrowRight");
-  }
-  await expect(page).toHaveURL(/radius=2000/, { timeout: 5_000 });
-
   const openChip = page.getByRole("button", { name: /Buka sekarang/ });
   await openChip.click();
   await expect(page).toHaveURL(/open=1/);
@@ -89,17 +85,17 @@ test("filter kategori, radius, dan buka-sekarang tersimpan di URL", async ({
 
 test("memulihkan filter dari URL", async ({ page }) => {
   await page.goto(
-    "/?lat=-7.79560&lng=110.36950&radius=2000&categories=kafe&open=1"
+    "/?lat=-7.79560&lng=110.36950&radius=2000&categories=kafe&open=1",
   );
 
-  await expect(page.locator("#radius")).toHaveValue("2000", {
+  await expect(page).toHaveURL(/\/terdekat\?.*radius=2000/, {
     timeout: 15_000,
   });
   await expect(page.getByRole("button", { name: /^Kafe/ })).toHaveAttribute(
     "aria-pressed",
-    "true"
+    "true",
   );
   await expect(
-    page.getByRole("button", { name: /Buka sekarang/ })
+    page.getByRole("button", { name: /Buka sekarang/ }),
   ).toHaveAttribute("aria-pressed", "true");
 });

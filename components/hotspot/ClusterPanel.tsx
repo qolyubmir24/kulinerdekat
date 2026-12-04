@@ -36,11 +36,7 @@ export function ClusterPanel({
   const metrics = [
     { label: "Tempat makan", value: formatNumber(cluster.poi_count, 0) },
     {
-      label: "Kepadatan",
-      value: `${formatNumber(cluster.density_per_km2)} POI/km²`,
-    },
-    {
-      label: "Kategori dominan",
+      label: "Paling banyak",
       value: cluster.dominant_category?.label ?? "Tidak tersedia",
     },
   ];
@@ -61,7 +57,7 @@ export function ClusterPanel({
         </h2>
         <button
           type="button"
-          aria-label="Tutup rincian klaster"
+          aria-label="Tutup rincian kawasan"
           onClick={onClose}
           className="grid size-11 shrink-0 place-items-center rounded-md text-muted hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500"
         >
@@ -80,7 +76,7 @@ export function ClusterPanel({
         type="button"
         aria-expanded={showNearby}
         onClick={() => setShowNearby((visible) => !visible)}
-        className="mt-3 min-h-11 w-full rounded-md bg-primary-500 px-3 text-sm font-semibold text-text hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+        className="mt-3 min-h-11 w-full rounded-md bg-primary-500 px-3 text-sm font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
       >
         {showNearby ? "Sembunyikan tempat terdekat" : "Lihat 20 tempat di sini"}
       </button>
@@ -90,7 +86,7 @@ export function ClusterPanel({
         {detail ? (
           detail.top_places.length === 0 ? (
             <p className="mt-1 text-muted">
-              Belum ada tempat unggulan di klaster ini.
+              Belum ada tempat unggulan di kawasan ini.
             </p>
           ) : (
             <ul className="mt-1 divide-y divide-border">
@@ -141,8 +137,8 @@ export function ClusterPanel({
           </>
         ) : (
           <p role="status" className="mt-1 text-muted">
-            Rincian klaster ini sudah berubah. Muat ulang halaman untuk melihat
-            hasil analisis terbaru.
+            Rincian kawasan ini sudah berubah. Muat ulang halaman untuk melihat
+            tempat terbaru.
           </p>
         )}
       </div>

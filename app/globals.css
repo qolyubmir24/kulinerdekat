@@ -7,24 +7,28 @@
  */
 @theme {
   --font-sans:
-    var(--font-plus-jakarta), system-ui, -apple-system, "Segoe UI", Roboto,
+    var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", Roboto,
     sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
 
   /* Brand */
-  --color-primary-50: #fffbeb;
-  --color-primary-100: #fef3c7;
-  --color-primary-500: #f59e0b;
-  --color-primary-600: #d97706;
-  --color-primary-700: #b45309;
-  --color-accent-500: #14b8a6;
-  --color-accent-600: #0d9488;
+  --color-primary-50: #eef3e9;
+  --color-primary-100: #e0ebd9;
+  --color-primary-500: #14532d;
+  --color-primary-600: #134628;
+  --color-primary-700: #103b23;
+  --color-accent-500: #f97316;
+  --color-accent-600: #b94908;
+  --color-accent-soft: #ffead8;
+  --color-butter: #fde68a;
+  --color-cream: #fffaf2;
 
   /* Netral */
   --color-bg: #ffffff;
-  --color-surface: #f8fafc;
-  --color-border: #e2e8f0;
-  --color-text: #0f172a;
-  --color-muted: #64748b;
+  --color-surface: #fffaf2;
+  --color-border: #deddd0;
+  --color-text: #292524;
+  --color-muted: #59574d;
   --color-inverse: #ffffff;
 
   /* Semantik */
@@ -61,6 +65,10 @@
   --color-density-4: #fd8d3c;
   --color-density-5: #e31a1c;
   --color-density-accent: #800026;
+  --color-kawasan-1: #fde68a;
+  --color-kawasan-2: #fbab53;
+  --color-kawasan-3: #e36424;
+  --color-kawasan-4: #a83a16;
 }
 
 body {
