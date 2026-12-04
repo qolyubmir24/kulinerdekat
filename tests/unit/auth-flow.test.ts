@@ -104,6 +104,17 @@ describe("form dan URL akun", () => {
     expect(getSupabaseServerClient).not.toHaveBeenCalled();
   });
 
+  it("langsung membuka tujuan setelah daftar jika Supabase membuat sesi", async () => {
+    auth.signUp.mockResolvedValueOnce({
+      data: { session: {} },
+      error: null,
+    });
+    await expect(
+      authenticate("signup", idle, form("/hotspot")),
+    ).rejects.toThrow("NEXT_REDIRECT");
+    expect(redirect).toHaveBeenCalledWith("/hotspot");
+  });
+
   it("mempertahankan pesan yang sama saat signup baru atau email sudah terdaftar", async () => {
     auth.signUp
       .mockResolvedValueOnce({ data: { session: null }, error: null })

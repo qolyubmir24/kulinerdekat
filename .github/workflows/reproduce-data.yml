@@ -1,0 +1,43 @@
+name: Reproduksi data KulinerDekat
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r scripts/requirements.txt
+      - name: Bandingkan dua reset dan impor pada Supabase lokal runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          supabase() { npx --yes supabase@3.5.0 "$@"; }
+          echo 'Mulai Supabase lokal pada runner sementara.'
+          supabase start >/dev/null
+          settings=$(supabase status -o env)
+          export NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+          export SUPABASE_SERVICE_ROLE_KEY=$(sed -nE 's/^SERVICE_ROLE_KEY="?([^"]+)"?$/\1/p' <<< "$settings")
+          export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          test -n "$SUPABASE_SERVICE_ROLE_KEY"
+          python -m scripts.ingest_osm --no-upload --save-snapshot "$RUNNER_TEMP/osm.json"
+          for run in first second; do
+            supabase db reset --local
+            python -m scripts.ingest_overture --release 2026-11-18.0
+            python -m scripts.ingest_osm --read-snapshot "$RUNNER_TEMP/osm.json"
+            python -m scripts.analyze
+            python -m scripts.reproduce_digest > "$RUNNER_TEMP/$run.json"
+          done
+          diff -u "$RUNNER_TEMP/first.json" "$RUNNER_TEMP/second.json"
+          cat "$RUNNER_TEMP/second.json"

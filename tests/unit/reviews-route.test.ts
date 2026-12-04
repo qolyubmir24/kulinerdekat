@@ -23,7 +23,10 @@ vi.mock("@/lib/supabase/public", () => ({ getSupabasePublicClient: vi.fn() }));
 const userId = "8cfbdf2a-5a40-44db-b8f8-c636f0c56b2e";
 const placeId = "7d432c44-d9d8-4c6c-bc39-16242df998df";
 const reviewId = "137d865a-3fa2-41f9-99f2-189707e72893";
-const authClient = {} as ReturnType<typeof getSupabasePublicClient>;
+const rpc = vi.fn();
+const authClient = { rpc } as unknown as ReturnType<
+  typeof getSupabasePublicClient
+>;
 const anonymous = { kind: "anon" } as unknown as ReturnType<
   typeof getSupabasePublicClient
 >;
@@ -35,6 +38,7 @@ const request = (body: unknown) =>
 
 beforeEach(() => {
   vi.resetAllMocks();
+  rpc.mockResolvedValue({ data: 0, error: null });
   vi.mocked(getVerifiedAccount).mockResolvedValue({
     id: userId,
     supabase: authClient,

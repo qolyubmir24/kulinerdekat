@@ -41,6 +41,7 @@ export async function GET(request: Request) {
         { headers: favoriteHeaders },
       );
     },
+    "favorites",
   );
 }
 
@@ -87,5 +88,6 @@ export async function POST(request: Request) {
         },
       );
     },
+    "favorites",
   );
 }

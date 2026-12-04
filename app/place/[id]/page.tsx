@@ -1,4 +1,5 @@
 // Halaman detail tempat — PRD F5. RSC: data diambil langsung dari Postgres.
+import { Providers } from "@/app/providers";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,40 +41,42 @@ export default async function PlacePage({
   if (!place) notFound();
 
   return (
-    <div className="min-h-dvh bg-bg">
-      <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-bg px-4 lg:h-16">
-        <Link
-          href="/terdekat"
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
-        >
-          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-          Kembali ke peta
-        </Link>
-        <span className="text-sm font-bold tracking-tight">KulinerDekat</span>
-      </header>
-
-      <PlaceDetailView
-        place={place}
-        accountId={account?.id ?? null}
-        detailHref={placeDetailHref(place.id, coordinates, page)}
-        reviews={
-          <Suspense
-            fallback={
-              <p role="status" className="text-sm text-muted">
-                Memuat ulasan…
-              </p>
-            }
+    <Providers>
+      <div className="min-h-dvh bg-bg">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-bg px-4 lg:h-16">
+          <Link
+            href="/terdekat"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
           >
-            <ReviewSection
-              placeId={place.id}
-              rating={place.rating}
-              account={account}
-              page={page}
-              coordinates={coordinates}
-            />
-          </Suspense>
-        }
-      />
-    </div>
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            Kembali ke peta
+          </Link>
+          <span className="text-sm font-bold tracking-tight">KulinerDekat</span>
+        </header>
+
+        <PlaceDetailView
+          place={place}
+          accountId={account?.id ?? null}
+          detailHref={placeDetailHref(place.id, coordinates, page)}
+          reviews={
+            <Suspense
+              fallback={
+                <p role="status" className="text-sm text-muted">
+                  Memuat ulasan…
+                </p>
+              }
+            >
+              <ReviewSection
+                placeId={place.id}
+                rating={place.rating}
+                account={account}
+                page={page}
+                coordinates={coordinates}
+              />
+            </Suspense>
+          }
+        />
+      </div>
+    </Providers>
   );
 }

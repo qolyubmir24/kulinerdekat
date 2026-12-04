@@ -19,17 +19,22 @@ export async function DELETE(
       favoriteHeaders,
     );
 
-  return authenticatedResponse(request, "favorit", async (account, meta) => {
-    if (!(await removeFavorite(account.supabase, account.id, id.data))) {
-      return fail(
-        { code: "NOT_FOUND", message: "Favorit tidak ditemukan." },
-        meta,
-        favoriteHeaders,
-      );
-    }
-    return new Response(null, {
-      status: 204,
-      headers: { ...favoriteHeaders, "X-Request-ID": meta.request_id },
-    });
-  });
+  return authenticatedResponse(
+    request,
+    "favorit",
+    async (account, meta) => {
+      if (!(await removeFavorite(account.supabase, account.id, id.data))) {
+        return fail(
+          { code: "NOT_FOUND", message: "Favorit tidak ditemukan." },
+          meta,
+          favoriteHeaders,
+        );
+      }
+      return new Response(null, {
+        status: 204,
+        headers: { ...favoriteHeaders, "X-Request-ID": meta.request_id },
+      });
+    },
+    "favorites",
+  );
 }

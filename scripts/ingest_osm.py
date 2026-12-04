@@ -104,6 +104,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--no-upload", action="store_true", help="lewati upload")
     parser.add_argument("--endpoint", action="append", help="endpoint Overpass (boleh berulang)")
     parser.add_argument("--output", type=Path, default=None, help="simpan payload JSON")
+    snapshots = parser.add_mutually_exclusive_group()
+    snapshots.add_argument("--read-snapshot", type=Path, help="impor JSON Overpass yang sudah direkam")
+    snapshots.add_argument("--save-snapshot", type=Path, help="rekam JSON mentah dari Overpass")
     args = parser.parse_args(argv)
 
     if args.batch_size < 1:
@@ -120,8 +123,19 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     print(f"Overpass bbox : {BBOX}")
     started = time.monotonic()
-    endpoint, payload = fetch_overpass(session, query, user_agent, endpoints)
-    print(f"Endpoint      : {endpoint}")
+    if args.read_snapshot:
+        payload = json.loads(args.read_snapshot.read_text(encoding="utf-8"))
+        print(f"Snapshot      : {args.read_snapshot}")
+    else:
+        endpoint, payload = fetch_overpass(session, query, user_agent, endpoints)
+        print(f"Endpoint      : {endpoint}")
+        if args.save_snapshot:
+            args.save_snapshot.parent.mkdir(parents=True, exist_ok=True)
+            with args.save_snapshot.open("x", encoding="utf-8") as snapshot:
+                json.dump(payload, snapshot, ensure_ascii=False)
+
+    if not isinstance(payload, dict) or not isinstance(payload.get("elements"), list):
+        parser.error("snapshot Overpass harus memiliki daftar elements")
 
     rows = [to_payload(row) for row in parse_elements(payload)]
     if args.limit:

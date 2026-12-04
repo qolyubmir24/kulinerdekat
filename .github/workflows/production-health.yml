@@ -1,0 +1,23 @@
+name: Pantau ketersediaan KulinerDekat
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    if: vars.ANALYSIS_BASE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      SITE_URL: ${{ vars.ANALYSIS_BASE_URL }}
+    steps:
+      - name: Periksa beranda dan kesehatan data
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 15 "${SITE_URL%/}/" --output /dev/null
+          curl --fail --silent --show-error --retry 2 --max-time 15 "${SITE_URL%/}/api/v1/health" \
+            | jq -e '.data.status == "ok" and .data.db == "ok" and .data.place_count > 0 and .data.latest_run.status == "success"'

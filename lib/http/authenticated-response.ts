@@ -11,6 +11,7 @@ export async function authenticatedResponse(
     account: NonNullable<Awaited<ReturnType<typeof getVerifiedAccount>>>,
     meta: { request_id: string },
   ) => Promise<Response>,
+  quota?: "favorites" | "reviews",
 ) {
   const meta = { request_id: getRequestId(request) };
   try {
@@ -23,6 +24,24 @@ export async function authenticatedResponse(
         meta,
         privateHeaders,
       );
+    if (quota) {
+      const { data: retryAfter, error } = await account.supabase.rpc(
+        "claim_user_write_slot",
+        { p_scope: quota },
+      );
+      if (error || retryAfter === null)
+        throw error ?? new Error("Kuota tidak tersedia.");
+      if (retryAfter > 0) {
+        return fail(
+          {
+            code: "RATE_LIMITED",
+            message: "Terlalu banyak perubahan. Coba lagi sebentar.",
+          },
+          meta,
+          { ...privateHeaders, "Retry-After": String(retryAfter) },
+        );
+      }
+    }
     return await operation(account, meta);
   } catch (error) {
     if (
