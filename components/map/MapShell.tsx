@@ -36,6 +36,13 @@ function MapEffects({
   onMapClick,
 }: Pick<MapShellProps, "center" | "zoom" | "focus" | "onMapClick">) {
   const map = useMap();
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      if (map.getContainer().clientWidth) map.invalidateSize({ pan: false });
+    });
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
 
   useEffect(() => {
     map.setView([center.lat, center.lng], zoom);

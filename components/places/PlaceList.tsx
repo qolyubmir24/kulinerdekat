@@ -3,7 +3,7 @@
 // Daftar hasil nearby + state loading/empty/error — DESIGN.md §4.10, PRD F2.
 import { useEffect, useRef } from "react";
 
-import type { NearbyApiError, NearbyPlace } from "@/lib/api/nearby";
+import type { NearbyPlace } from "@/lib/api/nearby";
 import { formatDistanceMeters, formatNumber } from "@/lib/geo/format";
 
 import { PlaceCard } from "./PlaceCard";
@@ -13,16 +13,16 @@ export interface PlaceListProps {
   places: NearbyPlace[];
   total: number;
   radius: number;
-  nextRadius: number;
+  searching: boolean;
   isLoading: boolean;
   isFetching: boolean;
-  error: NearbyApiError | null;
+  offline: boolean;
+  error: Error | null;
   selectedId: string | null;
   /** Hanya diisi saat lokasi pengguna diketahui (untuk jarak di detail). */
   origin: { lat: number; lng: number } | null;
   onSelect: (id: string) => void;
   onRetry: () => void;
-  onExpandRadius: () => void;
 }
 
 export function PlaceList({
@@ -30,15 +30,15 @@ export function PlaceList({
   places,
   total,
   radius,
-  nextRadius,
+  searching,
   isLoading,
   isFetching,
+  offline,
   error,
   selectedId,
   origin,
   onSelect,
   onRetry,
-  onExpandRadius,
 }: PlaceListProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const favoriteBatch = places.map(({ id }) => id);
@@ -46,11 +46,11 @@ export function PlaceList({
   useEffect(() => {
     if (!selectedId) return;
     const item = listRef.current?.querySelector<HTMLElement>(
-      `#place-card-${selectedId}`
+      `#place-card-${selectedId}`,
     );
     if (!item) return;
     const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     item.scrollIntoView({
       block: "nearest",
@@ -64,13 +64,21 @@ export function PlaceList({
         className="border-b border-border px-4 py-2 text-xs text-muted"
         aria-live="polite"
       >
-        {isLoading
-          ? "Memuat tempat terdekat…"
-          : `${formatNumber(total)} tempat dalam ${formatDistanceMeters(radius)}`}
+        {offline
+          ? "Kamu sedang offline."
+          : isLoading
+            ? "Memuat tempat terdekat…"
+            : searching
+              ? `${formatNumber(total)} hasil pencarian`
+              : `${formatNumber(total)} tempat dalam ${formatDistanceMeters(radius)}`}
         {isFetching && !isLoading ? " · memperbarui…" : ""}
       </p>
 
-      {error ? (
+      {offline && !places.length ? (
+        <p className="p-4 text-sm text-muted">
+          Sambungkan kembali internet untuk memuat tempat makan.
+        </p>
+      ) : error ? (
         <div
           role="alert"
           className="m-4 rounded-md border border-danger/30 bg-danger/5 p-4 text-sm"
@@ -97,21 +105,11 @@ export function PlaceList({
       ) : places.length === 0 ? (
         <div className="p-6 text-center">
           <p className="text-sm font-semibold">
-            Belum ada tempat makan dalam radius{" "}
-            {formatDistanceMeters(radius)}
+            Belum ada tempat makan yang cocok.
           </p>
           <p className="mt-1 text-xs text-muted">
-            Coba perluas radius atau geser peta ke area lain.
+            Coba ganti filter atau pilih area lain di peta.
           </p>
-          {nextRadius > radius && (
-            <button
-              type="button"
-              onClick={onExpandRadius}
-              className="mt-4 inline-flex min-h-11 items-center rounded-md bg-primary-500 px-4 text-sm font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
-            >
-              Perluas ke {formatDistanceMeters(nextRadius)}
-            </button>
-          )}
         </div>
       ) : (
         <ul

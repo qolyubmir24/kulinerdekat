@@ -45,7 +45,7 @@ export default async function FavoritesPage({
     <div className="min-h-dvh bg-surface">
       <SiteHeader current="/favorit" />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="font-display text-primary-700 text-2xl font-bold tracking-tight sm:text-3xl">
           Favorit saya
         </h1>
         {account && page ? (

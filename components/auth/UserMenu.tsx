@@ -9,12 +9,22 @@ export async function UserMenu({ current }: { current: string }) {
   const name = await getAccountName();
   if (!name) {
     return (
-      <Link
-        href={authPageHref("/masuk", current)}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-1.5 text-xs font-semibold text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary-500 sm:px-3 sm:text-sm"
-      >
-        Masuk
-      </Link>
+      <div className="flex items-center gap-1">
+        <Link
+          href={authPageHref("/masuk", current)}
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-1.5 text-xs font-semibold text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary-500 sm:px-3 sm:text-sm"
+        >
+          Masuk
+        </Link>
+        {current === "/" && (
+          <Link
+            href="/daftar"
+            className="hidden min-h-11 items-center rounded-lg bg-primary-500 px-3 text-sm font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:inline-flex"
+          >
+            Daftar
+          </Link>
+        )}
+      </div>
     );
   }
 
@@ -37,11 +47,11 @@ export async function UserMenu({ current }: { current: string }) {
           Profil saya
         </Link>
         <Link
-          href="/favorit"
-          aria-current={current === "/favorit" ? "page" : undefined}
+          href="/tentang"
+          aria-current={current === "/tentang" ? "page" : undefined}
           className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500 aria-[current=page]:text-primary-700"
         >
-          Favorit saya
+          Tentang KulinerDekat
         </Link>
         <SignOutForm />
       </div>

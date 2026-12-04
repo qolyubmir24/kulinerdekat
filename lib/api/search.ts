@@ -1,5 +1,5 @@
 // Kontrak data pencarian `/api/v1/places` — API.md §3.2.
-import type { NearbyPlace } from "@/lib/api/nearby";
+import { NearbyApiError, type NearbyPlace } from "@/lib/api/nearby";
 import type { CategorySlug } from "@/lib/categories";
 import type { PlaceSearchQuery } from "@/lib/validation/places";
 
@@ -68,4 +68,22 @@ export function buildSearchQuery(query: PlaceSearchQuery): string {
     params.set("categories", query.categories.join(","));
   }
   return params.toString();
+}
+
+export async function fetchPlaceSearch(
+  query: PlaceSearchQuery,
+  signal?: AbortSignal,
+): Promise<SearchResponse> {
+  const response = await fetch(`/api/v1/places?${buildSearchQuery(query)}`, {
+    signal,
+  });
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null);
+    throw new NearbyApiError(
+      payload?.error?.message ?? "Pencarian belum bisa dimuat.",
+      payload?.error?.code,
+      payload?.meta?.request_id,
+    );
+  }
+  return (await response.json()) as SearchResponse;
 }

@@ -126,7 +126,7 @@ export function ReviewForm({
           <button
             type="submit"
             disabled={!rating || count > REVIEW_BODY_LIMIT}
-            className="min-h-11 rounded-md bg-primary-500 px-3 text-sm font-semibold text-text hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-primary-700 disabled:opacity-60"
+            className="min-h-11 rounded-md bg-primary-500 px-3 text-sm font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-primary-700 disabled:opacity-60"
           >
             {mutation.isPending && mutation.variables.kind === "save"
               ? "Menyimpan…"

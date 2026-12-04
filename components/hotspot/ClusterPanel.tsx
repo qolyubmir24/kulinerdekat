@@ -80,7 +80,7 @@ export function ClusterPanel({
         type="button"
         aria-expanded={showNearby}
         onClick={() => setShowNearby((visible) => !visible)}
-        className="mt-3 min-h-11 w-full rounded-md bg-primary-500 px-3 text-sm font-semibold text-text hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+        className="mt-3 min-h-11 w-full rounded-md bg-primary-500 px-3 text-sm font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
       >
         {showNearby ? "Sembunyikan tempat terdekat" : "Lihat 20 tempat di sini"}
       </button>

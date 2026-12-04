@@ -95,7 +95,7 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="min-h-11 w-full rounded-md bg-primary-500 px-4 text-sm font-bold text-text hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:opacity-60"
+        className="min-h-11 w-full rounded-md bg-primary-500 px-4 text-sm font-bold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:opacity-60"
       >
         {pending ? "Memproses…" : buttons[mode]}
       </button>

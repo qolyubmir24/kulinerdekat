@@ -94,7 +94,8 @@ flowchart TB
 kulinerdekat/
 ├─ app/
 │  ├─ layout.tsx                     # shell, font, provider
-│  ├─ page.tsx                       # peta + daftar terdekat (F1–F3)
+│  ├─ page.tsx                       # landing publik dan pengalihan URL peta lama
+│  ├─ terdekat/page.tsx              # peta + daftar terdekat (F1–F3)
 │  ├─ globals.css                    # Tailwind @theme + base
 │  ├─ hotspot/page.tsx               # dashboard hotspot (F4, F9)
 │  ├─ place/[id]/page.tsx            # detail POI (F5)
@@ -123,7 +124,7 @@ kulinerdekat/
 │     └─ health/route.ts
 ├─ components/
 │  ├─ map/{MapShell,LayerToggle,PlaceMarkers,ViewportPlaceMarkers,GridLayer,HotspotLayer,HotspotLegend,LocateButton}.tsx
-│  ├─ places/{PlaceCard,PlaceList,PlaceDetail,CategoryChips,RadiusSlider}.tsx
+│  ├─ places/{NearbyExplorer,NearbySearch,NearbyMap,PlaceCard,PlaceList,CategoryChips}.tsx
 │  ├─ hotspot/{HotspotDashboard,ClusterPanel,ClusterNearby,StatsStrip}.tsx
 │  ├─ reviews/{ReviewList,ReviewForm,StarRating}.tsx
 │  ├─ auth/{AuthForm,UserMenu}.tsx
@@ -281,6 +282,8 @@ sequenceDiagram
 `GridLayer` membaca bbox viewport setelah peta berhenti bergerak. TanStack Query menyimpan hasil per bbox. Jika respons lebih dari satu halaman, klien menggabungkan halaman hanya selama `run_id` sama. Grid menggunakan ambang seluruh run untuk mewarnai sel di Canvas.
 
 `HotspotLayer` membaca klaster dari `/hotspots` dan menggambar cincin poligon pada pane di atas grid. Label klaster ditambatkan ke centroid. `HotspotLegend` memakai ukuran sel, persentil, dan `computed_at` dari respons grid yang sedang ditampilkan.
+
+Di `/terdekat`, TanStack Query memperluas radius berdasarkan respons API yang berhasil dan menghentikan pencarian segera setelah menemukan minimal lima tempat atau mencapai batas radius. Pencarian nama memakai `GET /api/v1/places`. Tautan lama seperti `/?lat=…&lng=…&radius=…` diteruskan ke `/terdekat`.
 
 `LayerToggle` mengubah visibilitas tiga layer secara independen. Pane grid (350) dan klaster (450) tetap ada selama peta terbuka agar renderer bisa dipakai kembali saat layer dinyalakan. Pin POI memakai pane marker Leaflet (600), diikuti penanda lokasi pengguna (625). Di `/hotspot`, `ViewportPlaceMarkers` mengambil maksimal 20 POI dari `/places/nearby` dalam radius 1 km setelah pusat peta berubah.
 

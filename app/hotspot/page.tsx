@@ -11,8 +11,14 @@ export default function HotspotPage() {
     <div className="flex min-h-dvh flex-col bg-bg lg:h-dvh">
       <SiteHeader current="/hotspot" />
       <main className="flex min-h-0 flex-1 flex-col">
-        <div className="shrink-0 border-b border-border px-4 py-3 lg:px-6">
-          <h1 className="text-lg font-bold">Hotspot kuliner Yogyakarta</h1>
+        <div className="shrink-0 border-b border-border bg-primary-50 px-4 py-3 lg:px-6">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-primary-700">
+            Hotspot kuliner Yogyakarta
+          </h1>
+          <p className="text-sm text-muted">
+            Warna menunjukkan kepadatan tempat makan, tanpa data jumlah
+            pengunjung.
+          </p>
           <StatsStrip />
         </div>
         <HotspotDashboard />

@@ -119,8 +119,9 @@ Prioritas memakai MoSCoW: **M**ust / **S**hould / **C**ould.
 - [ ] Daftar menampilkan maksimal 20 POI, terurut jarak membesar, dengan jarak dalam meter/kilometer.
 - [ ] Setiap item menampilkan: nama, chip kategori, jarak, rating (bila ada), badge "Buka"/"Tutup".
 - [ ] Mengklik item menyorot marker terkait dan sebaliknya (dua arah).
-- [ ] Slider radius 250 m – 5.000 m mengubah hasil secara real-time (debounce 300 ms).
-- [ ] Jika hasil kosong: empty state "Belum ada tempat makan dalam radius X m" + tombol "Perluas radius".
+- [ ] Radius otomatis dimulai dari 1.000 m dan diperluas bila hasil belum mencapai lima tempat, hingga batas 5.000 m. Area kembali ke ukuran awal ketika lokasi atau filter berubah.
+- [ ] Hasil kosong menawarkan pilihan mengganti filter atau memilih area lain pada peta. Kegagalan jaringan menawarkan coba lagi.
+- [ ] Landing page di `/` membuka `/terdekat`. Pada ponsel, daftar tampil lebih dulu dan peta tersedia lewat tombol "Lihat peta".
 - [ ] Server merespons dengan `meta.total` dan `meta.radius_m`.
 
 ---

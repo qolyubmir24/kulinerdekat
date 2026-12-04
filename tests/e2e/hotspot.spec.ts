@@ -128,7 +128,7 @@ for (const width of [360, 1280]) {
     await expect(stats).toContainText("0,42 km²");
     await expect(stats.locator("time")).toHaveText("2 Des 2026, 12.01 WIB");
     await expect(
-      page.getByRole("link", { name: "Hotspot", exact: true }),
+      page.getByRole("link", { name: "Eksplorasi", exact: true }),
     ).toHaveAttribute("aria-current", "page");
 
     const legend = page.getByText("Kepadatan per sel 500 m", { exact: true });

@@ -1,7 +1,7 @@
 # DESIGN — KulinerDekat
 
 > **Versi:** 1.0.0
-> **Pendekatan:** Mobile-first, peta sebagai kanvas utama, daftar sebagai pendamping
+> **Pendekatan:** Warm & Fresh, peta dan daftar pada desktop, daftar lebih dulu pada ponsel
 > **Dokumen terkait:** [PRD.md](./PRD.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [API.md](./API.md)
 
 ---
@@ -18,8 +18,8 @@
 
 **Prinsip desain**
 
-1. **Peta dulu, teks kemudian** — informasi spasial tampil tanpa harus membaca.
-2. **Satu keputusan per layar** — cari terdekat *atau* lihat pola, jangan bersaing.
+1. **Tempat makan lebih dulu** — daftar langsung terbaca, dan peta tersedia saat diperlukan.
+2. **Satu keputusan per layar** — cari tempat makan atau lihat pola persebaran.
 3. **Jujur soal data** — tampilkan "jam buka tidak tersedia", "belum ada ulasan", dan waktu komputasi analisis.
 4. **Ramah sentuhan** — target minimal 44×44 px, bottom sheet, bukan dropdown kecil.
 
@@ -33,7 +33,7 @@
 
 | Token | Hex | Pemakaian |
 |---|---|---|
-| `--color-primary-50` | `#FFFBEB` | latar chip aktif |
+| `--color-primary-50` | `#EEF3E9` | latar chip aktif |
 | `--color-primary-100` | `#FEF3C7` | highlight |
 | `--color-primary-500` | `#F59E0B` | aksi utama, marker aktif |
 | `--color-primary-600` | `#D97706` | hover, teks di atas putih |
@@ -91,18 +91,7 @@
 
 ### 2.2 Tipografi
 
-| Peran | Font | Ukuran / Line-height | Weight |
-|---|---|---|---|
-| Display | Plus Jakarta Sans | 32/38 px | 700 |
-| H1 | Plus Jakarta Sans | 24/32 px | 700 |
-| H2 | Plus Jakarta Sans | 20/28 px | 600 |
-| Body | Plus Jakarta Sans | 15/24 px | 400 |
-| Body-strong | Plus Jakarta Sans | 15/24 px | 600 |
-| Caption | Plus Jakarta Sans | 13/18 px | 500 |
-| Micro | Plus Jakarta Sans | 11/16 px | 500 |
-| Angka data | Plus Jakarta Sans (tabular-nums) | — | 600 |
-
-Fallback: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`.
+Gunakan **Bricolage Grotesque** pada logo dan judul utama. Gunakan **DM Sans** untuk navigasi, tombol, kartu, dan isi. Judul landing berskala responsif dan teks input minimal 16 px.
 
 ### 2.3 Spasi, Radius, Bayangan
 
@@ -137,58 +126,15 @@ spacing: 0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 56, 72  (px)
 
 ## 3. Layout
 
-### 3.1 Desktop (≥ 1024 px) — Split View
+### 3.1 Landing page dan desktop
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ Header 64px: logo · tab (Terdekat | Hotspot) · profil        │
-├───────────────────┬──────────────────────────────────────────┤
-│ Panel 400px       │ Peta                                      │
-│ ┌───────────────┐ │  ┌──────────────────────────────┐        │
-│ │ Search/Filter │ │  │ Layer toggle (kanan atas)    │        │
-│ │ radius slider │ │  └──────────────────────────────┘        │
-│ ├───────────────┤ │                                          │
-│ │ PlaceCard     │ │        ● marker POI                      │
-│ │ PlaceCard     │ │        ◉ posisi saya                     │
-│ │ PlaceCard ... │ │                                          │
-│ │ (scroll)      │ │  ┌──────────────────────────────┐        │
-│ └───────────────┘ │  │ Legenda (kiri bawah)         │        │
-│                   │  └──────────────────────────────┘        │
-└───────────────────┴──────────────────────────────────────────┘
-```
+`/` menampilkan landing publik dengan palet Forest Green, Tangerine, Butter Yellow, Warm Cream, Soft Sage, dan Charcoal. Hero, kategori, dan ajakan eksplorasi memakai peta ilustratif beratribusi OpenStreetMap. Tombol **Cari kuliner terdekat** membuka `/terdekat` dan meminta izin lokasi. Kategori membuka daftar dengan filter yang sesuai.
 
-- Header transparan di atas peta? **Tidak** — header solid agar kontrol tidak tertutup marker.
-- Panel dapat digulir independen; peta tetap penuh tinggi viewport (`100dvh - 64px`).
-- Marker di-hover → kartu terkait diberi border `--color-primary-500` dan di-*scroll into view*.
+Di `/terdekat`, daftar dengan kolom pencarian nama dan tombol **Filter** berada di kiri, dengan peta di kanan. Pilihan marker dan daftar saling tersinkron. Navigasi utama menyediakan **Terdekat**, **Eksplorasi**, dan **Tersimpan**. Logo kembali ke beranda.
 
-### 3.2 Mobile (< 1024 px) — Peta + Bottom Sheet
+### 3.2 Mobile (< 1024 px)
 
-```
-┌─────────────────────┐
-│ Header 56px         │
-├─────────────────────┤
-│                     │
-│      PETA           │
-│   ◉ (posisi saya)   │
-│                     │
-│  [Lokasi] [Layer]   │  ← FAB kanan bawah
-├─────────────────────┤
-│ ═══  (drag handle)  │
-│ 42 tempat dalam 1km │
-│ PlaceCard           │
-│ PlaceCard           │
-└─────────────────────┘
-```
-
-Snap point bottom sheet:
-
-| State | Tinggi | Isi |
-|---|---|---|
-| Peek | 25% | judul hasil + 1 kartu + drag handle |
-| Half | 55% | daftar 4–6 kartu |
-| Full | 90% | daftar + filter |
-
-Transisi 220 ms `cubic-bezier(.32,.72,0,1)`. Peta tetap bisa digeser saat sheet di *peek*.
+Terdekat membuka daftar. Tombol **Lihat peta** mengganti tampilan ke peta, dan panel di bagian bawah menunjukkan tempat yang dipilih atau petunjuk memilih lokasi manual. Tombol **Lihat daftar** mengembalikan tampilan daftar.
 
 ### 3.3 Halaman Hotspot
 
@@ -265,21 +211,19 @@ Transisi 220 ms `cubic-bezier(.32,.72,0,1)`. Peta tetap bisa digeser saat sheet 
 
 ### 4.2 CategoryChips
 
-- Horizontal scroll di mobile, wrap di desktop.
+- Chip ditampilkan melalui tombol Filter dan berpindah baris pada layar sempit.
 - Chip aktif: latar `primary-50`, border `primary-500`, teks `primary-700`.
 - Multi-select; chip "Semua" mereset pilihan.
-- Menampilkan jumlah hasil aktif di ujung baris: "12 hasil".
 
-### 4.3 RadiusSlider
+### 4.3 Radius otomatis
 
-- Rentang 250 m – 5.000 m, langkah 250 m.
-- Label dinamis: "Radius 1 km".
-- Nilai disimpan di URL (`?radius=1000`).
-- Debounce 300 ms sebelum request.
+- Mulai dari 1 km. Jika hasil kurang dari lima tempat, gandakan radius hingga maksimal 5 km.
+- Perubahan lokasi atau filter mengatur ulang radius ke ukuran awal. Kegagalan jaringan menampilkan aksi coba lagi.
+- Tautan lama dengan parameter radius tetap terbaca sebagai radius awal.
 
 ### 4.4 LocateButton (FAB)
 
-- Posisi: kanan bawah, 16 px dari tepi (mobile: di atas bottom sheet peek).
+- Posisi: di samping tombol tampilan pada halaman Terdekat.
 - Ukuran 56×56 px.
 - State: idle (ikon crosshair) → loading (spinner) → active (ikon terisi).
 - Klik saat aktif → re-scan lokasi.
@@ -344,7 +288,7 @@ Tamu dan pengguna yang masuk dapat melihat rata-rata, jumlah ulasan, dan distrib
 |---|---|
 | Loading daftar | 3 skeleton kartu (shimmer 1,2 s) |
 | Loading peta | placeholder abu + spinner tengah |
-| Empty (radius) | ikon peta + "Belum ada tempat makan dalam radius 500 m" + tombol "Perluas ke 1 km" |
+| Empty (radius) | "Belum ada tempat makan yang cocok" dengan opsi mengganti filter atau area. |
 | Error API | "Gagal memuat data" + tombol "Coba lagi" + kode request |
 | Offline | banner "Kamu sedang offline" |
 | Izin lokasi ditolak | kartu bantuan 3 langkah + "Pilih titik di peta" |
@@ -352,9 +296,9 @@ Tamu dan pengguna yang masuk dapat melihat rata-rata, jumlah ulasan, dan distrib
 
 ### 4.11 UserMenu
 
-Header menampilkan tombol **Masuk** bagi tamu. Pengguna dengan sesi aktif melihat ikon akun, dengan nama tampilan di layar lebar. Buka ikon untuk membaca nama dan memilih **Keluar**. Tombol keluar dinonaktifkan saat diproses, dan kegagalan ditampilkan di dalam panel. Keluar menutup sesi pada browser saat ini dan membuka kembali peta dalam mode tamu.
+Header menampilkan tombol **Masuk** bagi tamu. Pengguna dengan sesi aktif melihat ikon akun, dengan nama tampilan di layar lebar. Buka ikon untuk membaca nama dan memilih **Keluar**. Tombol keluar dinonaktifkan saat diproses, dan kegagalan ditampilkan di dalam panel. Keluar menutup sesi pada browser saat ini dan membuka kembali beranda dalam mode tamu.
 
-Tamu yang membuka favorit atau profil diarahkan ke **Masuk**. Setelah masuk lewat kata sandi atau tautan email, halaman kembali ke tujuan lokal di `next`. Aksi ulasan dari halaman detail menyimpan posisi ulasan, dan daftar favorit menyimpan offset. Tujuan kosong atau tidak valid kembali ke peta.
+Tamu yang membuka favorit atau profil diarahkan ke **Masuk**. Setelah masuk lewat kata sandi atau tautan email, halaman kembali ke tujuan lokal di `next`. Aksi ulasan dari halaman detail menyimpan posisi ulasan, dan daftar favorit menyimpan offset. Tujuan kosong atau tidak valid kembali ke beranda.
 
 ### 4.12 Profil
 
@@ -400,7 +344,7 @@ Jika persentil sama, batas bawah (`≤ P10`, lalu `≤ P25`) berlaku lebih dulu.
 | Tombol utama | "Gunakan lokasi saya" |
 | Saat meminta izin | "Kami butuh lokasi kamu untuk menampilkan tempat makan terdekat." |
 | Izin ditolak | "Lokasi tidak aktif. Aktifkan izin lokasi di browser, atau pilih titik di peta." |
-| Empty nearby | "Belum ada tempat makan dalam radius {r}. Coba perluas radius." |
+| Empty nearby | "Belum ada tempat makan yang cocok." |
 | Tanpa rating | "Belum ada ulasan" |
 | Jam tak diketahui | "Jam buka tidak tersedia" |
 | Analisis usang | "Data kepadatan diperbarui {tanggal}" |

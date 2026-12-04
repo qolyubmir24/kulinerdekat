@@ -122,7 +122,7 @@ export function FavoriteList({
           <p className="mt-1 text-sm text-muted">
             Tekan tombol hati pada tempat yang ingin kamu simpan.
           </p>
-          <Link href="/" className={`mt-3 ${linkClass}`}>
+          <Link href="/terdekat" className={`mt-3 ${linkClass}`}>
             Jelajahi tempat makan
           </Link>
         </div>

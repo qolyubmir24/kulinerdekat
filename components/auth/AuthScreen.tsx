@@ -39,10 +39,10 @@ export async function AuthScreen({
   return (
     <main className="flex min-h-dvh items-center justify-center bg-surface px-4 py-8 sm:px-6">
       <div className="w-full max-w-md rounded-lg border border-border bg-bg p-5 shadow-sm sm:p-8">
-        <Link href="/" className={linkClass}>
+        <Link href="/terdekat" className={linkClass}>
           Kembali ke peta
         </Link>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">
+        <h1 className="font-display text-primary-700 mt-2 text-3xl font-bold tracking-tight">
           {title[mode]}
         </h1>
         {account ? (

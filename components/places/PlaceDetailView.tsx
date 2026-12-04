@@ -65,7 +65,7 @@ export function PlaceDetailView({
             />
             {place.category.label}
           </span>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight lg:text-3xl">
+          <h1 className="font-display text-primary-700 mt-2 text-2xl font-bold tracking-tight lg:text-3xl">
             {place.name}
           </h1>
           <p className="mt-1 text-sm text-muted">

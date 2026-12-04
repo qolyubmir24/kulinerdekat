@@ -1,5 +1,6 @@
 // Kontrak data + fetcher `/api/v1/places/nearby` — API.md §3.1.
 import type { CategorySlug } from "@/lib/categories";
+import { MAX_RADIUS_M } from "@/lib/config";
 import type { NearbyQuery } from "@/lib/validation/places";
 
 export interface NearbyPlace {
@@ -88,7 +89,7 @@ export class NearbyApiError extends Error {
   constructor(
     message: string,
     readonly code?: string,
-    readonly requestId?: string
+    readonly requestId?: string,
   ) {
     super(message);
     this.name = "NearbyApiError";
@@ -97,12 +98,15 @@ export class NearbyApiError extends Error {
 
 export async function fetchNearby(
   query: NearbyQuery,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ): Promise<NearbyResponse> {
-  const response = await fetch(`/api/v1/places/nearby?${buildNearbyQuery(query)}`, {
-    signal,
-    headers: { Accept: "application/json" },
-  });
+  const response = await fetch(
+    `/api/v1/places/nearby?${buildNearbyQuery(query)}`,
+    {
+      signal,
+      headers: { Accept: "application/json" },
+    },
+  );
 
   if (!response.ok) {
     const payload = (await response.json().catch(() => null)) as {
@@ -112,9 +116,21 @@ export async function fetchNearby(
     throw new NearbyApiError(
       payload?.error?.message ?? "Gagal memuat tempat terdekat.",
       payload?.error?.code,
-      payload?.meta?.request_id
+      payload?.meta?.request_id,
     );
   }
 
   return (await response.json()) as NearbyResponse;
+}
+
+export async function fetchNearbyWithAutoRadius(
+  query: NearbyQuery,
+  signal?: AbortSignal,
+): Promise<NearbyResponse> {
+  const result = await fetchNearby(query, signal);
+  if (result.meta.total >= 5 || query.radius >= MAX_RADIUS_M) return result;
+  return fetchNearbyWithAutoRadius(
+    { ...query, radius: Math.min(query.radius * 2, MAX_RADIUS_M) },
+    signal,
+  );
 }

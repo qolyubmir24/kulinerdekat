@@ -1,7 +1,7 @@
 "use client";
 
 import { Crosshair, LoaderCircle } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { UserLocation } from "./types";
 
@@ -24,6 +24,7 @@ export function LocateButton({
   autoStart = false,
 }: LocateButtonProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "active">("idle");
+  const requestedOnStart = useRef(false);
 
   function handleClick() {
     if (!("geolocation" in navigator)) {
@@ -57,7 +58,10 @@ export function LocateButton({
 
   // Remount lewat `key` dari parent = percobaan ulang setelah izin ditolak.
   useEffect(() => {
-    if (autoStart) handleClick();
+    if (autoStart && !requestedOnStart.current) {
+      requestedOnStart.current = true;
+      handleClick();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

@@ -5,6 +5,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import {
   fetchNearby,
+  fetchNearbyWithAutoRadius,
   type NearbyResponse,
   type NearbyApiError,
 } from "@/lib/api/nearby";
@@ -15,6 +16,8 @@ export interface UseNearbyPlacesParams {
   radius: number;
   categories: CategorySlug[];
   openOnly: boolean;
+  autoRadius?: boolean;
+  enabled?: boolean;
 }
 
 export function useNearbyPlaces({
@@ -22,15 +25,26 @@ export function useNearbyPlaces({
   radius,
   categories,
   openOnly,
+  autoRadius = false,
+  enabled = true,
 }: UseNearbyPlacesParams) {
   // Posisi dibulatkan 4 desimal (~11 m) hanya untuk query key, bukan request.
   const keyLat = origin.lat.toFixed(4);
   const keyLng = origin.lng.toFixed(4);
 
   return useQuery<NearbyResponse, NearbyApiError>({
-    queryKey: ["nearby", keyLat, keyLng, radius, categories, openOnly],
+    queryKey: [
+      "nearby",
+      keyLat,
+      keyLng,
+      radius,
+      categories,
+      openOnly,
+      autoRadius,
+    ],
+    enabled,
     queryFn: ({ signal }) =>
-      fetchNearby(
+      (autoRadius ? fetchNearbyWithAutoRadius : fetchNearby)(
         {
           lat: origin.lat,
           lng: origin.lng,
@@ -40,7 +54,7 @@ export function useNearbyPlaces({
           limit: 20,
           offset: 0,
         },
-        signal
+        signal,
       ),
     placeholderData: keepPreviousData,
   });
