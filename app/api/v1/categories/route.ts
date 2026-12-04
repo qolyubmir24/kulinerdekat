@@ -1,26 +1,21 @@
 // GET /api/v1/categories — API.md §3.7. Cache 1 jam (Data Cache + header).
-import { createClient } from "@supabase/supabase-js";
 import { unstable_cache } from "next/cache";
 import type { NextRequest } from "next/server";
 
 import { mapCategoryRow, type CategoryRow } from "@/lib/api/categories";
-import { getEnv } from "@/lib/config";
 import { fail } from "@/lib/http/fail";
 import { ok } from "@/lib/http/ok";
 import { getRequestId } from "@/lib/http/requestId";
+import { getSupabasePublicClient } from "@/lib/supabase/public";
 
 export const runtime = "nodejs";
 
 const getCategories = unstable_cache(
   async () => {
-    const env = getEnv();
     // Tanpa cookie: data publik & cache aman dipakai bersama semua pengguna.
-    const supabase = createClient(
-      env.NEXT_PUBLIC_SUPABASE_URL,
-      env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-      { auth: { persistSession: false, autoRefreshToken: false } }
+    const { data, error } = await getSupabasePublicClient().rpc(
+      "categories_with_counts",
     );
-    const { data, error } = await supabase.rpc("categories_with_counts");
     if (error) throw new Error(error.message);
     return (data ?? []) as unknown as CategoryRow[];
   },

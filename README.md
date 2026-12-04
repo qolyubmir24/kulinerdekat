@@ -8,6 +8,8 @@ Dibangun sebagai proyek mata kuliah GPS semester 5.
 
 ---
 
+**Demo publik** · [KulinerDekat](https://kulinerdekat.vercel.app/)
+
 ## Status
 
 | Milestone | Status |

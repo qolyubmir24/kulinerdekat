@@ -626,7 +626,7 @@ JSON atau parameter yang tidak valid menghasilkan `400`. Secret yang hilang atau
 }
 ```
 
-`503` jika `latest_run` tidak ada atau `place_count = 0`.
+Status `503 DATA_UNAVAILABLE` jika database tidak bisa dibaca, belum ada analisis sukses, atau belum ada tempat aktif. Respons memakai `Cache-Control: no-store`.
 
 ---
 
