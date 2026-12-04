@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
   const meta = { request_id: requestId };
 
   const parsed = placeSearchSchema.safeParse(
-    Object.fromEntries(request.nextUrl.searchParams)
+    Object.fromEntries(request.nextUrl.searchParams),
   );
   if (!parsed.success) {
     return fail(toValidationError(parsed.error), meta);
@@ -32,6 +32,7 @@ export async function GET(request: NextRequest) {
   const categories = query.categories.length > 0 ? query.categories : undefined;
   const bbox = query.bbox;
   const args = {
+    p_open_only: query.open_only,
     p_q: query.q ? escapeLike(query.q) : undefined,
     p_min_lng: bbox?.minLng,
     p_min_lat: bbox?.minLat,
@@ -52,7 +53,7 @@ export async function GET(request: NextRequest) {
     console.error("search RPC gagal", { requestId, message: error.message });
     return fail(
       { code: "INTERNAL_ERROR", message: "Gagal mencari tempat." },
-      meta
+      meta,
     );
   }
 
@@ -63,7 +64,7 @@ export async function GET(request: NextRequest) {
   if (rows.length === 0 && query.offset > 0) {
     const { data: countData, error: countError } = await supabase.rpc(
       "search_places",
-      { ...args, p_limit: 1, p_offset: 0 }
+      { ...args, p_limit: 1, p_offset: 0 },
     );
     if (countError) {
       console.error("search total gagal", {
@@ -72,11 +73,11 @@ export async function GET(request: NextRequest) {
       });
       return fail(
         { code: "INTERNAL_ERROR", message: "Gagal mencari tempat." },
-        meta
+        meta,
       );
     }
     total = Number(
-      (countData as unknown as SearchPlaceRow[] | null)?.[0]?.total_count ?? 0
+      (countData as unknown as SearchPlaceRow[] | null)?.[0]?.total_count ?? 0,
     );
   }
 

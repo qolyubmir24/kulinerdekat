@@ -949,6 +949,7 @@ export type Database = {
           p_min_lat?: number;
           p_min_lng?: number;
           p_offset?: number;
+          p_open_only?: boolean;
           p_q?: string;
           p_sort?: string;
         };

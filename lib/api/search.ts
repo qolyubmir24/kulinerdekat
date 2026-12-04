@@ -60,6 +60,7 @@ export function buildSearchQuery(query: PlaceSearchQuery): string {
     offset: String(query.offset),
   });
   if (query.q) params.set("q", query.q);
+  if (query.open_only) params.set("open_only", "true");
   if (query.bbox) {
     const { minLng, minLat, maxLng, maxLat } = query.bbox;
     params.set("bbox", `${minLng},${minLat},${maxLng},${maxLat}`);

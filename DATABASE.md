@@ -583,6 +583,8 @@ $$;
 
 ### 5.3c `search_places(...)` — pencarian nama + bbox
 
+Varian RPC dengan `p_open_only` menerapkan filter jam buka sebelum penghitungan total dan paginasi. Tempat dengan jam belum diketahui tetap disertakan. Tanda tangan lama tetap tersedia untuk pemanggil sebelumnya.
+
 Dipakai `GET /places` (API §3.2). `total_count` dihitung sebagai window function agar paginasi tidak perlu query hitung terpisah; `is_open_now` dan label kategori konsisten dengan `nearby_places`.
 
 ```sql

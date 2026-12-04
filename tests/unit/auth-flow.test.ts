@@ -124,6 +124,8 @@ describe("form dan URL akun", () => {
       });
     const ok = await authenticate("signup", idle, form());
     expect(ok.status).toBe("success");
+    expect(ok.message).toContain("pilih Masuk");
+    expect(ok.message).not.toContain("tautan konfirmasi");
     expect(await authenticate("signup", idle, form())).toEqual(ok);
     expect(auth.signUp).toHaveBeenCalledWith(
       expect.objectContaining({

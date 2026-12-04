@@ -307,6 +307,8 @@ Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan stri
 
 ---
 
+Pencarian nama mengirim filter jam buka ke `search_places` sebelum penghitungan total dan paginasi.
+
 ## 7. Keamanan
 
 | Area | Kontrol |

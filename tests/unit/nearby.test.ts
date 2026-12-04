@@ -110,6 +110,18 @@ describe("nearbyQuerySchema", () => {
     ).toBe(false);
   });
 
+  it.each(["", "  "])("menolak koordinat kosong %j", (empty) => {
+    expect(
+      nearbyQuerySchema.safeParse({ lat: empty, lng: "110.37" }).success,
+    ).toBe(false);
+    expect(
+      nearbyQuerySchema.safeParse({ lat: "-7.79", lng: empty }).success,
+    ).toBe(false);
+    expect(nearbyQuerySchema.safeParse({ lat: "0", lng: "0" }).success).toBe(
+      true,
+    );
+  });
+
   it("mewajibkan lat dan lng", () => {
     expect(nearbyQuerySchema.safeParse({ lng: "110.36" }).success).toBe(false);
     expect(nearbyQuerySchema.safeParse({ lat: "-7.79" }).success).toBe(false);
