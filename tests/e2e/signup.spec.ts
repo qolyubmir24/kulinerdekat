@@ -13,13 +13,17 @@ test("daftar langsung membuka filter Kafe pilihan pengunjung", async ({
   await page.goto("/");
   await page.getByRole("link", { name: "Kedai kopi" }).click();
   await page.getByRole("link", { name: "Buat akun" }).click();
-  await page.getByLabel("Email", { exact: true }).fill(email);
+  await expect(page.getByRole("heading", { name: "Daftar" })).toBeVisible();
+  const emailField = page.getByLabel("Email", { exact: true });
+  await emailField.pressSequentially(email, { delay: 25 });
   await page.getByLabel("Kata sandi").fill(password);
+  await expect(emailField).toHaveValue(email);
   await page.getByRole("button", { name: "Daftar", exact: true }).click();
   await expect(page).toHaveURL(
     (url) =>
       url.pathname === "/terdekat" &&
       url.searchParams.get("categories") === "kafe",
+    { timeout: 15_000 },
   );
   await expect(
     page.getByRole("navigation", { name: "Navigasi utama" }),

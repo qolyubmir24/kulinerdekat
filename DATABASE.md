@@ -820,7 +820,7 @@ grant select on public.categories, public.places, public.profiles,
 
 -- Tulis milik sendiri (dibatasi policy)
 grant insert, update, delete on public.reviews to authenticated;
-grant insert, delete on public.favorites to authenticated;
+grant select, insert, delete on public.favorites to authenticated;
 grant update on public.profiles to authenticated;
 
 -- Server (ingest/analisis): bypass RLS tetap butuh grant tabel
