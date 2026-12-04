@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M5 — Polish & Rilis (M1 memakai baseline rilis; M4 selesai)
-> **Progress:** 58 / 67 task selesai
+> **Progress:** 67 / 67 task selesai
 > **Diperbarui:** 4 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -38,11 +38,7 @@
 
 ## 2. Next Up
 
-Urutan 3 task teratas yang harus dikerjakan sekarang:
-
-1. [~] **M5-06** — Deploy produksi dan uji workflow analisis — *Ref: ARCHITECTURE §9* (qolyubmir24)
-2. [ ] **M5-01** — Audit a11y (axe) + fallback daftar untuk peta — *Ref: DESIGN §7* (auliacahaya)
-3. [ ] **M5-02** — Lighthouse perf & a11y ≥ 90, LCP < 2,5 s — *Ref: PRD §8* (auliacahaya)
+Seluruh tugas M0–M5 selesai. Hasil verifikasi rilis tercatat pada log di bawah.
 
 ---
 
@@ -160,15 +156,15 @@ M5-02.
 
 | ID | Task | Ref | Owner | Status | PR |
 |---|---|---|---|---|---|
-| M5-01 | Audit a11y (axe) + fallback daftar untuk peta | DESIGN §7 | auliacahaya | [~] | — |
-| M5-02 | Lighthouse perf & a11y ≥ 90, LCP < 2,5 s | PRD §8 | auliacahaya | [~] | — |
-| M5-03 | State offline, error boundary, toast | DESIGN §4.10 | auliacahaya | [~] | — |
-| M5-04 | Rate limit + header CSP | API §5, ARCHITECTURE §7 | qolyubmir24 | [~] | — |
-| M5-05 | E2E Playwright alur utama | AGENTS §11 | qolyubmir24 | [~] | — |
-| M5-06 | Deploy Vercel + env produksi + `/health` monitor + konfigurasi dan uji manual workflow analisis produksi | ARCHITECTURE §9 | qolyubmir24 | [~] | [Deploy Vercel](https://kulinerdekat.vercel.app/) |
-| M5-07 | README + skrip demo + atribusi data | PRD §12 | auliacahaya | [~] | — |
-| M5-08 | Uji reproduksibilitas: reset → ingest → analyze → hasil sama | PRD F10 | qolyubmir24 | [~] | — |
-| M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | qolyubmir24 | [~] | — |
+| M5-01 | Audit a11y (axe) + fallback daftar untuk peta | DESIGN §7 | auliacahaya | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
+| M5-02 | Lighthouse perf & a11y ≥ 90, LCP < 2,5 s | PRD §8 | auliacahaya | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
+| M5-03 | State offline, error boundary, toast | DESIGN §4.10 | auliacahaya | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
+| M5-04 | Rate limit + header CSP | API §5, ARCHITECTURE §7 | qolyubmir24 | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
+| M5-05 | E2E Playwright alur utama | AGENTS §11 | qolyubmir24 | [x] | [#26](https://github.com/qolyubmir24/kulinerdekat/pull/26) |
+| M5-06 | Deploy Vercel + env produksi + `/health` monitor + konfigurasi dan uji manual workflow analisis produksi | ARCHITECTURE §9 | qolyubmir24 | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
+| M5-07 | README + skrip demo + atribusi data | PRD §12 | auliacahaya | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
+| M5-08 | Uji reproduksibilitas: reset → ingest → analyze → hasil sama | PRD F10 | qolyubmir24 | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
+| M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | qolyubmir24 | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
 | M5-10 | Terapkan desain Warm & Fresh dan sederhanakan Terdekat | DESIGN §3, PRD F1–F3 | qolyubmir24 | [x] | [#23](https://github.com/qolyubmir24/kulinerdekat/pull/23) |
 
 **Kriteria selesai M5:** demo siap, deploy publik, dokumentasi lengkap, semua DoD terpenuhi.
@@ -225,3 +221,4 @@ Format:
 | 2026-12-04 | M5-10 · Tentang KulinerDekat pindah ke beranda. Metode dan sumber data dirujuk dari dokumentasi repo. | — |
 | 2026-12-04 | M5-10 · Bagian Tentang serta tautannya dihapus dari beranda dan menu akun. URL lama mengarah langsung ke beranda. | — |
 | 2026-12-04 | M5-10 · Revisi desain, alur masuk, dan footer selesai. Lint, typecheck, unit test, dan tes alur pengunjung lulus. | [#23](https://github.com/qolyubmir24/kulinerdekat/pull/23) |
+| 2026-12-04 | M5-01..09 · Audit axe dan pilihan kawasan lewat keyboard lulus. Lighthouse beranda mobile 98/100 (LCP 1,40 s) dan desktop 100/100 (LCP 0,37 s); aksesibilitas 100 untuk keduanya. P95 endpoint Terdekat 99 ms dari 20 sampel. Semua 22 tes Playwright lulus. Kuota dan monitor aktif; 25 kawasan diekspor. Dua kali reset dan impor menghasilkan sidik jari identik untuk 9.640 POI, 2.520 sel dan 71 klaster. | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) · [#26](https://github.com/qolyubmir24/kulinerdekat/pull/26) · [Reproduksi](https://github.com/qolyubmir24/kulinerdekat/actions/runs/47372393225) · [Monitor](https://github.com/qolyubmir24/kulinerdekat/actions/runs/47372387135) |

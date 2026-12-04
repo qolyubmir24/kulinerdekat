@@ -1,6 +1,6 @@
 {
   "name": "kulinerdekat",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@12.15.0",
   "engines": {
@@ -20,6 +20,7 @@
     "data:osm": "python -m scripts.ingest_osm",
     "data:hours": "tsx scripts/normalize_hours.ts",
     "data:cluster-labels": "tsx scripts/label_clusters.ts",
+    "demo:check": "node scripts/demo-smoke.mjs",
     "data:export-hotspots": "tsx scripts/export_hotspots.ts",
     "analyze": "python -m scripts.analyze"
   },
