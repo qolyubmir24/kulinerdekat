@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [ ] **M5-06** — Deploy produksi dan uji workflow analisis — *Ref: ARCHITECTURE §9* (qolyubmir24)
+1. [~] **M5-06** — Deploy produksi dan uji workflow analisis — *Ref: ARCHITECTURE §9* (qolyubmir24)
 2. [ ] **M5-01** — Audit a11y (axe) + fallback daftar untuk peta — *Ref: DESIGN §7* (auliacahaya)
 3. [ ] **M5-02** — Lighthouse perf & a11y ≥ 90, LCP < 2,5 s — *Ref: PRD §8* (auliacahaya)
 
@@ -165,7 +165,7 @@ M5-02.
 | M5-03 | State offline, error boundary, toast | DESIGN §4.10 | auliacahaya | [ ] | — |
 | M5-04 | Rate limit + header CSP | API §5, ARCHITECTURE §7 | qolyubmir24 | [ ] | — |
 | M5-05 | E2E Playwright alur utama | AGENTS §11 | qolyubmir24 | [ ] | — |
-| M5-06 | Deploy Vercel + env produksi + `/health` monitor + konfigurasi dan uji manual workflow analisis produksi | ARCHITECTURE §9 | qolyubmir24 | [ ] | — |
+| M5-06 | Deploy Vercel + env produksi + `/health` monitor + konfigurasi dan uji manual workflow analisis produksi | ARCHITECTURE §9 | qolyubmir24 | [~] | [Deploy Vercel](https://kulinerdekat.vercel.app/) |
 | M5-07 | README + skrip demo + atribusi data | PRD §12 | auliacahaya | [ ] | — |
 | M5-08 | Uji reproduksibilitas: reset → ingest → analyze → hasil sama | PRD F10 | qolyubmir24 | [ ] | — |
 | M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | qolyubmir24 | [ ] | — |
