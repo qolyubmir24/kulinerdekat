@@ -103,7 +103,7 @@ kulinerdekat/
 │  ├─ profil/page.tsx                # ubah nama tampilan (F6, protected)
 │  ├─ masuk/page.tsx                 # login (F6)
 │  ├─ daftar/page.tsx                # registrasi (F6)
-│  ├─ tentang/page.tsx               # metode & sumber data (statis)
+│  ├─ tentang/page.tsx               # pengalihan URL lama ke beranda
 │  ├─ auth/callback/route.ts         # PKCE atau token hash email → sesi
 │  └─ api/v1/
 │     ├─ places/route.ts
@@ -312,6 +312,7 @@ Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan stri
 | Area | Kontrol |
 |---|---|
 | Autentikasi | Supabase Auth (email+password / magic link), cookie `@supabase/ssr` dengan `SameSite=Lax` dan `Secure` di produksi |
+| Otorisasi halaman | `/terdekat`, `/hotspot`, dan `/favorit` memverifikasi akun di Server Component dan mengarahkan pengunjung ke `/masuk` dengan tujuan lokal `next`. |
 | Otorisasi data | RLS di setiap tabel; policy `auth.uid() = user_id` |
 | Data master | Hanya `service_role` (server) — tidak pernah dikirim ke browser |
 | Input | Zod di setiap route handler dan form |

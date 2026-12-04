@@ -3,10 +3,14 @@ import Link from "next/link";
 
 import { SignOutForm } from "@/components/auth/SignOutForm";
 import { authPageHref } from "@/lib/auth/redirect";
-import { getAccountName } from "@/lib/auth/account";
 
-export async function UserMenu({ current }: { current: string }) {
-  const name = await getAccountName();
+export function UserMenu({
+  current,
+  name,
+}: {
+  current: string;
+  name: string | null;
+}) {
   if (!name) {
     return (
       <div className="flex items-center gap-1">
@@ -19,7 +23,7 @@ export async function UserMenu({ current }: { current: string }) {
         {current === "/" && (
           <Link
             href="/daftar"
-            className="hidden min-h-11 items-center rounded-lg bg-primary-500 px-3 text-sm font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:inline-flex"
+            className="inline-flex min-h-11 items-center rounded-lg bg-primary-500 px-2.5 text-xs font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:px-3 sm:text-sm"
           >
             Daftar
           </Link>
@@ -45,13 +49,6 @@ export async function UserMenu({ current }: { current: string }) {
           className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500 aria-[current=page]:text-primary-700"
         >
           Profil saya
-        </Link>
-        <Link
-          href="/tentang"
-          aria-current={current === "/tentang" ? "page" : undefined}
-          className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary-500 aria-[current=page]:text-primary-700"
-        >
-          Tentang KulinerDekat
         </Link>
         <SignOutForm />
       </div>

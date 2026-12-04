@@ -649,6 +649,8 @@ RPC menerima tiga bilangan bulat positif dan mengembalikan UUID run. Setiap pema
 3. Jalankan DBSCAN dengan urutan `(source, source_id)` agar hasil dapat diulang. Simpan semua klaster dan hitung kategori dominan dari anggota DBSCAN. Klaster dengan ≥ 20 POI memenuhi ambang hotspot. Gunakan convex hull sebagai poligon. Jika hull berupa titik atau garis, gunakan buffer 1 m. Untuk seri pada kategori dominan, pilih slug terkecil.
 4. Isi `grid_cells.cluster_id` jika pusat sel jatuh dalam poligon klaster. Jika ada beberapa kandidat, pilih klaster dengan jumlah POI terbesar, lalu ID terkecil. Simpan poligon dan pusat sel atau klaster dalam EPSG:4326.
 
+Kepadatan menggambarkan jumlah tempat makan tercatat per luas area. Kelengkapan data bervariasi antarwilayah, dan batas klaster dapat berubah ketika data atau parameter berubah. Rujukan algoritme tersedia di [dokumentasi ST_ClusterDBSCAN](https://postgis.net/docs/ST_ClusterDBSCAN.html).
+
 Hasil grid dan klaster di-*rollback* bersama jika analisis gagal. Baris `analysis_runs` tetap tersimpan dengan `status = 'failed'` dan pesan error. Run sukses sebelumnya tetap tersedia.
 
 Jalankan `pip install -r scripts/requirements.txt`, lalu `pnpm analyze` dengan `DATABASE_URL` yang punya izin menjalankan RPC dan membaca status run. Skrip mencetak UUID dan ringkasan atau keluar dengan kode 1 jika gagal. Implementasi RPC ada di [migrasi M3-01](./supabase/migrations/20261202000006_m3_run_analysis.sql).

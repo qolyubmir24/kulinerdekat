@@ -84,6 +84,8 @@ pnpm dev                             # http://localhost:3000
 
 ---
 
+Untuk menjalankan skenario Playwright yang membutuhkan sesi, isi `E2E_ACCOUNT_EMAIL` dan `E2E_ACCOUNT_PASSWORD` dengan kredensial akun uji yang sudah aktif sebagai environment variables. Skenario pengunjung tetap berjalan tanpa kredensial.
+
 ## Struktur
 
 ```
@@ -123,7 +125,7 @@ Arsitektur lengkap: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## Data & Atribusi
 
-Data POI berasal dari [Overture Maps Foundation](https://docs.overturemaps.org/attribution/#places), dengan lisensi sesuai penyedia data, dan [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), dengan lisensi ODbL. Peta dasar default memakai tile OpenStreetMap Standard dengan atribusi di peta. Halaman `/tentang` menjelaskan metode analisis, cakupan, dan atribusi.
+Data POI berasal dari [Overture Maps Foundation](https://docs.overturemaps.org/attribution/#places), dengan lisensi sesuai penyedia data, dan [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), dengan lisensi ODbL. Peta dasar default memakai tile OpenStreetMap Standard dengan atribusi di peta. Metode analisis dan wilayah studi dijelaskan di [DATABASE.md §5.4](./DATABASE.md#54-run_analysis--grid--dbscan).
 
 Rating dan ulasan berasal dari pengguna aplikasi ini — bukan salinan dari layanan pihak ketiga.
 

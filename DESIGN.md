@@ -128,9 +128,9 @@ spacing: 0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 56, 72  (px)
 
 ### 3.1 Landing page dan desktop
 
-`/` menampilkan landing publik dengan palet Forest Green, Tangerine, Butter Yellow, Warm Cream, Soft Sage, dan Charcoal. Hero hijau tua memakai foto ilustrasi gudeg, bagian kategori berlatar kuning, dan ajakan eksplorasi memakai hijau sage serta peta ilustratif beratribusi OpenStreetMap. Tombol **Cari kuliner terdekat** membuka `/terdekat` dan meminta izin lokasi. Kategori membuka daftar dengan filter yang sesuai.
+`/` menampilkan landing publik dengan palet Forest Green, Tangerine, Butter Yellow, Warm Cream, Soft Sage, dan Charcoal. Hero hijau tua memakai foto ilustrasi gudeg, bagian kategori berlatar kuning, dan ajakan eksplorasi memakai hijau sage serta peta ilustratif beratribusi OpenStreetMap. Pengunjung melihat **Masuk** dan **Daftar** di header desktop dan ponsel. Tombol pencarian, kategori, dan peta membawa pengunjung ke halaman masuk dengan tujuan semula. Setelah masuk, **Cari kuliner terdekat** meminta izin lokasi dan kategori membuka daftar dengan filter yang sesuai.
 
-Di `/terdekat`, daftar dengan kolom pencarian nama dan tombol **Filter** berada di kiri, dengan peta di kanan. Pilihan marker dan daftar saling tersinkron. Navigasi utama menyediakan **Terdekat**, **Eksplorasi**, dan **Tersimpan**. Logo kembali ke beranda.
+Di `/terdekat`, daftar dengan kolom pencarian nama dan tombol **Filter** berada di kiri, dengan peta di kanan. Pilihan marker dan daftar saling tersinkron. Navigasi utama menyediakan **Terdekat**, **Eksplorasi**, dan **Tersimpan** bagi pengguna yang sudah masuk. Logo kembali ke beranda.
 
 ### 3.2 Mobile (< 1024 px)
 
@@ -138,7 +138,7 @@ Terdekat membuka daftar. Tombol **Lihat peta** mengganti tampilan ke peta, dan p
 
 ### 3.3 Halaman Eksplorasi
 
-Peta langsung menampilkan lingkaran berukuran seragam di pusat kawasan. Warna bergerak dari kuning ke oranye pekat untuk menandai empat tingkat kepadatan relatif terhadap rentang kepadatan kawasan pada hasil terbaru. Pilih lingkaran, namanya, atau opsi **Pilih kawasan** untuk melihat jumlah dan daftar tempat makan. Grid dan pin individual dapat dibuka melalui **Tampilan peta**. Statistik dan tautan metode tersedia di **Ringkasan peta**.
+Peta langsung menampilkan lingkaran berukuran seragam di pusat kawasan. Warna bergerak dari kuning ke oranye pekat untuk menandai empat tingkat kepadatan relatif terhadap rentang kepadatan kawasan pada hasil terbaru. Pilih lingkaran, namanya, atau opsi **Pilih kawasan** untuk melihat jumlah dan daftar tempat makan. Grid dan pin individual dapat dibuka melalui **Tampilan peta**. Statistik tersedia di **Ringkasan peta**.
 
 ### 3.4 Halaman Detail Tempat
 
@@ -280,7 +280,7 @@ Tamu dan pengguna yang masuk dapat melihat rata-rata, jumlah ulasan, dan distrib
 | Error API | "Gagal memuat data" + tombol "Coba lagi" + kode request |
 | Offline | banner "Kamu sedang offline" |
 | Izin lokasi ditolak | kartu bantuan 3 langkah + "Pilih titik di peta" |
-| Data analisis belum ada | "Analisis hotspot belum dijalankan" + tautan ke `/tentang` |
+| Data analisis belum ada | "Ringkasan peta belum tersedia." |
 
 ### 4.11 UserMenu
 

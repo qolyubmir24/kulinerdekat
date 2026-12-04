@@ -1,7 +1,7 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M5 — Polish & Rilis (M1 memakai baseline rilis; M4 selesai)
-> **Progress:** 57 / 67 task selesai
+> **Progress:** 58 / 67 task selesai
 > **Diperbarui:** 4 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
@@ -40,7 +40,7 @@
 
 Urutan 3 task teratas yang harus dikerjakan sekarang:
 
-1. [~] **M5-10** — Terapkan desain Warm & Fresh dan sederhanakan Terdekat — *Ref: DESIGN §3, PRD F1–F3* (qolyubmir24)
+1. [ ] **M5-06** — Deploy produksi dan uji workflow analisis — *Ref: ARCHITECTURE §9* (qolyubmir24)
 2. [ ] **M5-01** — Audit a11y (axe) + fallback daftar untuk peta — *Ref: DESIGN §7* (auliacahaya)
 3. [ ] **M5-02** — Lighthouse perf & a11y ≥ 90, LCP < 2,5 s — *Ref: PRD §8* (auliacahaya)
 
@@ -169,7 +169,7 @@ M5-02.
 | M5-07 | README + skrip demo + atribusi data | PRD §12 | auliacahaya | [ ] | — |
 | M5-08 | Uji reproduksibilitas: reset → ingest → analyze → hasil sama | PRD F10 | qolyubmir24 | [ ] | — |
 | M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | qolyubmir24 | [ ] | — |
-| M5-10 | Terapkan desain Warm & Fresh dan sederhanakan Terdekat | DESIGN §3, PRD F1–F3 | qolyubmir24 | [~] | — |
+| M5-10 | Terapkan desain Warm & Fresh dan sederhanakan Terdekat | DESIGN §3, PRD F1–F3 | qolyubmir24 | [x] | [#23](https://github.com/qolyubmir24/kulinerdekat/pull/23) |
 
 **Kriteria selesai M5:** demo siap, deploy publik, dokumentasi lengkap, semua DoD terpenuhi.
 
@@ -221,3 +221,7 @@ Format:
 | 2026-12-03 | Dataset terverifikasi berisi 9.640 tempat aktif, 317 di antaranya memiliki jam buka. Dataset ini disetujui sebagai baseline rilis awal. | [v0.1.0](https://github.com/qolyubmir24/kulinerdekat/releases/tag/v0.1.0) |
 | 2026-12-04 | M5-10 · Implementasi Warm & Fresh tersedia pada branch `feat/warm-fresh` untuk ditinjau. Landing, navigasi, radius otomatis, dan pencarian nama terhubung ke fitur asli. | — |
 | 2026-12-04 | M5-10 · Landing memakai foto ilustrasi gudeg serta blok warna Warm & Fresh. Peta Eksplorasi menampilkan lingkaran berwarna berdasarkan kepadatan dan menyimpan pengaturan teknis di panel opsional. | — |
+| 2026-12-04 | M5-10 · Header dan akses Terdekat, Eksplorasi, serta Tersimpan mengikuti sesi. Ajakan di landing tetap membawa pengguna ke tujuan semula setelah masuk. | — |
+| 2026-12-04 | M5-10 · Tentang KulinerDekat pindah ke beranda. Metode dan sumber data dirujuk dari dokumentasi repo. | — |
+| 2026-12-04 | M5-10 · Bagian Tentang serta tautannya dihapus dari beranda dan menu akun. URL lama mengarah langsung ke beranda. | — |
+| 2026-12-04 | M5-10 · Revisi desain, alur masuk, dan footer selesai. Lint, typecheck, unit test, dan tes alur pengunjung lulus. | [#23](https://github.com/qolyubmir24/kulinerdekat/pull/23) |

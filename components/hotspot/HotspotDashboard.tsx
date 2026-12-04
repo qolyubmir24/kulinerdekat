@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 
 import { ClusterPanel } from "@/components/hotspot/ClusterPanel";
@@ -127,12 +126,6 @@ export function HotspotDashboard() {
             Ringkasan peta
           </summary>
           <StatsStrip />
-          <Link
-            href="/tentang"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-700 underline"
-          >
-            Tentang peta
-          </Link>
         </details>
       </aside>
     </div>

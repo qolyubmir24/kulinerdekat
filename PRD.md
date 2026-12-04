@@ -121,7 +121,7 @@ Prioritas memakai MoSCoW: **M**ust / **S**hould / **C**ould.
 - [ ] Mengklik item menyorot marker terkait dan sebaliknya (dua arah).
 - [ ] Radius otomatis dimulai dari 1.000 m dan diperluas bila hasil belum mencapai lima tempat, hingga batas 5.000 m. Area kembali ke ukuran awal ketika lokasi atau filter berubah.
 - [ ] Hasil kosong menawarkan pilihan mengganti filter atau memilih area lain pada peta. Kegagalan jaringan menawarkan coba lagi.
-- [ ] Landing page di `/` membuka `/terdekat`. Pada ponsel, daftar tampil lebih dulu dan peta tersedia lewat tombol "Lihat peta".
+- [ ] Landing page di `/` mengarahkan pengunjung untuk masuk sebelum membuka `/terdekat`. Pada ponsel, daftar tampil lebih dulu dan peta tersedia lewat tombol "Lihat peta".
 - [ ] Server merespons dengan `meta.total` dan `meta.radius_m`.
 
 ---
@@ -171,8 +171,8 @@ Prioritas memakai MoSCoW: **M**ust / **S**hould / **C**ould.
 **Acceptance criteria**
 - [ ] Registrasi & login via email + password (Supabase Auth), plus opsi *magic link*.
 - [ ] Sesi persist antar-refresh; logout menghapus sesi.
-- [ ] Halaman terproteksi (`/favorit`) mengarahkan ke `/masuk` bila belum login.
-- [ ] Seusai masuk, pengguna kembali ke tujuan lokal dari parameter `next`, termasuk posisi daftar atau bagian ulasan. Jika tujuan tidak valid, aplikasi membuka peta.
+- [ ] Navigasi Terdekat, Eksplorasi, dan Tersimpan hanya tampil setelah masuk. Halaman `/terdekat`, `/hotspot`, dan `/favorit` mengarahkan pengunjung ke `/masuk` bila belum punya sesi.
+- [ ] Seusai masuk, pengguna kembali ke tujuan lokal dari parameter `next`, termasuk posisi daftar atau bagian ulasan. Jika tujuan tidak valid, aplikasi membuka beranda.
 - [ ] Nama tampilan default = bagian lokal email; dapat diubah di halaman profil.
 - [ ] Validasi: email format valid, password minimal 8 karakter.
 - [ ] Pesan error tidak membocorkan apakah email terdaftar.
@@ -288,9 +288,9 @@ Buka aplikasi
 
 ---
 
-## 12. Halaman Tentang dan Pertanyaan Terbuka
+## 12. Dokumentasi dan Pertanyaan Terbuka
 
-Halaman statis `/tentang` menjelaskan wilayah studi, grid, DBSCAN, keterbatasan data, serta sumber data dan atribusinya. Kredit penyedia tile aktif juga tampil langsung di peta.
+Alamat lama `/tentang` mengarah ke beranda. Metodologi ada di [DATABASE.md §5.4](./DATABASE.md#54-run_analysis--grid--dbscan) dan sumber data di [README](./README.md#data--atribusi). Kredit penyedia tile aktif tampil langsung di peta.
 
 1. Apakah demo akan dijalankan offline? Jika ya, perlu seed SQL mandiri tanpa Supabase.
 2. Apakah diperlukan ekspor CSV hasil analisis hotspot untuk lampiran laporan?

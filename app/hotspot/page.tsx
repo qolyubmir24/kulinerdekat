@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 
 import { HotspotDashboard } from "@/components/hotspot/HotspotDashboard";
 import { SiteHeader } from "@/components/ui/SiteHeader";
+import { getProtectedPageAccount } from "@/lib/auth/account";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Kawasan kuliner Jogja" };
 
-export default function HotspotPage() {
+export default async function HotspotPage() {
+  const account = await getProtectedPageAccount("/hotspot");
+  if (!account) throw new Error("Layanan akun belum dapat dihubungi.");
   return (
     <div className="flex min-h-dvh flex-col bg-bg lg:h-dvh">
       <SiteHeader current="/hotspot" />

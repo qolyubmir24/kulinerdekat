@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./authenticated";
 
 // Smoke test M2: peta + daftar terdekat + sinkronisasi marker ↔ kartu (PRD F1–F2).
 const YOGYAKARTA = { latitude: -7.7942, longitude: 110.3695 };
@@ -26,7 +26,7 @@ test("menampilkan peta, daftar terdekat, dan marker yang tersinkron", async ({
   await expect(markers.first()).toBeVisible();
 
   // Klik kartu pertama → pin terkait aktif.
-  await page.getByRole("listitem").first().getByRole("button").click();
+  await page.getByRole("listitem").first().getByRole("button").first().click();
   await expect(page.locator(".kd-marker--active")).toHaveCount(1);
 
   // Lokasi perangkat menjadi pusat pencarian. Halo digambar di Canvas Leaflet.

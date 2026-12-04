@@ -12,6 +12,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { SiteHeader } from "@/components/ui/SiteHeader";
+import { getAccountName } from "@/lib/auth/account";
+import { authPageHref } from "@/lib/auth/redirect";
 
 const categories = [
   { label: "Restoran", slug: "restoran", Icon: Utensils, tint: "bg-cream" },
@@ -23,10 +25,13 @@ const categories = [
 const actionClass =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4";
 
-export function LandingPage() {
+export async function LandingPage() {
+  const accountName = await getAccountName();
+  const featureHref = (destination: string) =>
+    accountName ? destination : authPageHref("/masuk", destination);
   return (
     <div className="min-h-dvh bg-cream">
-      <SiteHeader current="/" />
+      <SiteHeader current="/" accountName={accountName} />
       <main>
         <section className="relative isolate overflow-hidden bg-primary-500 text-inverse">
           <div
@@ -50,7 +55,7 @@ export function LandingPage() {
               </p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <Link
-                  href="/terdekat?locate=1"
+                  href={featureHref("/terdekat?locate=1")}
                   prefetch={false}
                   className={`${actionClass} bg-butter text-primary-700 hover:bg-cream focus-visible:outline-butter`}
                 >
@@ -58,13 +63,18 @@ export function LandingPage() {
                   Cari kuliner terdekat
                 </Link>
                 <Link
-                  href="/hotspot"
+                  href={featureHref("/hotspot")}
                   className={`${actionClass} border border-cream/60 text-inverse hover:bg-inverse/10 focus-visible:outline-butter`}
                 >
                   Lihat kawasan kuliner{" "}
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
+              {!accountName && (
+                <p className="mt-3 text-sm text-cream/90">
+                  Masuk atau daftar untuk mulai menjelajah.
+                </p>
+              )}
             </div>
             <figure className="relative isolate mx-auto w-full max-w-2xl pb-3 pl-2 sm:pb-5 sm:pl-4">
               <div
@@ -96,7 +106,7 @@ export function LandingPage() {
               {categories.map(({ label, slug, Icon, tint }) => (
                 <Link
                   key={slug}
-                  href={`/terdekat?categories=${slug}`}
+                  href={featureHref(`/terdekat?categories=${slug}`)}
                   className={`flex min-h-14 items-center gap-2 rounded-2xl px-3 py-3 font-semibold text-primary-700 shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 ${tint}`}
                 >
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-500 text-inverse">
@@ -123,7 +133,7 @@ export function LandingPage() {
                 makan dan kafe yang lebih rapat.
               </p>
               <Link
-                href="/hotspot"
+                href={featureHref("/hotspot")}
                 className={`${actionClass} mt-4 bg-primary-500 text-inverse hover:bg-primary-600 focus-visible:outline-primary-700`}
               >
                 Buka peta kuliner{" "}
@@ -165,14 +175,8 @@ export function LandingPage() {
         </section>
       </main>
       <footer className="bg-primary-700 text-cream">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm sm:px-7 lg:px-10">
-          <span className="font-semibold">KulinerDekat</span>
-          <Link
-            className="inline-flex min-h-11 items-center underline"
-            href="/tentang"
-          >
-            Tentang KulinerDekat
-          </Link>
+        <div className="mx-auto max-w-7xl px-4 py-5 text-sm font-semibold sm:px-7 lg:px-10">
+          KulinerDekat
         </div>
       </footer>
     </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 
 import { fetchHotspotStats } from "@/lib/api/hotspots";
 import { formatAnalysisTime, formatNumber } from "@/lib/geo/format";
@@ -51,17 +50,9 @@ export function StatsStrip() {
       );
     }
     return (
-      <div className="mt-1 flex flex-wrap items-center gap-x-2 text-sm">
-        <p role="status" className="text-muted">
-          Analisis hotspot belum tersedia.
-        </p>
-        <Link
-          href="/tentang"
-          className="inline-flex min-h-11 items-center rounded-md px-2 font-semibold text-primary-700 underline focus-visible:outline-2 focus-visible:outline-primary-500"
-        >
-          Baca metode analisis
-        </Link>
-      </div>
+      <p role="status" className="mt-1 text-sm text-muted">
+        Ringkasan peta belum tersedia.
+      </p>
     );
   }
 

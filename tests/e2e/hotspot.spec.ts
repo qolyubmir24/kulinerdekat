@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./authenticated";
 
 const centroid = { lat: -7.7956, lng: 110.3695 };
 const runId = "ad15a93e-b86a-49e9-905a-2ed5ecbca87a";
@@ -254,15 +254,11 @@ test("menampilkan status kosong ketika analisis belum tersedia", async ({
   );
   await page.goto("/hotspot");
   await page.getByText("Ringkasan peta", { exact: true }).click();
-  await expect(
-    page.getByText("Analisis hotspot belum tersedia."),
-  ).toBeVisible();
+  await expect(page.getByText("Ringkasan peta belum tersedia.")).toBeVisible();
   await expect(
     page.getByText("Peta kawasan kuliner belum bisa dimuat."),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Baca metode analisis" }).click();
-  await expect(page).toHaveURL(/\/tentang$/);
   await expect(
-    page.getByRole("heading", { name: "Metode analisis" }),
-  ).toBeVisible();
+    page.getByRole("link", { name: "Baca metode analisis" }),
+  ).toHaveCount(0);
 });
