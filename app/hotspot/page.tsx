@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 
 import { HotspotDashboard } from "@/components/hotspot/HotspotDashboard";
-import { StatsStrip } from "@/components/hotspot/StatsStrip";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 
-export const metadata: Metadata = { title: "Hotspot kuliner" };
+export const metadata: Metadata = { title: "Kawasan kuliner Jogja" };
 
 export default function HotspotPage() {
   return (
@@ -13,13 +12,26 @@ export default function HotspotPage() {
       <main className="flex min-h-0 flex-1 flex-col">
         <div className="shrink-0 border-b border-border bg-primary-50 px-4 py-3 lg:px-6">
           <h1 className="font-display text-2xl font-bold tracking-tight text-primary-700">
-            Hotspot kuliner Yogyakarta
+            Kawasan kuliner Jogja
           </h1>
           <p className="text-sm text-muted">
-            Warna menunjukkan kepadatan tempat makan, tanpa data jumlah
-            pengunjung.
+            Semakin pekat lingkarannya, semakin rapat pilihan tempat makan di
+            kawasan itu.
           </p>
-          <StatsStrip />
+          <div
+            className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted"
+            role="group"
+            aria-label="Skala kepadatan tempat makan"
+          >
+            <span>Lebih renggang</span>
+            <span className="flex gap-1" aria-hidden="true">
+              <span className="size-3 rounded-full border border-kawasan-4/35 bg-kawasan-1" />
+              <span className="size-3 rounded-full bg-kawasan-2" />
+              <span className="size-3 rounded-full bg-kawasan-3" />
+              <span className="size-3 rounded-full bg-kawasan-4" />
+            </span>
+            <span>Lebih rapat</span>
+          </div>
         </div>
         <HotspotDashboard />
       </main>

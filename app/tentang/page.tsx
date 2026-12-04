@@ -30,13 +30,7 @@ const sources = [
     name: "© OpenStreetMap contributors",
     url: "https://www.openstreetmap.org/copyright",
     description:
-      "Data pelengkap dari Overpass dan nama kawasan dari Nominatim. Data OpenStreetMap tersedia dengan lisensi ODbL.",
-  },
-  {
-    name: "© CARTO",
-    url: "https://carto.com/attribution/",
-    description:
-      "Penyedia peta dasar Positron berbasis OpenStreetMap. Kredit penyedia tile aktif tampil langsung di peta.",
+      "Sumber peta dasar, data pelengkap dari Overpass, dan nama kawasan dari Nominatim. Data OpenStreetMap tersedia dengan lisensi ODbL.",
   },
 ];
 

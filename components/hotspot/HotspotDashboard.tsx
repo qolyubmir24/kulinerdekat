@@ -1,9 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 
 import { ClusterPanel } from "@/components/hotspot/ClusterPanel";
+import { StatsStrip } from "@/components/hotspot/StatsStrip";
 import { MapView } from "@/components/map/MapView";
 import { hotspotsOptions, type Hotspot } from "@/lib/api/hotspots";
 import { MAP_CENTER, MAP_ZOOM_DEFAULT } from "@/lib/config";
@@ -34,7 +36,7 @@ export function HotspotDashboard() {
   return (
     <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
       <section
-        aria-label="Peta hotspot kuliner"
+        aria-label="Peta kawasan kuliner"
         className="h-[52dvh] min-h-80 shrink-0 lg:h-auto lg:min-h-0 lg:min-w-0 lg:flex-1"
       >
         <MapView
@@ -48,7 +50,7 @@ export function HotspotDashboard() {
         />
       </section>
       <aside
-        aria-label="Klaster hotspot"
+        aria-label="Pilihan kawasan kuliner"
         className="min-w-0 border-t border-border px-4 py-3 lg:w-80 lg:shrink-0 lg:overflow-y-auto lg:border-l lg:border-t-0 xl:w-96"
       >
         {data && data.data.length > 0 ? (
@@ -57,7 +59,7 @@ export function HotspotDashboard() {
               htmlFor="hotspot-cluster"
               className="block text-sm font-semibold"
             >
-              Pilih klaster
+              Pilih kawasan
             </label>
             <select
               id="hotspot-cluster"
@@ -87,7 +89,7 @@ export function HotspotDashboard() {
               <option value="">Pilih kawasan</option>
               {data.data.map((cluster) => (
                 <option key={cluster.cluster_id} value={cluster.cluster_id}>
-                  {cluster.label} · #{cluster.cluster_id}
+                  {cluster.label}
                 </option>
               ))}
             </select>
@@ -101,8 +103,8 @@ export function HotspotDashboard() {
               />
             ) : (
               <p className="mt-3 text-sm text-muted">
-                Pilih nama atau garis batas klaster di peta untuk melihat
-                rinciannya.
+                Pilih lingkaran di peta untuk melihat tempat makan di kawasan
+                tersebut.
               </p>
             )}
             <p className="mt-4 text-xs text-muted">
@@ -117,9 +119,21 @@ export function HotspotDashboard() {
           </>
         ) : (
           <p className="text-sm text-muted">
-            Rincian kawasan akan tampil setelah klaster tersedia.
+            Rincian akan tampil saat kawasan tersedia.
           </p>
         )}
+        <details className="mt-3 border-t border-border pt-1">
+          <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-primary-700">
+            Ringkasan peta
+          </summary>
+          <StatsStrip />
+          <Link
+            href="/tentang"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-700 underline"
+          >
+            Tentang peta
+          </Link>
+        </details>
       </aside>
     </div>
   );

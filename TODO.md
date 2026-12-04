@@ -220,3 +220,4 @@ Format:
 | 2026-12-03 | M4-10 · Tes trigger agregasi dan RLS lulus dua kali di PostgreSQL 17 Supabase. Pembulatan, kiriman ganda, penolakan edit/hapus oleh akun lain, dan pengembalian agregat ke nol diverifikasi. Fixture dibatalkan. | [#22](https://github.com/qolyubmir24/kulinerdekat/pull/22) |
 | 2026-12-03 | Dataset terverifikasi berisi 9.640 tempat aktif, 317 di antaranya memiliki jam buka. Dataset ini disetujui sebagai baseline rilis awal. | [v0.1.0](https://github.com/qolyubmir24/kulinerdekat/releases/tag/v0.1.0) |
 | 2026-12-04 | M5-10 · Implementasi Warm & Fresh tersedia pada branch `feat/warm-fresh` untuk ditinjau. Landing, navigasi, radius otomatis, dan pencarian nama terhubung ke fitur asli. | — |
+| 2026-12-04 | M5-10 · Landing memakai foto ilustrasi gudeg serta blok warna Warm & Fresh. Peta Eksplorasi menampilkan lingkaran berwarna berdasarkan kepadatan dan menyimpan pengaturan teknis di panel opsional. | — |

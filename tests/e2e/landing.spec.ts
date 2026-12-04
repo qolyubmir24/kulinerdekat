@@ -20,6 +20,12 @@ test("landing meminta lokasi melalui CTA dan filter kategori membuka Terdekat", 
   await expect(
     page.getByRole("heading", { name: "Makan enak, nggak harus jauh." }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: /Sepiring gudeg Jogja/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Lihat kawasan kuliner" }),
+  ).toHaveAttribute("href", "/hotspot");
   await expect(page.locator("html")).not.toHaveAttribute(
     "data-location-requested",
     "true",

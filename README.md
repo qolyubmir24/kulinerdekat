@@ -123,7 +123,7 @@ Arsitektur lengkap: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## Data & Atribusi
 
-Data POI berasal dari [Overture Maps Foundation](https://docs.overturemaps.org/attribution/#places), dengan lisensi sesuai penyedia data, dan [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), dengan lisensi ODbL. Kredit [© CARTO](https://carto.com/attribution/) tampil bersama kredit OpenStreetMap saat memakai peta dasar CARTO. Halaman `/tentang` menjelaskan metode analisis, cakupan, dan atribusi.
+Data POI berasal dari [Overture Maps Foundation](https://docs.overturemaps.org/attribution/#places), dengan lisensi sesuai penyedia data, dan [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), dengan lisensi ODbL. Peta dasar default memakai tile OpenStreetMap Standard dengan atribusi di peta. Halaman `/tentang` menjelaskan metode analisis, cakupan, dan atribusi.
 
 Rating dan ulasan berasal dari pengguna aplikasi ini — bukan salinan dari layanan pihak ketiga.
 

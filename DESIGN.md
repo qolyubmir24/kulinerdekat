@@ -128,7 +128,7 @@ spacing: 0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 56, 72  (px)
 
 ### 3.1 Landing page dan desktop
 
-`/` menampilkan landing publik dengan palet Forest Green, Tangerine, Butter Yellow, Warm Cream, Soft Sage, dan Charcoal. Hero, kategori, dan ajakan eksplorasi memakai peta ilustratif beratribusi OpenStreetMap. Tombol **Cari kuliner terdekat** membuka `/terdekat` dan meminta izin lokasi. Kategori membuka daftar dengan filter yang sesuai.
+`/` menampilkan landing publik dengan palet Forest Green, Tangerine, Butter Yellow, Warm Cream, Soft Sage, dan Charcoal. Hero hijau tua memakai foto ilustrasi gudeg, bagian kategori berlatar kuning, dan ajakan eksplorasi memakai hijau sage serta peta ilustratif beratribusi OpenStreetMap. Tombol **Cari kuliner terdekat** membuka `/terdekat` dan meminta izin lokasi. Kategori membuka daftar dengan filter yang sesuai.
 
 Di `/terdekat`, daftar dengan kolom pencarian nama dan tombol **Filter** berada di kiri, dengan peta di kanan. Pilihan marker dan daftar saling tersinkron. Navigasi utama menyediakan **Terdekat**, **Eksplorasi**, dan **Tersimpan**. Logo kembali ke beranda.
 
@@ -136,21 +136,9 @@ Di `/terdekat`, daftar dengan kolom pencarian nama dan tombol **Filter** berada 
 
 Terdekat membuka daftar. Tombol **Lihat peta** mengganti tampilan ke peta, dan panel di bagian bawah menunjukkan tempat yang dipilih atau petunjuk memilih lokasi manual. Tombol **Lihat daftar** mengembalikan tampilan daftar.
 
-### 3.3 Halaman Hotspot
+### 3.3 Halaman Eksplorasi
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ Header: logo · tab · profil                                  │
-├──────────────────────────────────────────────────────────────┤
-│ StatsStrip: 18.432 POI · 241 sel hotspot · 604 sel sepi      │
-│             · 14 klaster · 5,86 km² · dihitung 30 Nov       │
-├──────────────────────────────────────────────────────────────┤
-│ Peta (100%) + legenda 5 kelas + toggle Marker/Grid/Hotspot   │
-│                                                              │
-│ Panel kanan (klik klaster): nama kawasan, jumlah POI,        │
-│ kepadatan, kategori dominan, top 5 tempat                    │
-└──────────────────────────────────────────────────────────────┘
-```
+Peta langsung menampilkan lingkaran berukuran seragam di pusat kawasan. Warna bergerak dari kuning ke oranye pekat untuk menandai empat tingkat kepadatan relatif terhadap rentang kepadatan kawasan pada hasil terbaru. Pilih lingkaran, namanya, atau opsi **Pilih kawasan** untuk melihat jumlah dan daftar tempat makan. Grid dan pin individual dapat dibuka melalui **Tampilan peta**. Statistik dan tautan metode tersedia di **Ringkasan peta**.
 
 ### 3.4 Halaman Detail Tempat
 
@@ -241,7 +229,7 @@ Segmented control vertikal di kanan atas peta:
 
 - Ketiganya bisa aktif bersamaan. Urutan dari bawah ke atas: grid, batas dan label klaster, pin tempat makan, lalu penanda lokasi pengguna.
 - Ikon dan label dengan tooltip desktop. Status tiap tombol diumumkan lewat `aria-pressed`.
-- Terdekat membuka peta dengan Marker aktif. Hotspot membuka peta dengan Kepadatan dan Hotspot aktif. Jika Marker diaktifkan di halaman Hotspot, peta menampilkan hingga 20 tempat dalam radius 1 km dari pusat peta. Klik pin untuk membuka detail tempat.
+- Terdekat membuka peta dengan Marker aktif. Eksplorasi membuka peta dengan lingkaran kawasan aktif. Grid dan pin tempat dapat dibuka lewat Tampilan peta. Jika Marker diaktifkan di halaman Hotspot, peta menampilkan hingga 20 tempat dalam radius 1 km dari pusat peta. Klik pin untuk membuka detail tempat.
 - Tombol Marker mengatur pin tempat makan. Penanda lokasi pengguna tetap terlihat selama lokasi tersedia.
 
 ### 4.6 HotspotLegend
@@ -263,7 +251,7 @@ Sumber: Overture + OSM · dihitung 30 Nov 2026
 
 ### 4.7 ClusterPanel
 
-Kartu tampil di kanan peta pada desktop dan di bawah peta pada ponsel. Pilih klaster dari nama atau garis batasnya di peta, atau lewat pemilih kawasan. Kartu menampilkan nama kawasan (dari reverse geocode), `poi_count`, `density_per_km2`, kategori dominan, dan hingga lima tempat unggulan. Tombol "Lihat 20 tempat di sini" mencari hingga 20 tempat dalam radius 1 km dari centroid klaster.
+Kartu tampil di kanan peta pada desktop dan di bawah peta pada ponsel. Pilih kawasan dari lingkaran, nama di peta, atau pemilih kawasan. Kartu menampilkan nama kawasan, jumlah tempat makan, kategori yang paling banyak, dan hingga lima tempat unggulan. Tombol "Lihat 20 tempat di sini" mencari hingga 20 tempat dalam radius 1 km dari centroid klaster.
 
 StatsStrip menampilkan jumlah tempat makan, sel hotspot, sel sepi, jumlah klaster, luas gabungan klaster, dan waktu analisis dalam WIB.
 
@@ -315,8 +303,8 @@ Tautan **Favorit saya** di menu akun membuka daftar pribadi, dari simpanan terba
 | Aspek | Nilai |
 |---|---|
 | Library | Leaflet 1.9 + react-leaflet 5 (dynamic import, `ssr:false`) |
-| Tile default | CARTO Positron (`light_all`), attribution wajib |
-| Tile alternatif | OSM standard (fallback bila CARTO gagal) |
+| Tile default | OpenStreetMap Standard, attribution wajib |
+| Tile alternatif | Penyedia yang dikonfigurasi lewat environment variables |
 | Pusat awal | `-7.7956, 110.3695` |
 | Zoom awal | 13 (kota), 15 setelah lokasi diketahui |
 | Zoom kontrol | 3–19 |
@@ -329,11 +317,11 @@ Tautan **Favorit saya** di menu akun membuka daftar pribadi, dari simpanan terba
 
 Aktifkan grid dari tombol **Kepadatan** pada peta terdekat. Grid digambar di pane Canvas di bawah marker. Tooltip muncul saat hover atau tap dan menampilkan jumlah POI, kategori dominan, dan status sel. Tap pada sel aktif membuka tooltip. Untuk memilih pusat pencarian pada area grid, matikan layer **Kepadatan** terlebih dahulu.
 
-Tombol **Hotspot** menampilkan batas putus-putus dan nama kawasan. Batas berada di atas grid, dan marker tempat makan tetap di urutan teratas. Label kawasan tampil mulai zoom 13. Area dalam batas klaster tetap dapat dipakai untuk membuka tooltip sel grid.
+Tombol **Hotspot** menampilkan lingkaran dan nama kawasan. Lingkaran berada di atas grid, dan marker tempat makan tetap di urutan teratas. Label kawasan tampil mulai zoom 14 atau saat kawasan dipilih. Lingkaran menunjukkan pusat kawasan secara visual. Poligon analisis tetap dipakai untuk perhitungan.
 
 Jika persentil sama, batas bawah (`≤ P10`, lalu `≤ P25`) berlaku lebih dulu. Sel setelah dua batas itu diberi warna hotspot saat `≥ P90`, warna normal saat `≤ P75`, dan warna padat untuk sisanya. Status pada tooltip tetap memakai `properties.class` dari API.
 
-> Attribution wajib tampil: `© OpenStreetMap contributors © CARTO`. Tidak boleh ditutupi bottom sheet.
+> Attribution peta dasar wajib tampil. Peta default memakai `© OpenStreetMap contributors`. Tidak boleh ditutupi bottom sheet.
 
 ---
 

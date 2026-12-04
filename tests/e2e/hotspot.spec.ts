@@ -87,8 +87,17 @@ for (const width of [360, 1280]) {
               ...cluster,
               geom: { type: "MultiPolygon", coordinates: [[ring]] },
             },
+            {
+              ...cluster,
+              cluster_id: 1,
+              label: "Kawasan Lebih Renggang",
+              centroid: { lat: -7.7905, lng: 110.3745 },
+              poi_count: 30,
+              density_per_km2: 36,
+              geom: { type: "MultiPolygon", coordinates: [[ring]] },
+            },
           ],
-          meta: { ...meta, total: 1, thresholds: { eps_m: 300, minpoints: 8 } },
+          meta: { ...meta, total: 2, thresholds: { eps_m: 300, minpoints: 8 } },
         },
       }),
     );
@@ -121,6 +130,7 @@ for (const width of [360, 1280]) {
     );
     await page.goto("/hotspot");
 
+    await page.getByText("Ringkasan peta", { exact: true }).click();
     const stats = page.getByRole("region", {
       name: "Ringkasan statistik hotspot",
     });
@@ -131,40 +141,28 @@ for (const width of [360, 1280]) {
       page.getByRole("link", { name: "Eksplorasi", exact: true }),
     ).toHaveAttribute("aria-current", "page");
 
+    await page.getByText("Ringkasan peta", { exact: true }).click();
     const legend = page.getByText("Kepadatan per sel 500 m", { exact: true });
-    await legend.click();
+    await expect(legend).toHaveCount(0);
 
     const label = page.locator(".kd-hotspot-label", { hasText: cluster.label });
-    if (width === 1280) {
-      const outline = page.locator(
-        ".leaflet-hotspot-outlines-pane path.leaflet-interactive",
-      );
-      await expect(outline).toBeVisible();
-      const point = await outline.evaluate((node) => {
-        const path = node as SVGPathElement;
-        const matrix = path.getScreenCTM();
-        if (!matrix) return null;
-        for (let offset = 0; offset < path.getTotalLength(); offset += 2) {
-          const { x, y } = path
-            .getPointAtLength(offset)
-            .matrixTransform(matrix);
-          if (document.elementFromPoint(x, y) === path) return { x, y };
-        }
-        return null;
-      });
-      if (!point)
-        throw new Error("Tidak menemukan garis batas yang dapat diklik.");
-      await page.mouse.click(point.x, point.y);
-    } else {
-      // Marker Leaflet menempatkan pusat ikon pada elemen induk berukuran nol.
-      await label.getByText(cluster.label, { exact: true }).click();
-    }
+    const circles = page.locator(
+      ".leaflet-hotspot-circles-pane path.leaflet-interactive",
+    );
+    await expect(circles).toHaveCount(2);
+    await expect(circles.first()).toHaveAttribute("fill", "#fde68a");
+    await expect(circles.last()).toHaveAttribute("fill", "#a83a16");
+    await expect(circles.last()).toHaveAttribute("d", /a24,24/);
+    await expect(label).toHaveCount(0);
+    await circles.last().click({ position: { x: 24, y: 8 } });
+    await expect(label.getByText(cluster.label, { exact: true })).toBeVisible();
 
     const panel = page.getByRole("region", { name: cluster.label });
     await expect(
       panel.getByRole("heading", { name: cluster.label }),
     ).toBeFocused();
-    await expect(panel).toContainText("173,8 POI/km²");
+    await expect(panel).toContainText("73");
+    await expect(panel).toContainText("Restoran");
     await expect(
       panel.getByRole("link", { name: /Gudeg Uji/ }),
     ).toHaveAttribute("href", `/place/${placeId}`);
@@ -184,23 +182,26 @@ for (const width of [360, 1280]) {
     await expect(
       panel.getByRole("region", { name: "Dalam 1 km dari pusat klaster" }),
     ).toContainText("120 m");
-    await panel.getByRole("button", { name: "Tutup rincian klaster" }).click();
+    await panel.getByRole("button", { name: "Tutup rincian kawasan" }).click();
     await expect(panel).toHaveCount(0);
-    await expect(page.getByLabel("Pilih klaster")).toBeFocused();
+    await expect(page.getByLabel("Pilih kawasan")).toBeFocused();
 
+    await page.getByText("Tampilan peta", { exact: true }).click();
     const layers = page.getByRole("group", { name: "Layer peta" });
     const markers = layers.getByRole("button", { name: "Marker" });
     const grid = layers.getByRole("button", { name: "Kepadatan" });
     const hotspots = layers.getByRole("button", { name: "Hotspot" });
     const pin = page.getByRole("button", { name: "Gudeg Uji — Restoran" });
     await expect(markers).toHaveAttribute("aria-pressed", "false");
+    await expect(grid).toHaveAttribute("aria-pressed", "false");
+    await grid.click();
     await markers.press("Space");
     await expect(pin).toBeVisible();
     for (const button of [markers, grid, hotspots]) {
       await expect(button).toHaveAttribute("aria-pressed", "true");
       expect((await button.boundingBox())?.height).toBeGreaterThanOrEqual(44);
     }
-    // Pin dan label klaster berada pada koordinat yang sama.
+    // Pin dan lingkaran kawasan berada pada koordinat yang sama.
     const pinBox = await pin.boundingBox();
     if (!pinBox) throw new Error("Marker belum terlihat.");
     const pinIsOnTop = await pin.evaluate(
@@ -219,9 +220,10 @@ for (const width of [360, 1280]) {
 
     await hotspots.click();
     await expect(label).toHaveCount(0);
+    await expect(circles).toHaveCount(0);
     await expect(pin).toBeVisible();
     await hotspots.click();
-    await expect(label.getByText(cluster.label)).toBeVisible();
+    await expect(circles).toHaveCount(2);
 
     await markers.click();
     await expect(pin).toHaveCount(0);
@@ -251,11 +253,12 @@ test("menampilkan status kosong ketika analisis belum tersedia", async ({
     route.fulfill({ status: 503 }),
   );
   await page.goto("/hotspot");
+  await page.getByText("Ringkasan peta", { exact: true }).click();
   await expect(
     page.getByText("Analisis hotspot belum tersedia."),
   ).toBeVisible();
   await expect(
-    page.getByText("Analisis hotspot belum dijalankan."),
+    page.getByText("Peta kawasan kuliner belum bisa dimuat."),
   ).toBeVisible();
   await page.getByRole("link", { name: "Baca metode analisis" }).click();
   await expect(page).toHaveURL(/\/tentang$/);

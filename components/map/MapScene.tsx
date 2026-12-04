@@ -46,7 +46,7 @@ export default function MapScene({
 }: MapSceneProps) {
   const [visible, setVisible] = useState<MapLayerVisibility>({
     markers: !hotspot,
-    grid: Boolean(hotspot),
+    grid: false,
     hotspots: Boolean(hotspot),
   });
 
@@ -76,6 +76,7 @@ export default function MapScene({
         {userLocation && <UserLocationMarker location={userLocation} />}
       </MapShell>
       <LayerToggle
+        compact={Boolean(hotspot)}
         visible={visible}
         onToggle={(layer) =>
           setVisible((current) => ({ ...current, [layer]: !current[layer] }))

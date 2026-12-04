@@ -25,7 +25,7 @@ flowchart LR
     OV["Overture Maps<br/>[Data Provider]"]
     OSM["OpenStreetMap / Overpass<br/>[Data Provider]"]
     NOM["Nominatim<br/>[Geocoding]"]
-    TILE["Tile Server<br/>CARTO / OSM"]
+    TILE["Tile Server<br/>OpenStreetMap Standard"]
     SB["Supabase<br/>[Auth + Postgres/PostGIS]"]
 
     U -->|"HTTPS"| KD
@@ -287,7 +287,7 @@ Di `/terdekat`, TanStack Query memperluas radius berdasarkan respons API yang be
 
 `LayerToggle` mengubah visibilitas tiga layer secara independen. Pane grid (350) dan klaster (450) tetap ada selama peta terbuka agar renderer bisa dipakai kembali saat layer dinyalakan. Pin POI memakai pane marker Leaflet (600), diikuti penanda lokasi pengguna (625). Di `/hotspot`, `ViewportPlaceMarkers` mengambil maksimal 20 POI dari `/places/nearby` dalam radius 1 km setelah pusat peta berubah.
 
-Pada `/hotspot`, `StatsStrip` membaca `/stats/summary`. Memilih klaster membuka `ClusterPanel` dan memuat `/hotspots/{clusterId}`. Detail hanya digabungkan jika `run_id` sama karena ID klaster dapat dipakai ulang pada run baru. `ClusterNearby` memakai `/places/nearby` dengan centroid klaster dan radius standar 1 km.
+Pada `/hotspot`, `HotspotLayer` menggambar lingkaran Leaflet di centroid dan memetakan `density_per_km2` ke empat warna berdasarkan rentang data run aktif. Poligon PostGIS tetap menjadi dasar analisis. `StatsStrip` di bagian Ringkasan peta membaca `/stats/summary`. Memilih kawasan membuka `ClusterPanel` dan memuat `/hotspots/{clusterId}`. Detail hanya digabungkan jika `run_id` sama karena ID klaster dapat dipakai ulang pada run baru. `ClusterNearby` memakai `/places/nearby` dengan centroid klaster dan radius standar 1 km.
 
 Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan strip statistik memakai `stats_summary`. Rincian tempat dalam panel mengikuti data POI aktif, dengan cache 10 menit seperti statistik.
 
@@ -328,7 +328,7 @@ Header membaca cookie per request. Identitas diverifikasi lewat `getClaims()` se
 
 ```
 default-src 'self';
-img-src 'self' data: https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org;
+img-src 'self' data: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org;
 connect-src 'self' https://*.supabase.co;
 style-src 'self' 'unsafe-inline';
 script-src 'self';
