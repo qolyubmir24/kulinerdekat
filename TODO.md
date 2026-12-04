@@ -166,7 +166,6 @@ M5-02.
 | M5-08 | Uji reproduksibilitas: reset → ingest → analyze → hasil sama | PRD F10 | qolyubmir24 | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
 | M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | qolyubmir24 | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
 | M5-10 | Terapkan desain Warm & Fresh dan sederhanakan Terdekat | DESIGN §3, PRD F1–F3 | qolyubmir24 | [x] | [#23](https://github.com/qolyubmir24/kulinerdekat/pull/23) |
-
 | M5-11 | Perbaiki umpan balik daftar, filter jam buka, dan validasi koordinat | API §3.1–3.2, PRD F3 dan F6 | qolyubmir24 | [x] | [#28](https://github.com/qolyubmir24/kulinerdekat/pull/28) |
 
 **Kriteria selesai M5:** demo siap, deploy publik, dokumentasi lengkap, semua DoD terpenuhi.
