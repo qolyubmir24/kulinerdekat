@@ -12,13 +12,21 @@ const categoriesParam = z
     (value ?? "")
       .split(",")
       .map((item) => item.trim())
-      .filter(Boolean)
+      .filter(Boolean),
   )
   .pipe(z.array(z.enum(CATEGORY_SLUGS)));
 
+const emptyToUndefined = (value: unknown) =>
+  typeof value === "string" && value.trim() === "" ? undefined : value;
+
+const openOnlyParam = z
+  .enum(["true", "false"])
+  .default("false")
+  .transform((value) => value === "true");
+
 export const nearbyQuerySchema = z.object({
-  lat: z.coerce.number().min(-90).max(90),
-  lng: z.coerce.number().min(-180).max(180),
+  lat: z.preprocess(emptyToUndefined, z.coerce.number().min(-90).max(90)),
+  lng: z.preprocess(emptyToUndefined, z.coerce.number().min(-180).max(180)),
   radius: z.coerce
     .number()
     .int()
@@ -26,19 +34,12 @@ export const nearbyQuerySchema = z.object({
     .max(MAX_RADIUS_M)
     .default(DEFAULT_RADIUS_M),
   categories: categoriesParam,
-  open_only: z
-    .enum(["true", "false"])
-    .default("false")
-    .transform((value) => value === "true"),
+  open_only: openOnlyParam,
   limit: z.coerce.number().int().min(1).max(50).default(20),
   offset: z.coerce.number().int().min(0).default(0),
 });
 
 export type NearbyQuery = z.infer<typeof nearbyQuerySchema>;
-
-/** `?q=` / `?bbox=` kosong diperlakukan seperti tidak dikirim. */
-const emptyToUndefined = (value: unknown) =>
-  typeof value === "string" && value.trim() === "" ? undefined : value;
 
 const searchTextParam = z.preprocess(
   emptyToUndefined,
@@ -47,7 +48,7 @@ const searchTextParam = z.preprocess(
     .trim()
     .min(2, "Minimal 2 karakter.")
     .max(100, "Maksimal 100 karakter.")
-    .optional()
+    .optional(),
 );
 
 /** `minLng,minLat,maxLng,maxLat` → objek tervalidasi (API.md §3.2). */
@@ -56,7 +57,9 @@ export const bboxParam = z.preprocess(
   z
     .string()
     .transform((value, ctx) => {
-      const parts = value.split(",").map((part) => part.trim() ? Number(part) : NaN);
+      const parts = value
+        .split(",")
+        .map((part) => (part.trim() ? Number(part) : NaN));
       if (parts.length !== 4 || parts.some((part) => !Number.isFinite(part))) {
         ctx.addIssue({
           code: "custom",
@@ -86,7 +89,7 @@ export const bboxParam = z.preprocess(
       }
       return { minLng, minLat, maxLng, maxLat };
     })
-    .optional()
+    .optional(),
 );
 
 export const placeSearchSchema = z
@@ -94,6 +97,7 @@ export const placeSearchSchema = z
     q: searchTextParam,
     bbox: bboxParam,
     categories: categoriesParam,
+    open_only: openOnlyParam,
     sort: z.enum(["relevance", "rating", "name"]).default("relevance"),
     limit: z.coerce.number().int().min(1).max(50).default(20),
     offset: z.coerce.number().int().min(0).default(0),
@@ -109,7 +113,7 @@ export type PlaceSearchQuery = z.infer<typeof placeSearchSchema>;
 const optionalCoordinate = (min: number, max: number) =>
   z.preprocess(
     emptyToUndefined,
-    z.coerce.number().min(min).max(max).optional()
+    z.coerce.number().min(min).max(max).optional(),
   );
 
 const placeDetailQueryBase = z.object({
@@ -122,7 +126,7 @@ export const placeDetailQuerySchema = placeDetailQueryBase.refine(
   {
     message: "lat dan lng harus dikirim bersama.",
     path: ["lat"],
-  }
+  },
 );
 
 export type PlaceDetailQuery = z.infer<typeof placeDetailQuerySchema>;

@@ -1,8 +1,8 @@
 # TODO — KulinerDekat
 
 > **Milestone aktif:** M5 — Polish & Rilis (M1 memakai baseline rilis; M4 selesai)
-> **Progress:** 67 / 67 task selesai
-> **Diperbarui:** 4 Desember 2026
+> **Progress:** 68 / 68 task selesai
+> **Diperbarui:** 5 Desember 2026
 > **Dokumen acuan:** [PRD.md](./PRD.md) · [TECH_STACK.md](./TECH_STACK.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [DATABASE.md](./DATABASE.md) · [API.md](./API.md) · [DESIGN.md](./DESIGN.md) · [AGENTS.md](./AGENTS.md)
 
 ---
@@ -167,6 +167,8 @@ M5-02.
 | M5-09 | Ekspor CSV hotspot untuk lampiran laporan | PRD §12 | qolyubmir24 | [x] | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) |
 | M5-10 | Terapkan desain Warm & Fresh dan sederhanakan Terdekat | DESIGN §3, PRD F1–F3 | qolyubmir24 | [x] | [#23](https://github.com/qolyubmir24/kulinerdekat/pull/23) |
 
+| M5-11 | Perbaiki umpan balik daftar, filter jam buka, dan validasi koordinat | API §3.1–3.2, PRD F3 dan F6 | qolyubmir24 | [x] | [#28](https://github.com/qolyubmir24/kulinerdekat/pull/28) |
+
 **Kriteria selesai M5:** demo siap, deploy publik, dokumentasi lengkap, semua DoD terpenuhi.
 
 ---
@@ -222,3 +224,4 @@ Format:
 | 2026-12-04 | M5-10 · Bagian Tentang serta tautannya dihapus dari beranda dan menu akun. URL lama mengarah langsung ke beranda. | — |
 | 2026-12-04 | M5-10 · Revisi desain, alur masuk, dan footer selesai. Lint, typecheck, unit test, dan tes alur pengunjung lulus. | [#23](https://github.com/qolyubmir24/kulinerdekat/pull/23) |
 | 2026-12-04 | M5-01..09 · Audit axe dan pilihan kawasan lewat keyboard lulus. Lighthouse beranda mobile 98/100 (LCP 1,40 s) dan desktop 100/100 (LCP 0,37 s); aksesibilitas 100 untuk keduanya. P95 endpoint Terdekat 99 ms dari 20 sampel. Semua 22 tes Playwright lulus. Kuota dan monitor aktif; 25 kawasan diekspor. Dua kali reset dan impor menghasilkan sidik jari identik untuk 9.640 POI, 2.520 sel dan 71 klaster. | [#25](https://github.com/qolyubmir24/kulinerdekat/pull/25) · [#26](https://github.com/qolyubmir24/kulinerdekat/pull/26) · [Reproduksi](https://github.com/qolyubmir24/kulinerdekat/actions/runs/47372393225) · [Monitor](https://github.com/qolyubmir24/kulinerdekat/actions/runs/47372387135) |
+| 2026-12-05 | M5-11 · Perbaiki tiga temuan bug hunt. Tes regresi validasi koordinat, pendaftaran berulang, dan filter SQL sebelum paginasi lulus. | [#28](https://github.com/qolyubmir24/kulinerdekat/pull/28) |

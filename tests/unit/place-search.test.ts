@@ -53,14 +53,14 @@ describe("placeSearchSchema", () => {
 
   it("menolak bbox dengan format/urutan salah", () => {
     expect(placeSearchSchema.safeParse({ bbox: "1,2,3" }).success).toBe(false);
+    expect(placeSearchSchema.safeParse({ bbox: "a,b,c,d" }).success).toBe(
+      false,
+    );
     expect(
-      placeSearchSchema.safeParse({ bbox: "a,b,c,d" }).success
+      placeSearchSchema.safeParse({ bbox: "110.4,-7.78,110.34,-7.82" }).success,
     ).toBe(false);
     expect(
-      placeSearchSchema.safeParse({ bbox: "110.4,-7.78,110.34,-7.82" }).success
-    ).toBe(false);
-    expect(
-      placeSearchSchema.safeParse({ bbox: "110.34,-7.82,110.4,91" }).success
+      placeSearchSchema.safeParse({ bbox: "110.34,-7.82,110.4,91" }).success,
     ).toBe(false);
   });
 
@@ -75,13 +75,13 @@ describe("placeSearchSchema", () => {
     expect(parsed.sort).toBe("rating");
     expect(parsed.limit).toBe(5);
     expect(
-      placeSearchSchema.safeParse({ q: "nasi", categories: "pizza" }).success
+      placeSearchSchema.safeParse({ q: "nasi", categories: "pizza" }).success,
     ).toBe(false);
     expect(
-      placeSearchSchema.safeParse({ q: "nasi", sort: "jarak" }).success
+      placeSearchSchema.safeParse({ q: "nasi", sort: "jarak" }).success,
     ).toBe(false);
     expect(
-      placeSearchSchema.safeParse({ q: "nasi", limit: "51" }).success
+      placeSearchSchema.safeParse({ q: "nasi", limit: "51" }).success,
     ).toBe(false);
   });
 });
@@ -111,13 +111,13 @@ describe("placeDetailQuerySchema", () => {
 
   it("menolak lat/lng tidak berpasangan atau di luar batas", () => {
     expect(placeDetailQuerySchema.safeParse({ lat: "-7.79" }).success).toBe(
-      false
+      false,
     );
     expect(placeDetailQuerySchema.safeParse({ lng: "110.36" }).success).toBe(
-      false
+      false,
     );
     expect(
-      placeDetailQuerySchema.safeParse({ lat: "91", lng: "110.36" }).success
+      placeDetailQuerySchema.safeParse({ lat: "91", lng: "110.36" }).success,
     ).toBe(false);
   });
 });
@@ -125,7 +125,7 @@ describe("placeDetailQuerySchema", () => {
 describe("placeIdSchema", () => {
   it("menerima UUID dan menolak selainnya", () => {
     expect(
-      placeIdSchema.safeParse("0f9d2c1e-6b0a-4c7e-9a51-2f7b7d0f4a11").success
+      placeIdSchema.safeParse("0f9d2c1e-6b0a-4c7e-9a51-2f7b7d0f4a11").success,
     ).toBe(true);
     expect(placeIdSchema.safeParse("bukan-uuid").success).toBe(false);
   });
@@ -169,6 +169,7 @@ describe("buildSearchQuery", () => {
       q: "nasi",
       bbox: "110.34,-7.82,110.40,-7.78",
       categories: "kafe",
+      open_only: "true",
       sort: "rating",
       limit: "3",
     });
@@ -176,6 +177,7 @@ describe("buildSearchQuery", () => {
     expect(params.get("q")).toBe("nasi");
     expect(params.get("bbox")).toBe("110.34,-7.82,110.4,-7.78");
     expect(params.get("categories")).toBe("kafe");
+    expect(params.get("open_only")).toBe("true");
     expect(params.get("sort")).toBe("rating");
     expect(params.get("limit")).toBe("3");
   });
@@ -196,7 +198,7 @@ describe("parsePlaceHours", () => {
       parsePlaceHours({
         raw: "Mo-Su 08:00-22:00",
         rules: [{ days: [1, 2, 3, 4, 5, 6, 7], open: "08:00", close: "22:00" }],
-      })
+      }),
     ).toEqual({
       raw: "Mo-Su 08:00-22:00",
       rules: [{ days: [1, 2, 3, 4, 5, 6, 7], open: "08:00", close: "22:00" }],
@@ -210,7 +212,7 @@ describe("parsePlaceHours", () => {
       parsePlaceHours({
         raw: "x",
         rules: [{ days: [0], open: "8:00", close: "22:00" }],
-      })
+      }),
     ).toBeNull();
   });
 });
@@ -256,14 +258,14 @@ describe("mapPlaceDetailRow", () => {
     expect(
       mapPlaceDetailRow(
         { ...detailRow, categories: [{ label: "Kafe" }] },
-        { isOpenNow: null, distanceM: null, isFavorite: false }
-      ).category.label
+        { isOpenNow: null, distanceM: null, isFavorite: false },
+      ).category.label,
     ).toBe("Kafe");
     expect(
       mapPlaceDetailRow(
         { ...detailRow, categories: null },
-        { isOpenNow: null, distanceM: null, isFavorite: false }
-      ).category.label
+        { isOpenNow: null, distanceM: null, isFavorite: false },
+      ).category.label,
     ).toBe("Kafe");
   });
 });

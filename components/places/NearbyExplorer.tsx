@@ -58,25 +58,29 @@ export function NearbyExplorer({
     enabled: !query,
   });
   const searchResults = useQuery({
-    queryKey: ["place-search", query, categories],
+    queryKey: ["place-search", query, categories, openOnly],
     queryFn: ({ signal }) =>
       fetchPlaceSearch(
-        { q: query, categories, sort: "relevance", limit: 20, offset: 0 },
+        {
+          q: query,
+          categories,
+          open_only: openOnly,
+          sort: "relevance",
+          limit: 20,
+          offset: 0,
+        },
         signal,
       ),
     enabled: Boolean(query),
   });
   const activeQuery = query ? searchResults : nearby;
-  const namedPlaces = searchResults.data?.data
-    .filter((place) => !openOnly || place.is_open_now !== false)
-    .map((place) => ({
-      ...place,
-      distance_m: Math.round(haversineMeters(origin, place)),
-      thumbnail: null,
-    }));
+  const namedPlaces = searchResults.data?.data.map((place) => ({
+    ...place,
+    distance_m: Math.round(haversineMeters(origin, place)),
+    thumbnail: null,
+  }));
   const places = (query ? namedPlaces : nearby.data?.data) ?? [];
-  const total =
-    query && openOnly ? places.length : (activeQuery.data?.meta.total ?? 0);
+  const total = activeQuery.data?.meta.total ?? 0;
   const selected = places.find((place) => place.id === selectedId);
 
   function changeFilters(patch: Partial<ExplorerState>) {

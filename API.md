@@ -186,6 +186,7 @@ Pencarian nama dan/atau bbox (untuk menjelajah peta tanpa lokasi).
 | `q` | string | — | min. 2 karakter, pencarian `ILIKE '%q%'` |
 | `bbox` | csv | — | `minLng,minLat,maxLng,maxLat` |
 | `categories` | csv | — | filter kategori |
+| `open_only` | bool | `false` | Filter tempat sebelum penghitungan total dan paginasi; jam yang belum diketahui tetap disertakan. |
 | `sort` | enum | `relevance` | `relevance` \| `rating` \| `name` |
 | `limit` / `offset` | int | 20 / 0 | maks 50 |
 

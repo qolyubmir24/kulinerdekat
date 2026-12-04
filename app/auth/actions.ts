@@ -99,7 +99,7 @@ export async function authenticate(
     status: "success",
     message:
       mode === "signup"
-        ? "Jika alamat ini bisa digunakan untuk mendaftar, tautan konfirmasi akan dikirim. Periksa kotak masuk dan folder spam."
+        ? "Pendaftaran belum selesai. Coba lagi atau pilih Masuk jika kamu sudah punya akun."
         : "Jika alamat ini bisa digunakan untuk masuk, tautan masuk akan dikirim. Periksa kotak masuk dan folder spam.",
   };
 }
