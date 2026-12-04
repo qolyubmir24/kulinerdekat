@@ -18,13 +18,15 @@ vi.mock("@/lib/favorites/favorites", () => ({
 
 const id = "8cfbdf2a-5a40-44db-b8f8-c636f0c56b2e";
 const placeId = "7d432c44-d9d8-4c6c-bc39-16242df998df";
-const supabase = {} as NonNullable<
+const rpc = vi.fn();
+const supabase = { rpc } as unknown as NonNullable<
   Awaited<ReturnType<typeof getVerifiedAccount>>
 >["supabase"];
 const base = "http://localhost/api/v1/favorites";
 
 beforeEach(() => {
   vi.resetAllMocks();
+  rpc.mockResolvedValue({ data: 0, error: null });
   vi.mocked(getVerifiedAccount).mockResolvedValue({
     id,
     supabase,
@@ -39,6 +41,14 @@ function post(body: unknown) {
 }
 
 describe("API favorit", () => {
+  it("mengembalikan Retry-After ketika kuota akun habis", async () => {
+    rpc.mockResolvedValue({ data: 12, error: null });
+    const response = await post({ place_id: placeId });
+    expect(response.status).toBe(429);
+    expect(response.headers.get("retry-after")).toBe("12");
+    expect(addFavorite).not.toHaveBeenCalled();
+  });
+
   it("membatasi daftar ke akun terverifikasi dan mendukung filter tempat", async () => {
     vi.mocked(listFavorites).mockResolvedValue({ data: [], total: 21 });
     const response = await GET(

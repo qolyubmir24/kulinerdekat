@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Providers } from "@/app/providers";
 import { NearbyExplorer } from "@/components/places/NearbyExplorer";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { getProtectedPageAccount } from "@/lib/auth/account";
@@ -24,14 +25,16 @@ export default async function NearbyPage({
   if (!account) throw new Error("Layanan akun belum dapat dihubungi.");
   const initial = parseExplorerParams(params);
   return (
-    <div className="flex min-h-dvh flex-col bg-cream lg:h-dvh">
-      <SiteHeader current="/terdekat" />
-      <NearbyExplorer
-        key={query}
-        initial={initial}
-        locateOnStart={params.get("locate") === "1"}
-        accountId={account.id}
-      />
-    </div>
+    <Providers>
+      <div className="flex min-h-dvh flex-col bg-cream lg:h-dvh">
+        <SiteHeader current="/terdekat" />
+        <NearbyExplorer
+          key={query}
+          initial={initial}
+          locateOnStart={params.get("locate") === "1"}
+          accountId={account.id}
+        />
+      </div>
+    </Providers>
   );
 }

@@ -64,6 +64,7 @@ export async function LandingPage() {
                 </Link>
                 <Link
                   href={featureHref("/hotspot")}
+                  prefetch={false}
                   className={`${actionClass} border border-cream/60 text-inverse hover:bg-inverse/10 focus-visible:outline-butter`}
                 >
                   Lihat kawasan kuliner{" "}
@@ -107,6 +108,7 @@ export async function LandingPage() {
                 <Link
                   key={slug}
                   href={featureHref(`/terdekat?categories=${slug}`)}
+                  prefetch={false}
                   className={`flex min-h-14 items-center gap-2 rounded-2xl px-3 py-3 font-semibold text-primary-700 shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 ${tint}`}
                 >
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-500 text-inverse">
@@ -134,6 +136,7 @@ export async function LandingPage() {
               </p>
               <Link
                 href={featureHref("/hotspot")}
+                prefetch={false}
                 className={`${actionClass} mt-4 bg-primary-500 text-inverse hover:bg-primary-600 focus-visible:outline-primary-700`}
               >
                 Buka peta kuliner{" "}

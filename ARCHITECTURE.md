@@ -325,17 +325,23 @@ Daftar klaster memakai `hotspots_list`, panel membaca `hotspot_detail`, dan stri
 
 Header membaca cookie per request. Identitas diverifikasi lewat `getClaims()` sebelum nama profil dibaca. Server Action `signOut` menggunakan scope `local`. Saat cookie sesi sudah bersih, aplikasi mengarahkan browser ke peta.
 
-### CSP yang direncanakan
+### Kebijakan CSP
 
 ```
 default-src 'self';
 img-src 'self' data: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org;
 connect-src 'self' https://*.supabase.co;
 style-src 'self' 'unsafe-inline';
-script-src 'self';
+script-src 'self' 'unsafe-inline';
+object-src 'none';
+base-uri 'self';
+form-action 'self';
+frame-ancestors 'none';
 ```
 
 ---
+
+Bootstrap Next.js memakai skrip inline. Mode pengembangan juga mengizinkan `unsafe-eval` untuk debugger. Rate limit pencarian dipasang di Vercel WAF. Favorit, ulasan, dan analisis memakai kuota transaksi Postgres.
 
 ## 8. Strategi Caching
 

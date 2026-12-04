@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
-import { Providers } from "./providers";
+import { OfflineNotice } from "@/components/ui/OfflineNotice";
 
 const display = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -29,7 +29,8 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${display.variable} ${body.variable}`}>
       <body className="font-sans antialiased">
-        <Providers>{children}</Providers>
+        <OfflineNotice />
+        {children}
       </body>
     </html>
   );

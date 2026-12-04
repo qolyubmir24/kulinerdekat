@@ -119,10 +119,22 @@ Arsitektur lengkap: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ---
 
+## Demo untuk penilaian
+
+1. Buka [KulinerDekat](https://kulinerdekat.vercel.app/), klik **Kedai kopi**, lalu daftar dengan email dan kata sandi. Versi publik langsung membuka hasil Kafe.
+2. Buka **Terdekat** dan izinkan lokasi. Jika izin ditolak, tampilkan peta dan pilih titik di Jogja secara manual.
+3. Buka detail tempat, lihat jarak dan jadwal bila tersedia, lalu simpan tempat dan cek halaman **Tersimpan**.
+4. Buka **Eksplorasi**. Pilih lingkaran dan bandingkan kawasan. Warna pekat menunjukkan konsentrasi tempat makan yang lebih tinggi.
+5. Untuk lampiran laporan, jalankan `pnpm data:export-hotspots https://kulinerdekat.vercel.app kawasan-jogja.csv`. CSV mencantumkan UUID dan waktu analisis agar hasil bisa dirujuk kembali.
+
+Skrip audit otomatis memakai axe untuk alur yang dicakup Playwright. Pengujian reproduksi di GitHub Actions menyimpan satu snapshot Overpass dan mengulang reset, impor, dan analisis pada Supabase lokal runner.
+
+Gunakan [endpoint kesehatan](https://kulinerdekat.vercel.app/api/v1/health) untuk mengecek kesiapan data sebelum demo.
+
 ## Konfigurasi email akun
 
 - Setel `NEXT_PUBLIC_SITE_URL` ke origin aplikasi. Gunakan origin yang sama di browser saat menguji PKCE secara lokal, misalnya `http://127.0.0.1:3000`.
-- Pada Supabase hosted, aktifkan konfirmasi email, setel **Site URL** ke URL aplikasi, dan daftarkan callback pada **Redirect URLs**. Contoh untuk lokal `http://127.0.0.1:3000/auth/callback?next=**`. Untuk produksi, gunakan pola yang sama dengan origin HTTPS produksi. Gunakan SMTP produksi jika email akan dikirim ke pengguna di luar tim Supabase.
+- Versi publik langsung membuka sesi setelah daftar. Jika konfirmasi email diaktifkan kembali atau tautan masuk lewat email digunakan, setel **Site URL** ke URL aplikasi, dan daftarkan callback pada **Redirect URLs**. Contoh untuk lokal `http://127.0.0.1:3000/auth/callback?next=**`. Untuk produksi, gunakan pola yang sama dengan origin HTTPS produksi. Gunakan SMTP produksi jika email akan dikirim ke pengguna di luar tim Supabase.
 - Template bawaan mengembalikan `code` PKCE dan membutuhkan browser yang memulai permintaan. Agar email bisa dibuka dari browser lain, gunakan tautan `{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=email` di template **Confirm signup**, dan ganti `type=email` menjadi `type=magiclink` di template **Magic Link**. Aplikasi selalu mengirim URL callback dengan parameter `next`.
 
 ## Data & Atribusi

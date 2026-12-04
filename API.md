@@ -666,16 +666,13 @@ export const reviewBodySchema = z.object({
 
 | Endpoint | Batas | Kunci |
 |---|---|---|
-| `/places/nearby` | 60/menit | IP |
-| `/places` | 60/menit | IP |
+| `/places` dan `/places/nearby` | 60/menit gabungan | IP (Vercel WAF) |
 | `POST /places/{id}/reviews` | 10/menit | user |
-| `POST|DELETE /favorites` | 30/menit | user |
-| `/geocode/reverse` | 20/menit | IP |
+| `POST /favorites` dan `DELETE /favorites/{placeId}` | 30/menit gabungan | user |
+| `/geocode/reverse` (cadangan) | 20/menit jika diterapkan | IP |
 | `/analysis/run` | 3/jam | kuota endpoint untuk semua klien dengan secret valid |
 
-Implementasi: *sliding window* berbasis Postgres (`rate_limit_hits`) atau `@upstash/ratelimit` bila tersedia. Respons `429` menyertakan header `Retry-After`.
-
-Penerapan batas untuk favorit dan ulasan mengikuti M5-04.
+Pencarian memakai *fixed window* pada Vercel WAF, yang dapat membalas HTTP `429` sebelum permintaan masuk aplikasi. Kuota penulisan dan analisis memakai *sliding window* Postgres (`rate_limit_hits`), dengan header `Retry-After` pada respons `429`. Identitas penulisan diambil dari sesi Supabase yang terverifikasi.
 
 ---
 

@@ -96,5 +96,6 @@ export async function POST(request: Request, { params }: Context) {
         { status: result.status, headers: privateHeaders },
       );
     },
+    "reviews",
   );
 }

@@ -186,6 +186,18 @@ for (const width of [360, 1280]) {
     await expect(panel).toHaveCount(0);
     await expect(page.getByLabel("Pilih kawasan")).toBeFocused();
 
+    const listToggle = page.getByText("Daftar kawasan", { exact: true });
+    await listToggle.focus();
+    await page.keyboard.press("Enter");
+    await page
+      .getByRole("button", { name: cluster.label, exact: true })
+      .press("Enter");
+    await expect(
+      panel.getByRole("heading", { name: cluster.label }),
+    ).toBeFocused();
+    await panel.getByRole("button", { name: "Tutup rincian kawasan" }).click();
+    await listToggle.click();
+
     await page.getByText("Tampilan peta", { exact: true }).click();
     const layers = page.getByRole("group", { name: "Layer peta" });
     const markers = layers.getByRole("button", { name: "Marker" });

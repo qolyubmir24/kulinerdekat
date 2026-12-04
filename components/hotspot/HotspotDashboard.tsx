@@ -106,6 +106,24 @@ export function HotspotDashboard() {
                 tersebut.
               </p>
             )}
+            <details className="mt-3 border-t border-border">
+              <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-primary-700">
+                Daftar kawasan
+              </summary>
+              <ul className="divide-y divide-border">
+                {data.data.map((cluster) => (
+                  <li key={cluster.cluster_id}>
+                    <button
+                      type="button"
+                      onClick={() => selectCluster(cluster, data.meta.run_id)}
+                      className="min-h-11 w-full rounded px-2 text-left text-sm text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary-700"
+                    >
+                      {cluster.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
             <p className="mt-4 text-xs text-muted">
               Nama kawasan ©{" "}
               <a

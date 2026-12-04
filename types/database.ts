@@ -806,6 +806,7 @@ export type Database = {
         Args: { p_at?: string; p_hours: Json; p_tz?: string };
         Returns: boolean;
       };
+      claim_user_write_slot: { Args: { p_scope: string }; Returns: number };
       latest_run_id: { Args: Record<PropertyKey, never>; Returns: string };
       longtransactionsenabled: {
         Args: Record<PropertyKey, never>;

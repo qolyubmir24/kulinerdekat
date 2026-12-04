@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 
+import { useToast } from "@/components/ui/Toasts";
+
 import {
   changeFavorite,
   FavoriteApiError,
@@ -34,6 +36,7 @@ export function FavoriteButton({
   compact?: boolean;
 }) {
   const router = useRouter();
+  const notify = useToast();
   const queryClient = useQueryClient();
   const ids = batch ?? [id];
   const favorites = useQuery({
@@ -60,8 +63,10 @@ export function FavoriteButton({
     onError(error) {
       if (error instanceof FavoriteApiError && error.status === 401)
         router.push(loginHref);
+      else notify(error.message);
     },
     onSuccess(_data, add) {
+      notify(add ? "Disimpan ke favorit." : "Dihapus dari favorit.");
       queryClient.setQueriesData<string[]>(
         matchingMembership,
         (previous) =>
@@ -98,13 +103,7 @@ export function FavoriteButton({
   const unavailable = !favorites.data && favorites.isError;
   const message =
     toggle.error?.message ??
-    (unavailable
-      ? "Status favorit belum dapat dimuat."
-      : toggle.isSuccess
-        ? active
-          ? "Disimpan ke favorit."
-          : "Dihapus dari favorit."
-        : "");
+    (unavailable ? "Status favorit belum dapat dimuat." : "");
   const label = unavailable
     ? `Coba muat ulang status favorit ${name}`
     : active
@@ -140,7 +139,7 @@ export function FavoriteButton({
         )}
       </button>
       <span role="status" className="sr-only">
-        {message}
+        {unavailable ? message : ""}
       </span>
     </>
   );

@@ -657,6 +657,8 @@ Jalankan `pip install -r scripts/requirements.txt`, lalu `pnpm analyze` dengan `
 
 Uji integrasi [run-analysis.sql](./tests/integration/run-analysis.sql) memeriksa reproduksibilitas, status gagal, dan hak eksekusi dalam transaksi yang dibatalkan pada akhir pengujian.
 
+Penulisan HTTP favorit dan ulasan memanggil `claim_user_write_slot(p_scope text)`. RPC hanya tersedia untuk role `authenticated`, mengambil identitas dari `auth.uid()`, dan memakai `rate_limit_hits` dengan penguncian transaksi per akun dan kategori.
+
 ### 5.5 `latest_run_id()`
 
 ```sql

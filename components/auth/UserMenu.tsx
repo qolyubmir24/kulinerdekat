@@ -16,6 +16,7 @@ export function UserMenu({
       <div className="flex items-center gap-1">
         <Link
           href={authPageHref("/masuk", current)}
+          prefetch={false}
           className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-1.5 text-xs font-semibold text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary-500 sm:px-3 sm:text-sm"
         >
           Masuk
@@ -23,6 +24,7 @@ export function UserMenu({
         {current === "/" && (
           <Link
             href="/daftar"
+            prefetch={false}
             className="inline-flex min-h-11 items-center rounded-lg bg-primary-500 px-2.5 text-xs font-semibold text-inverse hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:px-3 sm:text-sm"
           >
             Daftar
